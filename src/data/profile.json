@@ -1,0 +1,210 @@
+{
+  "name": "Phạm Ngọc Hải",
+  "monogram": "NH",
+  "domain": "phamngochai.cv",
+  "githubUsername": "haibanhvinhtuy1111",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/177933628?v=4",
+  "location": {
+    "vi": "Việt Nam",
+    "en": "Vietnam"
+  },
+  "timezone": "Asia/Ho_Chi_Minh",
+  "availability": {
+    "vi": "Sẵn sàng trao đổi cơ hội Software Engineering & Automation",
+    "en": "Open to Software Engineering & Automation opportunities"
+  },
+  "headline": {
+    "vi": "Kỹ thuật Phần mềm & Vận hành Dây chuyền SMT",
+    "en": "Software Engineering & SMT Production Operations"
+  },
+  "bio": {
+    "vi": "Mình kết hợp tư duy kỹ thuật phần mềm với kinh nghiệm thực chiến trong vận hành và quản lý vật tư dây chuyền SMT. Tập trung xây dựng các ứng dụng web tối ưu cho người dùng thực tế và công cụ tự động hóa Python/AutoHotkey giúp giảm thao tác thủ công, chuẩn hóa dữ liệu chấm công, sản lượng và công việc hằng ngày.",
+    "en": "I bridge software engineering fundamentals with hands-on SMT material control and production line operations. I focus on shipping fast, practical web applications and Python/AutoHotkey automation tools that eliminate repetitive manual tasks and standardize shift, payroll, and factory reporting."
+  },
+  "meta": {
+    "focus": {
+      "vi": "Web App & Tự động hóa",
+      "en": "Web Dev & Automation"
+    },
+    "domain": {
+      "vi": "Vật tư & Vận hành SMT",
+      "en": "SMT Material & Ops"
+    },
+    "languages": {
+      "vi": "Tiếng Trung (Công việc)",
+      "en": "Chinese (Working)"
+    },
+    "domainUrl": "phamngochai.cv"
+  },
+  "metrics": [
+    {
+      "value": "05+",
+      "label": {
+        "vi": "Sản phẩm & Công cụ",
+        "en": "Shipped Tools & Apps"
+      },
+      "detail": {
+        "vi": "Web App trên Vercel & Script nội bộ",
+        "en": "Live Vercel web apps & internal scripts"
+      }
+    },
+    {
+      "value": "SMT",
+      "label": {
+        "vi": "Kinh nghiệm nhà máy",
+        "en": "Factory Domain"
+      },
+      "detail": {
+        "vi": "BOM · Kitting · Tồn kho · Điều phối line",
+        "en": "BOM · Kitting · Stock · Line coordination"
+      }
+    },
+    {
+      "value": "03",
+      "label": {
+        "vi": "Ngôn ngữ làm việc",
+        "en": "Working Languages"
+      },
+      "detail": {
+        "vi": "Việt (Bản ngữ) · Trung (FDI) · Anh (Tài liệu)",
+        "en": "VI (Native) · ZH (FDI Ops) · EN (Docs)"
+      }
+    }
+  ],
+  "journey": [
+    {
+      "id": "software-engineering",
+      "period": "HIỆN TẠI / ONGOING",
+      "track": "engineering",
+      "role": {
+        "vi": "Sinh viên Kỹ thuật Phần mềm",
+        "en": "Software Engineering Student"
+      },
+      "context": {
+        "vi": "Phát triển ứng dụng Web & Công cụ Tự động hóa",
+        "en": "Full-stack Web Development & Workflow Automation"
+      },
+      "summary": {
+        "vi": "Rèn luyện nền tảng lập trình hiện đại (TypeScript, React, Next.js, Python), tập trung thiết kế giao diện rõ ràng, dễ dùng trên di động và tối ưu hiệu năng triển khai serverless.",
+        "en": "Building strong foundations in modern software engineering (TypeScript, React, Next.js, Python), focusing on mobile-first usability, modular architecture, and lightweight serverless deployment."
+      },
+      "highlights": {
+        "vi": [
+          "Triển khai 4+ ứng dụng web thực tế trên Vercel với cấu trúc gọn nhẹ, tải nhanh",
+          "Tích hợp REST API, GramJS Serverless, HLS streaming và trực quan hóa dữ liệu Chart.js",
+          "Áp dụng quy trình Git, kiểm thử logic và chuẩn hóa dữ liệu JSON/CSV"
+        ],
+        "en": [
+          "Shipped 4+ production web apps on Vercel with fast loading and responsive mobile layouts",
+          "Integrated REST APIs, GramJS serverless endpoints, HLS playback, and Chart.js visualizations",
+          "Applied Git workflows, deterministic data validation, and structured CSV/JSON tooling"
+        ]
+      }
+    },
+    {
+      "id": "smt-operations",
+      "period": "THỰC CHIẾN / FACTORY OPS",
+      "track": "smt",
+      "role": {
+        "vi": "Vận hành & Quản lý Vật tư SMT",
+        "en": "SMT Material Control & Line Operations"
+      },
+      "context": {
+        "vi": "Môi trường nhà máy sản xuất điện tử FDI",
+        "en": "FDI Electronics Manufacturing Environment"
+      },
+      "summary": {
+        "vi": "Trực tiếp theo dõi luồng cấp phát linh kiện SMD, đối chiếu BOM theo lệnh sản xuất (Work Order), kiểm soát tồn kho và phối hợp giao tiếp tiếng Trung với kỹ sư, quản lý dây chuyền.",
+        "en": "Managed SMD component kitting flows, reconciled BOM requirements against work orders, controlled line-side inventory, and coordinated directly in Chinese with factory engineers and supervisors."
+      },
+      "highlights": {
+        "vi": [
+          "Đối chiếu BOM linh kiện & tính hao hụt feeder để cảnh báo sớm thiếu vật tư trước khi lên line",
+          "Chuẩn hóa báo cáo Excel sản lượng, tồn kho và bàn giao ca rõ ràng, giảm sai sót thủ công",
+          "Giao tiếp công việc bằng Tiếng Trung (中文) trực tiếp cùng đội ngũ kỹ thuật và quản lý FDI"
+        ],
+        "en": [
+          "Reconciled component BOMs with feeder attrition buffers to flag shortages ahead of line changeovers",
+          "Standardized Excel production and inventory handoff sheets to minimize manual reconciliation errors",
+          "Communicated daily in Chinese (中文) with engineering leads and factory floor supervisors"
+        ]
+      }
+    },
+    {
+      "id": "automation-products",
+      "period": "SẢN PHẨM / TOOLING",
+      "track": "product",
+      "role": {
+        "vi": "Xây dựng Công cụ Nội bộ & Tiện ích Nhân sự Sản xuất",
+        "en": "Internal Tooling & Workforce Utility Builder"
+      },
+      "context": {
+        "vi": "Chuyển hóa bài toán thực tế thành phần mềm",
+        "en": "Turning Shop-Floor Friction into Software"
+      },
+      "summary": {
+        "vi": "Từ các thao tác lặp lại hằng ngày tại nhà máy và nhu cầu tính lương ca kíp của anh em sản xuất, tự thiết kế và phát triển các web app chấm công, bảng lương và macro tự động hóa.",
+        "en": "Translated recurring shop-floor bottlenecks and shift-payroll complexity into practical mobile web apps and desktop automation macros used directly in daily routines."
+      },
+      "highlights": {
+        "vi": [
+          "Viết script Python chuẩn hóa file BOM/Excel và macro AutoHotkey rút gọn thao tác nhập liệu MES/ERP",
+          "Phát triển Chấm Công Linko & Dobest Salary Pro hỗ trợ tính tăng ca, ca đêm và xuất dữ liệu ổn định",
+          "Ưu tiên độ tin cậy offline/local-first cho người dùng điện thoại tại môi trường sản xuất"
+        ],
+        "en": [
+          "Authored Python BOM/Excel reconciliation scripts and AutoHotkey macros for repetitive ERP/MES entry",
+          "Created Attendance Tracker & Dobest Salary Pro supporting night shifts, overtime rules, and local persistence",
+          "Prioritized offline-first reliability and single-thumb mobile ergonomics for factory workers"
+        ]
+      }
+    }
+  ],
+  "contacts": [
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "phamngochai@example.com",
+      "href": "mailto:phamngochai@example.com",
+      "copyable": true,
+      "external": false,
+      "hint": {
+        "vi": "Phản hồi nhanh qua email công việc",
+        "en": "Direct response for roles & collaborations"
+      }
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "@haibanhvinhtuy1111",
+      "href": "https://github.com/haibanhvinhtuy1111",
+      "external": true,
+      "hint": {
+        "vi": "Mã nguồn dự án & lịch sử commit",
+        "en": "Source repositories & commit activity"
+      }
+    },
+    {
+      "id": "zalo",
+      "label": "Zalo",
+      "value": "zalo.me/your-phone",
+      "href": "https://zalo.me/0000000000",
+      "external": true,
+      "hint": {
+        "vi": "Trao đổi nhanh tại Việt Nam",
+        "en": "Fast messaging in Vietnam"
+      }
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "value": "@your_telegram",
+      "href": "https://t.me/your_telegram",
+      "external": true,
+      "hint": {
+        "vi": "Kết nối kỹ thuật & trao đổi dự án",
+        "en": "Technical discussions & quick chat"
+      }
+    }
+  ]
+}
