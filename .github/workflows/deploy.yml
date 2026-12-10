@@ -1,0 +1,40 @@
+name: CI & Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Validate, Test, Lint & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate structured JSON data
+        run: npm run validate
+
+      - name: Run TypeScript unit tests
+        run: npm test
+
+      - name: Run Python BOM CLI smoke test
+        run: python3 tools/smt-automation/bom_reconciler.py --qty 1000 --attrition 1.5
+
+      - name: Lint with Oxlint
+        run: npm run lint
+
+      - name: Type-check & Production build
+        run: npm run build

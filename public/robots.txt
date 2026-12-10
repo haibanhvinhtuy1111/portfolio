@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://phamngochai.cv/sitemap.xml

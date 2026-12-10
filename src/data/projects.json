@@ -1,0 +1,295 @@
+[
+  {
+    "id": "chamcong",
+    "code": "PRJ-01",
+    "category": "webapp",
+    "categoryLabel": "Web App · PWA",
+    "schematic": "payroll-wave",
+    "featured": true,
+    "year": "2026",
+    "title": {
+      "vi": "Chấm Công & Bảng Tính Lương",
+      "en": "Attendance & Payroll Tracker"
+    },
+    "tagline": {
+      "vi": "PWA tối ưu di động theo dõi công ca, tăng ca và biểu đồ thu nhập hằng tháng",
+      "en": "Mobile-first PWA tracking daily shifts, overtime multipliers, and visual monthly payroll"
+    },
+    "description": {
+      "vi": "Ứng dụng web tối ưu cho điện thoại giúp theo dõi ngày công, tăng ca, tính lương tự động kèm biểu đồ trực quan và chế độ Dark Mode.",
+      "en": "Mobile-first web app to track shifts, overtime, and monthly payroll with interactive charts and dark mode support."
+    },
+    "role": {
+      "vi": "Thiết kế giao diện & Lập trình toàn bộ ứng dụng",
+      "en": "Solo UI/UX Design & Front-End Engineering"
+    },
+    "challenge": {
+      "vi": "Nhân sự làm việc theo ca thường ghi chú giờ tăng ca rải rác trong ghi chú điện thoại, dẫn đến khó đối chiếu bảng lương cuối tháng và dễ nhầm hệ số tăng ca ngày thường/cuối tuần.",
+      "en": "Shift workers often scatter overtime logs in phone notes, making month-end payroll verification slow and prone to weekday vs. weekend rate mistakes."
+    },
+    "solution": {
+      "vi": "Thiết kế giao diện lịch chấm công chạm nhanh một tay trên điện thoại, tự động cộng dồn công thường, tăng ca, phụ cấp và trực quan hóa xu hướng thu nhập ngay trên biểu đồ Chart.js.",
+      "en": "Built a single-thumb mobile calendar interface that logs shifts in seconds, automatically tallies overtime and allowances, and visualizes income breakdown via Chart.js."
+    },
+    "architecture": {
+      "vi": [
+        "Thiết kế mobile-first chuẩn PWA giúp ghim trực tiếp ra màn hình chính điện thoại",
+        "Trực quan hóa cơ cấu thu nhập và giờ tăng ca bằng Chart.js",
+        "Lưu trữ dữ liệu tức thời trên trình duyệt kèm chế độ Sáng/Tối đồng bộ",
+        "Triển khai tĩnh siêu nhẹ trên Vercel cho thời gian mở trang gần như tức thì"
+      ],
+      "en": [
+        "Mobile-first PWA ergonomics suitable for home-screen installation",
+        "Interactive payroll and overtime breakdown rendered with Chart.js",
+        "Instant browser-side persistence paired with synchronized Light/Dark mode",
+        "Zero-latency static hosting deployed on Vercel"
+      ]
+    },
+    "impact": {
+      "vi": [
+        "Giảm thời gian tự đối chiếu công và tăng ca cuối tháng từ hàng chục phút xuống vài giây",
+        "Dễ dùng ngay trong giờ nghỉ ca nhờ giao diện tương phản cao"
+      ],
+      "en": [
+        "Turns tedious end-of-month overtime checks into an instant visual summary",
+        "High-contrast layout stays legible during quick shift breaks on mobile"
+      ]
+    },
+    "stack": ["HTML5", "CSS3", "JavaScript", "Chart.js", "PWA", "Vercel"],
+    "demoUrl": "https://chamconglinko.vercel.app",
+    "repoUrl": "https://github.com/haibanhvinhtuy1111/chamcong",
+    "repoName": "chamcong"
+  },
+  {
+    "id": "salary-manager",
+    "code": "PRJ-02",
+    "category": "webapp",
+    "categoryLabel": "Web App · Utility",
+    "schematic": "shift-matrix",
+    "year": "2026",
+    "title": {
+      "vi": "Dobest Salary Pro",
+      "en": "Dobest Salary Pro"
+    },
+    "tagline": {
+      "vi": "Công cụ quản lý công ca và tính lương chi tiết cho khối sản xuất (v5.1)",
+      "en": "Detailed shift & payroll calculator engineered for manufacturing personnel (v5.1)"
+    },
+    "description": {
+      "vi": "Công cụ quản lý công ca và tính lương chi tiết cho nhân sự khối sản xuất, hỗ trợ lưu dữ liệu cục bộ nhanh và ổn định.",
+      "en": "Shift and salary calculator tailored for manufacturing staff with fast, reliable local storage persistence."
+    },
+    "role": {
+      "vi": "Phân tích nghiệp vụ lương sản xuất & Phát triển sản phẩm",
+      "en": "Domain Analysis & Full Client Engineering"
+    },
+    "challenge": {
+      "vi": "Cấu trúc lương trong nhà máy sản xuất có nhiều khoản phụ cấp ca đêm, chuyên cần và bảo hiểm cần tính toán minh bạch mà không phụ thuộc kết nối mạng.",
+      "en": "Factory payroll involves intricate night-shift allowances, attendance bonuses, and deductions that staff want to verify reliably even without stable internet."
+    },
+    "solution": {
+      "vi": "Xây dựng ứng dụng offline-first lưu dữ liệu trực tiếp vào LocalStorage, chia rõ các nhóm thu nhập và bảo đảm độ ổn định cao qua nhiều phiên bản cải tiến (v5.1).",
+      "en": "Engineered an offline-first calculator backed by LocalStorage with transparent itemized breakdowns, iteratively hardened through v5.1 for browser stability."
+    },
+    "architecture": {
+      "vi": [
+        "Kiến trúc lưu trữ cục bộ LocalStorage giúp truy xuất dữ liệu tức thời không cần đăng nhập",
+        "Tách bạch công thức tính lương cơ bản, phụ cấp ca, tăng ca và khấu trừ",
+        "Xử lý an toàn định dạng chuỗi & dữ liệu đầu vào giúp chạy ổn định trên trình duyệt di động"
+      ],
+      "en": [
+        "Zero-login LocalStorage persistence for instant private calculation",
+        "Modularized payroll rules covering base rate, shift differentials, overtime, and deductions",
+        "Hardened input parsing and script reliability across mobile browsers"
+      ]
+    },
+    "impact": {
+      "vi": [
+        "Đáp ứng đúng bài toán đặc thù của nhân sự sản xuất với thao tác nhập liệu nhanh gọn",
+        "Hoạt động mượt kể cả khi điện thoại mất kết nối mạng"
+      ],
+      "en": [
+        "Matches real factory compensation structures with minimal input friction",
+        "Remains usable offline anywhere on the shop floor"
+      ]
+    },
+    "stack": ["HTML5", "JavaScript", "LocalStorage", "Responsive UI", "Vercel"],
+    "demoUrl": "https://salary-manager-orpin.vercel.app",
+    "repoUrl": "https://github.com/haibanhvinhtuy1111/salary-manager",
+    "repoName": "salary-manager"
+  },
+  {
+    "id": "telegram-lectures",
+    "code": "PRJ-03",
+    "category": "webapp",
+    "categoryLabel": "Web App · Serverless API",
+    "schematic": "lecture-tree",
+    "year": "2026",
+    "title": {
+      "vi": "Drive Bài Giảng (Telegram Lectures)",
+      "en": "Lecture Drive (Telegram Lectures)"
+    },
+    "tagline": {
+      "vi": "Không gian tổ chức & tìm kiếm tài liệu học tập kiểu Google Drive nối API serverless",
+      "en": "Google Drive-inspired study library backed by lightweight Telegram serverless APIs"
+    },
+    "description": {
+      "vi": "Giao diện kiểu Google Drive giúp tổ chức, tìm kiếm và xem lại tài liệu học tập kết nối API serverless gọn nhẹ.",
+      "en": "Google Drive-inspired web interface to organize, search, and browse study materials backed by lightweight serverless APIs."
+    },
+    "role": {
+      "vi": "Thiết kế UI kiểu Drive & Tích hợp Serverless API",
+      "en": "UI Design & Serverless API Integration"
+    },
+    "challenge": {
+      "vi": "Tài liệu học tập và video bài giảng gửi trong nhóm Telegram thường bị trôi theo dòng tin nhắn, rất khó phân mục theo môn học hoặc tìm lại nhanh khi ôn thi.",
+      "en": "Study files and recorded lectures posted in Telegram channels quickly get buried in chat history, making structured review difficult."
+    },
+    "solution": {
+      "vi": "Tạo giao diện quản lý thư mục và thanh tìm kiếm quen thuộc như Google Drive, kết nối qua Vercel Serverless Functions sử dụng thư viện Telegram (GramJS) để truy xuất tài liệu gọn nhẹ.",
+      "en": "Created a familiar Google Drive-style folder browser and fast search interface backed by Vercel Serverless Functions using the Telegram (GramJS) SDK."
+    },
+    "architecture": {
+      "vi": [
+        "Tầng backend serverless (`/api`) kết nối Telegram API gọn nhẹ, không tốn chi phí vận hành server cố định",
+        "Bố cục cây thư mục và danh sách tệp trực quan, thích ứng tốt giữa máy tính và điện thoại",
+        "Lọc và tìm kiếm nhanh bài giảng theo tiêu đề mà không phải cuộn ngược lịch sử chat"
+      ],
+      "en": [
+        "Lightweight `/api` serverless layer integrating Telegram SDK with zero always-on server overhead",
+        "Structured folder-and-file layout adapting seamlessly between desktop and mobile viewports",
+        "Fast title search eliminating endless scrolling through raw chat feeds"
+      ]
+    },
+    "impact": {
+      "vi": [
+        "Biến kho lưu trữ tin nhắn rời rạc thành thư viện học tập có cấu trúc rõ ràng",
+        "Tối ưu trải nghiệm ôn tập và chia sẻ tài liệu giữa sinh viên"
+      ],
+      "en": [
+        "Transforms unstructured chat uploads into a clean, navigable study repository",
+        "Speeds up exam review and resource discovery across devices"
+      ]
+    },
+    "stack": ["JavaScript", "Node.js", "Telegram API", "Serverless Functions", "Vercel"],
+    "demoUrl": "https://telegram-lectures.vercel.app",
+    "repoUrl": "https://github.com/haibanhvinhtuy1111/telegram-lectures",
+    "repoName": "telegram-lectures"
+  },
+  {
+    "id": "haixemphim",
+    "code": "PRJ-04",
+    "category": "webapp",
+    "categoryLabel": "Next.js 14 · Streaming",
+    "schematic": "stream-pipeline",
+    "featured": true,
+    "year": "2026",
+    "title": {
+      "vi": "Web Xem Phim (Next.js)",
+      "en": "Movie Streaming Web App (Next.js)"
+    },
+    "tagline": {
+      "vi": "Ứng dụng Next.js App Router tích hợp REST API, tìm kiếm nhanh & phát luồng HLS",
+      "en": "Next.js App Router app integrating REST film APIs, instant search, and HLS streaming"
+    },
+    "description": {
+      "vi": "Ứng dụng web xây dựng trên Next.js App Router tích hợp nguồn API phim, tìm kiếm nhanh và tối ưu tải trang.",
+      "en": "Modern web application built with Next.js App Router, REST API integration, fast search, and responsive playback."
+    },
+    "role": {
+      "vi": "Kiến trúc Next.js App Router & Tích hợp trình phát HLS",
+      "en": "Next.js App Router Architecture & HLS Player Integration"
+    },
+    "challenge": {
+      "vi": "Cần xây dựng một trải nghiệm duyệt và phát video trực tuyến nhanh, cấu trúc component rõ ràng, hỗ trợ linh hoạt việc đổi nguồn API thông qua biến môi trường.",
+      "en": "Deliver a fast media-browsing and playback web app with clean component architecture and configurable upstream API endpoints."
+    },
+    "solution": {
+      "vi": "Tổ chức dự án bài bản với Next.js 14 App Router (`app/`, `components/`, `lib/`), tách riêng cấu hình `API_BASE` qua biến môi trường và tích hợp `hls.js` để phát luồng video ổn định trên nhiều trình duyệt.",
+      "en": "Structured the codebase using Next.js 14 App Router (`app/`, `components/`, `lib/`), externalized `API_BASE` via environment variables, and integrated `hls.js` for adaptive stream playback."
+    },
+    "architecture": {
+      "vi": [
+        "Kiến trúc Next.js 14 App Router & React 18 tách biệt rõ route, UI components và API client (`lib/`)",
+        "Tích hợp `hls.js` phát luồng video mượt trên cả trình duyệt không hỗ trợ native HLS",
+        "Hỗ trợ thay đổi nguồn API linh hoạt qua biến môi trường `API_BASE` khi deploy Vercel"
+      ],
+      "en": [
+        "Next.js 14 App Router & React 18 separating routes, reusable components, and `lib/` API clients",
+        "Integrated `hls.js` for reliable adaptive streaming across desktop and mobile browsers",
+        "Environment-driven `API_BASE` configuration for flexible Vercel deployments"
+      ]
+    },
+    "impact": {
+      "vi": [
+        "Thể hiện khả năng tổ chức mã nguồn đa tầng với React/Next.js và xử lý dữ liệu bất đồng bộ",
+        "Tải danh mục và chuyển tập mượt mà trên nhiều kích thước màn hình"
+      ],
+      "en": [
+        "Demonstrates structured multi-layer React/Next.js architecture and async API orchestration",
+        "Smooth catalog discovery and episode switching across screen sizes"
+      ]
+    },
+    "stack": ["Next.js 14", "React 18", "HLS.js", "REST API", "CSS", "Vercel"],
+    "demoUrl": "https://haixemphimm.vercel.app",
+    "repoUrl": "https://github.com/haibanhvinhtuy1111/haixemphim",
+    "repoName": "haixemphim"
+  },
+  {
+    "id": "smt-automation",
+    "code": "PRJ-05",
+    "category": "automation",
+    "categoryLabel": "Automation Toolkit · Internal",
+    "schematic": "bom-engine",
+    "featured": true,
+    "year": "2026",
+    "title": {
+      "vi": "Bộ công cụ Tự động hóa Dữ liệu & Vận hành SMT",
+      "en": "SMT Operations & Data Automation Toolkit"
+    },
+    "tagline": {
+      "vi": "Script Python đối chiếu BOM + macro AutoHotkey tối ưu nhập liệu dây chuyền SMT",
+      "en": "Python BOM reconciliation scripts & AutoHotkey macros accelerating SMT floor workflows"
+    },
+    "description": {
+      "vi": "Các script Python và macro AutoHotkey hỗ trợ đối chiếu BOM vật tư, chuẩn hóa bảng báo cáo Excel và rút ngắn thao tác nhập liệu lặp lại trên hệ thống quản lý sản xuất.",
+      "en": "Python scripts and AutoHotkey macros for BOM verification, Excel report formatting, and speeding up repetitive ERP/MES data entry."
+    },
+    "role": {
+      "vi": "Tác giả kịch bản tự động hóa & Vận hành trực tiếp tại dây chuyền",
+      "en": "Automation Author & Direct SMT Floor Operator"
+    },
+    "challenge": {
+      "vi": "Khi chuẩn bị chuyển mã (changeover) trên dây chuyền SMT, việc đối chiếu thủ công hàng trăm dòng BOM với tồn kho thực tế và nhập lặp lại mã cuộn linh kiện lên hệ thống MES vừa tốn thời gian vừa dễ sai lệch.",
+      "en": "During SMT line changeovers, manually cross-checking hundreds of BOM lines against warehouse balances and keying repetitive reel codes into MES software is slow and error-prone."
+    },
+    "solution": {
+      "vi": "Xây dựng script Python tự động tính nhu cầu linh kiện theo lệnh sản xuất (có tính hệ số hao hụt feeder), phân loại mã thiếu vật tư, kết hợp macro AutoHotkey rút gọn thao tác bàn phím lặp lại.",
+      "en": "Built Python reconciliation scripts that calculate net demand with feeder attrition buffers and flag shortages automatically, paired with AutoHotkey macros for repetitive MES/ERP input sequences."
+    },
+    "architecture": {
+      "vi": [
+        "Script Python chuẩn hóa dữ liệu BOM/CSV, tính hao hụt feeder (%) và xuất danh sách cảnh báo thiếu hàng",
+        "Macro AutoHotkey hỗ trợ điền nhanh trường dữ liệu, chuyển tab và xác nhận bản ghi trên MES/ERP",
+        "Có thể trải nghiệm ngay phiên bản mô phỏng trực tiếp tại mục 03 / SMT Lab bên dưới"
+      ],
+      "en": [
+        "Python CLI reconciling BOM vs. on-hand stock with configurable feeder attrition buffers and CSV reporting",
+        "AutoHotkey v2 macros streamlining repetitive barcode confirmation and form navigation in ERP/MES",
+        "Interactive browser simulation & reference source code available right below in Section 03 / SMT Lab"
+      ]
+    },
+    "impact": {
+      "vi": [
+        "Rút ngắn rõ rệt thời gian đối chiếu vật tư trước giờ lên line và giảm sai sót nhập liệu tay",
+        "Tạo quy trình báo cáo đồng nhất, dễ bàn giao giữa các ca sản xuất"
+      ],
+      "en": [
+        "Significantly reduces pre-changeover kitting verification time and manual keying errors",
+        "Produces clean, consistent handoff reports across shifts"
+      ]
+    },
+    "stack": ["Python", "AutoHotkey", "CSV / Excel", "SMT BOM", "ERP / MES Workflow"],
+    "repoUrl": "https://github.com/haibanhvinhtuy1111"
+  }
+]

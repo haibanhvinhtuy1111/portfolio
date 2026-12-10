@@ -1,0 +1,203 @@
+{
+  "pillars": [
+    {
+      "id": "software",
+      "index": "01",
+      "eyebrow": "SOFTWARE & AUTOMATION",
+      "title": {
+        "vi": "Lập trình & Tự động hóa",
+        "en": "Software & Automation"
+      },
+      "description": {
+        "vi": "Xây dựng web app nhẹ, responsive trên di động và viết script tối ưu các tác vụ lặp lại trong vận hành hằng ngày.",
+        "en": "Building lightweight, mobile-first web apps and pragmatic scripts that eliminate repetitive operational tasks."
+      },
+      "highlights": {
+        "vi": [
+          "Thiết kế UI gọn nhẹ, ưu tiên trải nghiệm di động & chế độ Sáng/Tối",
+          "Tự động hóa xử lý dữ liệu CSV/Excel và nhập liệu bằng Python & AutoHotkey"
+        ],
+        "en": [
+          "Mobile-first interfaces with React, Next.js App Router, and clean Vanilla CSS",
+          "Deterministic Python & AutoHotkey tooling eliminating repetitive manual work"
+        ]
+      },
+      "tags": [
+        {
+          "id": "ts-react",
+          "label": "TypeScript / React",
+          "projectIds": ["haixemphim"],
+          "note": {
+            "vi": "Xây dựng giao diện component hóa, kiểm soát kiểu dữ liệu chặt chẽ và quản lý trạng thái rõ ràng.",
+            "en": "Building modular component architectures with strict typing and predictable client state."
+          }
+        },
+        {
+          "id": "nextjs",
+          "label": "Next.js",
+          "projectIds": ["haixemphim"],
+          "note": {
+            "vi": "Sử dụng App Router, tích hợp nguồn REST API phim và tối ưu trải nghiệm tải trang trên Vercel.",
+            "en": "Leveraging App Router, REST API integration, and fast edge delivery on Vercel."
+          }
+        },
+        {
+          "id": "html-css-js",
+          "label": "HTML / CSS / JS",
+          "projectIds": ["chamcong", "salary-manager", "telegram-lectures"],
+          "note": {
+            "vi": "Nắm chắc nền tảng Web chuẩn: thiết kế responsive, LocalStorage, Chart.js, PWA và tối ưu DOM.",
+            "en": "Strong web fundamentals: semantic layouts, LocalStorage persistence, Chart.js, PWA, and crisp Vanilla CSS."
+          }
+        },
+        {
+          "id": "python",
+          "label": "Python",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Viết script đối chiếu BOM vật tư, tính hao hụt feeder, làm sạch và chuẩn hóa báo cáo Excel/CSV.",
+            "en": "Writing scripts to reconcile SMT BOMs, compute feeder attrition, and clean Excel/CSV reports."
+          }
+        },
+        {
+          "id": "autohotkey",
+          "label": "AutoHotkey",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Thiết kế macro bàn phím rút gọn chuỗi nhập liệu lặp lại trên hệ thống ERP/MES nhà máy.",
+            "en": "Authoring keyboard automation macros to speed up repetitive ERP/MES factory data entry."
+          }
+        },
+        {
+          "id": "git-vercel",
+          "label": "Git & Vercel",
+          "projectIds": ["chamcong", "salary-manager", "telegram-lectures", "haixemphim"],
+          "note": {
+            "vi": "Quản lý mã nguồn có hệ thống, cấu hình CI/CD và triển khai nhanh web app kèm serverless API.",
+            "en": "Clean Git workflows, CI/CD checks, and rapid web + serverless API deployments."
+          }
+        }
+      ]
+    },
+    {
+      "id": "smt",
+      "index": "02",
+      "eyebrow": "MANUFACTURING OPS",
+      "title": {
+        "vi": "Vận hành & Vật tư SMT",
+        "en": "SMT Material & Operations"
+      },
+      "description": {
+        "vi": "Nắm vững luồng cấp phát linh kiện dán bề mặt (SMD), kiểm soát tồn kho thực tế và phối hợp giữ nhịp dây chuyền.",
+        "en": "Hands-on command of SMD component kitting flows, real-time stock accuracy, and production line pacing."
+      },
+      "highlights": {
+        "vi": [
+          "Đối chiếu BOM & hệ số hao hụt feeder trước giờ chuyển mã sản xuất",
+          "Kiểm soát cuộn linh kiện SMD, tồn kho và báo cáo bàn giao ca chính xác"
+        ],
+        "en": [
+          "Pre-changeover BOM verification & feeder attrition control across lines",
+          "Reel-level SMD stock accuracy and clean shift handoff reporting"
+        ]
+      },
+      "tags": [
+        {
+          "id": "smt-control",
+          "label": "SMT Material Control",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Quản lý cuộn linh kiện (reel), kiểm soát mức ẩm/MSD và cấp phát đúng mã linh kiện lên line SMT.",
+            "en": "Managing SMD reels, feeder allocation, and accurate material issuance across active SMT lines."
+          }
+        },
+        {
+          "id": "bom-kitting",
+          "label": "BOM & Kitting",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Bóc tách BOM theo Work Order, đối chiếu số lượng tồn kho và chuẩn bị bộ kit trước giờ chuyển mã.",
+            "en": "Breaking down Work Order BOMs, checking warehouse balance, and staging kitting sets before changeover."
+          }
+        },
+        {
+          "id": "prod-coord",
+          "label": "Production Coordination",
+          "projectIds": ["chamcong", "salary-manager"],
+          "note": {
+            "vi": "Phối hợp giữa kho vật tư, kỹ thuật SMT và tổ sản xuất để đảm bảo tiến độ bàn giao ca.",
+            "en": "Coordinating between warehouse, SMT engineers, and floor leaders to maintain shift output targets."
+          }
+        },
+        {
+          "id": "inventory",
+          "label": "Inventory Tracking",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Theo dõi xuất–nhập–tồn linh kiện theo cuộn, hạn chế lệch kho và cảnh báo sớm mã có nguy cơ thiếu.",
+            "en": "Tracking reel-level stock movements to reduce discrepancies and surface shortage risks early."
+          }
+        },
+        {
+          "id": "excel-report",
+          "label": "Excel & Data Reporting",
+          "projectIds": ["smt-automation"],
+          "note": {
+            "vi": "Tổ chức bảng biểu sản lượng, hao hụt vật tư và kết hợp Python tự động hóa khâu tổng hợp báo cáo.",
+            "en": "Structuring production and loss reports, enhanced with Python automation to remove manual copy-paste."
+          }
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "code": "ZH",
+      "name": {
+        "vi": "Tiếng Trung (中文)",
+        "en": "Chinese (中文)"
+      },
+      "level": {
+        "vi": "Giao tiếp & Công việc FDI",
+        "en": "Conversational & Factory Work"
+      },
+      "percent": 82,
+      "context": {
+        "vi": "Trao đổi trực tiếp với kỹ sư, quản lý dây chuyền và đọc hiểu tài liệu sản xuất SMT song ngữ.",
+        "en": "Working directly with factory engineers, supervisors, and bilingual SMT production documentation."
+      }
+    },
+    {
+      "code": "EN",
+      "name": {
+        "vi": "Tiếng Anh",
+        "en": "English"
+      },
+      "level": {
+        "vi": "Đọc tài liệu kỹ thuật",
+        "en": "Technical Reading & Docs"
+      },
+      "percent": 72,
+      "context": {
+        "vi": "Nghiên cứu tài liệu API, framework web (React, Next.js, Python) và báo cáo kỹ thuật.",
+        "en": "Reading API specifications, web framework documentation (React, Next.js, Python), and datasheets."
+      }
+    },
+    {
+      "code": "VI",
+      "name": {
+        "vi": "Tiếng Việt",
+        "en": "Vietnamese"
+      },
+      "level": {
+        "vi": "Bản ngữ",
+        "en": "Native"
+      },
+      "percent": 100,
+      "context": {
+        "vi": "Giao tiếp chuyên nghiệp, trình bày tài liệu quy trình và làm việc nhóm hiệu quả.",
+        "en": "Native fluency across technical documentation, cross-team alignment, and operational training."
+      }
+    }
+  ]
+}
