@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phạm Ngọc Hải — Software Engineering &amp; SMT Operations</title>
+  <meta name="description" content="Portfolio &amp; CV cá nhân của Phạm Ngọc Hải — Sinh viên Kỹ thuật Phần mềm, Vận hành &amp; Quản lý Vật tư SMT, xây dựng Web App và công cụ tự động hóa." />
+  <meta name="author" content="Phạm Ngọc Hải" />
+  <link rel="canonical" href="https://phamngochai.cv/" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://phamngochai.cv/" />
+  <meta property="og:title" content="Phạm Ngọc Hải — Software Engineering &amp; SMT Operations" />
+  <meta property="og:description" content="Web App, công cụ tự động hóa (Python, AutoHotkey) và vận hành quản lý vật tư sản xuất SMT." />
+
+  <!-- Fonts (Vietnamese-optimized) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('pnh_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF9F7',
+            ink: '#141413',
+            muted: '#5C5A54',
+            hairline: '#E6E4DE',
+            accent: {
+              DEFAULT: '#0F766E',
+              hover: '#0B5D57',
+              soft: '#EBF5F4',
+              dark: '#2DD4BF',
+            },
+            obsidian: {
+              bg: '#101214',
+              card: '#171A1D',
+              border: '#262A30',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .heading-tight {
+      letter-spacing: -0.03em;
+    }
+    .project-card {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 200ms ease,
+                  box-shadow 200ms ease;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
+    @media print {
+      header, .no-print, #mobile-menu {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #141413 !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        break-inside: avoid;
+      }
+      a[href]:after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-obsidian-bg dark:text-[#F3F3F1] antialiased selection:bg-accent/15 selection:text-accent dark:selection:bg-accent-dark/20 dark:selection:text-accent-dark">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-hairline/90 dark:border-obsidian-border/90 bg-paper/85 dark:bg-obsidian-bg/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-ink text-paper dark:bg-[#F3F3F1] dark:text-obsidian-bg font-mono text-xs font-medium inline-flex items-center justify-center tracking-tight">
+          NH
+        </span>
+        <span class="font-semibold text-sm tracking-tight">phamngochai.cv</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-7 text-sm font-medium text-muted dark:text-[#9E9D97]">
+        <a href="#about" data-i18n="nav.about" class="hover:text-ink dark:hover:text-white transition-colors">Giới thiệu</a>
+        <a href="#skills" data-i18n="nav.skills" class="hover:text-ink dark:hover:text-white transition-colors">Kỹ năng</a>
+        <a href="#projects" data-i18n="nav.projects" class="hover:text-ink dark:hover:text-white transition-colors">Dự án</a>
+        <a href="#contact" data-i18n="nav.contact" class="hover:text-ink dark:hover:text-white transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          id="lang-toggle"
+          type="button"
+          class="h-8 px-2.5 rounded-lg border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card text-xs font-mono font-medium text-muted dark:text-[#C5C4BE] hover:text-ink dark:hover:text-white transition-colors"
+          aria-label="Chuyển ngôn ngữ Việt / Anh"
+        >
+          EN
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          class="h-8 w-8 rounded-lg border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card text-muted dark:text-[#C5C4BE] hover:text-ink dark:hover:text-white inline-flex items-center justify-center transition-colors"
+          aria-label="Chuyển giao diện Sáng / Tối"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="hidden dark:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="block dark:hidden w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+          </svg>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden h-8 w-8 rounded-lg border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card text-muted dark:text-[#C5C4BE] inline-flex items-center justify-center"
+          aria-label="Mở menu"
+          aria-expanded="false"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline dark:border-obsidian-border bg-paper dark:bg-obsidian-bg px-5 py-3">
+      <nav class="flex flex-col gap-2 text-sm font-medium text-muted dark:text-[#C5C4BE]">
+        <a href="#about" data-i18n="nav.about" class="py-1.5 hover:text-ink dark:hover:text-white">Giới thiệu</a>
+        <a href="#skills" data-i18n="nav.skills" class="py-1.5 hover:text-ink dark:hover:text-white">Kỹ năng</a>
+        <a href="#projects" data-i18n="nav.projects" class="py-1.5 hover:text-ink dark:hover:text-white">Dự án</a>
+        <a href="#contact" data-i18n="nav.contact" class="py-1.5 hover:text-ink dark:hover:text-white">Liên hệ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- HERO SECTION -->
+    <section id="about" class="pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-hairline dark:border-obsidian-border">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+
+        <!-- Left: Headline & Bio -->
+        <div class="md:col-span-8 space-y-6">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent dark:text-accent-dark font-medium">
+            Portfolio &amp; Curriculum Vitae
+          </p>
+
+          <div class="space-y-3">
+            <h1 class="heading-tight text-4xl sm:text-5xl font-extrabold text-ink dark:text-white leading-[1.08]">
+              Phạm Ngọc Hải
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-muted dark:text-[#B4B3AC] leading-snug">
+              Software Engineering Student &middot; SMT Material &amp; Production Operations
+            </p>
+          </div>
+
+          <p data-i18n="hero.bio" class="text-[15px] sm:text-base leading-relaxed text-muted dark:text-[#A8A7A0] max-w-2xl">
+            Mình kết hợp tư duy kỹ thuật phần mềm với kinh nghiệm thực chiến trong vận hành và quản lý vật tư dây chuyền SMT.
+            Tập trung xây dựng các ứng dụng web tối giản và công cụ tự động hóa giúp giảm thao tác thủ công, chuẩn hóa dữ liệu chấm công, sản lượng và công việc hằng ngày.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+            <!-- Nếu bạn có file cv.pdf cùng thư mục, đổi onclick thành href="./cv.pdf" download -->
+            <button
+              id="download-cv-btn"
+              type="button"
+              onclick="window.print()"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-ink text-paper dark:bg-[#F3F3F1] dark:text-obsidian-bg text-sm font-semibold hover:opacity-90 transition-opacity"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span data-i18n="hero.cv">Tải / In CV (PDF)</span>
+            </button>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card text-ink dark:text-[#F3F3F1] text-sm font-semibold hover:border-ink/40 dark:hover:border-white/30 transition-colors"
+            >
+              <span data-i18n="hero.contact">Liên hệ nhanh</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <a
+              href="https://github.com/haibanhvinhtuy1111"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-muted dark:text-[#A8A7A0] hover:text-ink dark:hover:text-white transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Avatar & Quick Profile Metadata -->
+        <div class="md:col-span-4">
+          <div class="rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div class="flex items-center gap-4 pb-5 border-b border-hairline dark:border-obsidian-border">
+              <!-- Mẹo: Để dùng ảnh cá nhân, tải file avatar.jpg lên cùng thư mục GitHub và đổi src thành "./avatar.jpg" -->
+              <div class="relative w-16 h-16 rounded-xl overflow-hidden bg-accent-soft dark:bg-accent/20 border border-hairline dark:border-obsidian-border shrink-0 flex items-center justify-center">
+                <img
+                  src="https://avatars.githubusercontent.com/u/177933628?v=4"
+                  alt="Ảnh đại diện Phạm Ngọc Hải"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="hidden w-full h-full items-center justify-center font-mono text-lg font-semibold text-accent dark:text-accent-dark">
+                  PNH
+                </span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-semibold text-sm text-ink dark:text-white truncate">Phạm Ngọc Hải</p>
+                <p class="font-mono text-xs text-muted dark:text-[#9E9D97] mt-0.5">Vietnam</p>
+              </div>
+            </div>
+
+            <dl class="pt-4 space-y-3 text-xs">
+              <div class="flex items-start justify-between gap-3">
+                <dt data-i18n="meta.roleLabel" class="text-muted dark:text-[#9E9D97]">Định hướng</dt>
+                <dd class="text-right font-medium text-ink dark:text-[#EAEAE6]">Web Dev &amp; Automation</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3">
+                <dt data-i18n="meta.opsLabel" class="text-muted dark:text-[#9E9D97]">Chuyên môn</dt>
+                <dd class="text-right font-medium text-ink dark:text-[#EAEAE6]">SMT Material &amp; Ops</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3">
+                <dt data-i18n="meta.langLabel" class="text-muted dark:text-[#9E9D97]">Ngoại ngữ</dt>
+                <dd data-i18n="meta.langValue" class="text-right font-medium text-ink dark:text-[#EAEAE6]">Tiếng Trung (Công việc)</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3">
+                <dt class="text-muted dark:text-[#9E9D97]">Website</dt>
+                <dd class="text-right font-mono text-accent dark:text-accent-dark">phamngochai.cv</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-hairline dark:border-obsidian-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted dark:text-[#9E9D97] mb-2">01 / Capabilities</p>
+          <h2 data-i18n="skills.title" class="heading-tight text-2xl sm:text-3xl font-bold text-ink dark:text-white">
+            Kỹ năng &amp; Chuyên môn
+          </h2>
+        </div>
+        <p data-i18n="skills.subtitle" class="text-sm text-muted dark:text-[#9E9D97] max-w-md">
+          Kết hợp giữa lập trình ứng dụng, tự động hóa quy trình và thực tế vận hành dây chuyền sản xuất.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Skill Pillar 1: Programming -->
+        <article class="rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs text-accent dark:text-accent-dark font-medium mb-3">SOFTWARE &amp; AUTOMATION</p>
+            <h3 data-i18n="skills.devTitle" class="text-lg font-bold text-ink dark:text-white mb-2">Lập trình &amp; Tự động hóa</h3>
+            <p data-i18n="skills.devDesc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Xây dựng web app nhẹ, responsive trên di động và viết script tối ưu tác vụ lặp lại trong công việc.
+            </p>
+          </div>
+          <ul class="flex flex-wrap gap-2">
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">HTML / CSS / JS</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">Next.js</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">Python</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">AutoHotkey</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">Tailwind CSS</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-mono">Git &amp; Vercel</li>
+          </ul>
+        </article>
+
+        <!-- Skill Pillar 2: SMT Operations -->
+        <article class="rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs text-accent dark:text-accent-dark font-medium mb-3">MANUFACTURING</p>
+            <h3 data-i18n="skills.smtTitle" class="text-lg font-bold text-ink dark:text-white mb-2">Vận hành &amp; Vật tư SMT</h3>
+            <p data-i18n="skills.smtDesc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Nắm vững luồng cấp phát linh kiện, kiểm soát tồn kho và phối hợp đảm bảo tiến độ dây chuyền SMT.
+            </p>
+          </div>
+          <ul class="flex flex-wrap gap-2">
+            <li data-i18n="skills.smt1" class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-medium">Quản lý vật tư SMT</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-medium">BOM &amp; Kitting</li>
+            <li data-i18n="skills.smt3" class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-medium">Điều phối sản xuất</li>
+            <li data-i18n="skills.smt4" class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-medium">Kiểm soát tồn kho</li>
+            <li class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border text-xs font-medium">Excel / Data Report</li>
+          </ul>
+        </article>
+
+        <!-- Skill Pillar 3: Languages -->
+        <article class="rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs text-accent dark:text-accent-dark font-medium mb-3">COMMUNICATION</p>
+            <h3 data-i18n="skills.langTitle" class="text-lg font-bold text-ink dark:text-white mb-2">Tiếng Trung &amp; Giao tiếp</h3>
+            <p data-i18n="skills.langDesc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Làm việc trực tiếp với kỹ sư, quản lý và tài liệu sản xuất trong môi trường nhà máy FDI.
+            </p>
+          </div>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center justify-between border-t border-hairline dark:border-obsidian-border pt-2.5">
+              <span data-i18n="skills.cn" class="font-medium text-ink dark:text-white">Tiếng Trung (中文)</span>
+              <span data-i18n="skills.cnLevel" class="text-xs font-mono text-accent dark:text-accent-dark">Giao tiếp &amp; Công việc</span>
+            </li>
+            <li class="flex items-center justify-between border-t border-hairline dark:border-obsidian-border pt-2.5">
+              <span data-i18n="skills.en" class="font-medium text-ink dark:text-white">Tiếng Anh</span>
+              <span data-i18n="skills.enLevel" class="text-xs font-mono text-muted dark:text-[#9E9D97]">Đọc tài liệu kỹ thuật</span>
+            </li>
+            <li class="flex items-center justify-between border-t border-hairline dark:border-obsidian-border pt-2.5">
+              <span data-i18n="skills.vi" class="font-medium text-ink dark:text-white">Tiếng Việt</span>
+              <span data-i18n="skills.viLevel" class="text-xs font-mono text-muted dark:text-[#9E9D97]">Bản ngữ</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-hairline dark:border-obsidian-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted dark:text-[#9E9D97] mb-2">02 / Selected Work</p>
+          <h2 data-i18n="projects.title" class="heading-tight text-2xl sm:text-3xl font-bold text-ink dark:text-white">
+            Dự án cá nhân
+          </h2>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="inline-flex items-center gap-1 p-1 rounded-lg border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card no-print self-start sm:self-auto" role="tablist" aria-label="Lọc dự án">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium bg-ink text-paper dark:bg-[#F3F3F1] dark:text-obsidian-bg transition-colors" data-i18n="projects.filterAll">Tất cả</button>
+          <button type="button" data-filter="webapp" class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted dark:text-[#A8A7A0] hover:text-ink dark:hover:text-white transition-colors">Web App</button>
+          <button type="button" data-filter="automation" class="filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted dark:text-[#A8A7A0] hover:text-ink dark:hover:text-white transition-colors" data-i18n="projects.filterAuto">Tự động hóa</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Project 1 -->
+        <article data-category="webapp" class="project-card rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between hover:border-ink/30 dark:hover:border-white/25 hover:shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Web App &middot; PWA</span>
+              <div class="flex items-center gap-3 text-xs font-medium no-print">
+                <a href="https://chamconglinko.vercel.app" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors">Demo &nearr;</a>
+                <a href="https://github.com/haibanhvinhtuy1111/chamcong" target="_blank" rel="noopener noreferrer" class="text-muted dark:text-[#9E9D97] hover:text-ink dark:hover:text-white transition-colors">GitHub</a>
+              </div>
+            </div>
+            <h3 data-i18n="p1.title" class="text-lg font-bold text-ink dark:text-white mb-2">Chấm Công &amp; Bảng Tính Lương</h3>
+            <p data-i18n="p1.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Ứng dụng web tối ưu cho điện thoại giúp theo dõi ngày công, tăng ca, tính lương tự động kèm biểu đồ trực quan và chế độ Dark Mode.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-obsidian-border text-[11px] font-mono text-muted dark:text-[#9E9D97]">
+            <span>HTML</span><span>&middot;</span><span>Tailwind CSS</span><span>&middot;</span><span>Chart.js</span><span>&middot;</span><span>Vercel</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-category="webapp" class="project-card rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between hover:border-ink/30 dark:hover:border-white/25 hover:shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Web App &middot; Utility</span>
+              <div class="flex items-center gap-3 text-xs font-medium no-print">
+                <a href="https://salary-manager-orpin.vercel.app" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors">Demo &nearr;</a>
+                <a href="https://github.com/haibanhvinhtuy1111/salary-manager" target="_blank" rel="noopener noreferrer" class="text-muted dark:text-[#9E9D97] hover:text-ink dark:hover:text-white transition-colors">GitHub</a>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-ink dark:text-white mb-2">Dobest Salary Pro</h3>
+            <p data-i18n="p2.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Công cụ quản lý công ca và tính lương chi tiết cho nhân sự khối sản xuất, hỗ trợ lưu dữ liệu cục bộ nhanh và ổn định.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-obsidian-border text-[11px] font-mono text-muted dark:text-[#9E9D97]">
+            <span>HTML</span><span>&middot;</span><span>JavaScript</span><span>&middot;</span><span>LocalStorage</span><span>&middot;</span><span>Vercel</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-category="webapp" class="project-card rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between hover:border-ink/30 dark:hover:border-white/25 hover:shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Web App &middot; API</span>
+              <div class="flex items-center gap-3 text-xs font-medium no-print">
+                <a href="https://telegram-lectures.vercel.app" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors">Demo &nearr;</a>
+                <a href="https://github.com/haibanhvinhtuy1111/telegram-lectures" target="_blank" rel="noopener noreferrer" class="text-muted dark:text-[#9E9D97] hover:text-ink dark:hover:text-white transition-colors">GitHub</a>
+              </div>
+            </div>
+            <h3 data-i18n="p3.title" class="text-lg font-bold text-ink dark:text-white mb-2">Drive Bài Giảng (Telegram Lectures)</h3>
+            <p data-i18n="p3.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Giao diện kiểu Google Drive giúp tổ chức, tìm kiếm và xem lại tài liệu học tập kết nối API serverless gọn nhẹ.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-obsidian-border text-[11px] font-mono text-muted dark:text-[#9E9D97]">
+            <span>JavaScript</span><span>&middot;</span><span>Serverless API</span><span>&middot;</span><span>Responsive UI</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-category="webapp" class="project-card rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col justify-between hover:border-ink/30 dark:hover:border-white/25 hover:shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accent-dark font-medium">Next.js App</span>
+              <div class="flex items-center gap-3 text-xs font-medium no-print">
+                <a href="https://haixemphimm.vercel.app" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors">Demo &nearr;</a>
+                <a href="https://github.com/haibanhvinhtuy1111/haixemphim" target="_blank" rel="noopener noreferrer" class="text-muted dark:text-[#9E9D97] hover:text-ink dark:hover:text-white transition-colors">GitHub</a>
+              </div>
+            </div>
+            <h3 data-i18n="p4.title" class="text-lg font-bold text-ink dark:text-white mb-2">Web Xem Phim (Next.js)</h3>
+            <p data-i18n="p4.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed mb-5">
+              Ứng dụng web xây dựng trên Next.js App Router tích hợp nguồn API phim, tìm kiếm nhanh và tối ưu tải trang.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-obsidian-border text-[11px] font-mono text-muted dark:text-[#9E9D97]">
+            <span>Next.js</span><span>&middot;</span><span>React</span><span>&middot;</span><span>REST API</span><span>&middot;</span><span>Vercel</span>
+          </div>
+        </article>
+
+        <!-- Project 5: Automation (Python + AutoHotkey) -->
+        <article data-category="automation" class="project-card md:col-span-2 rounded-2xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 hover:border-ink/30 dark:hover:border-white/25 hover:shadow-sm">
+          <div class="max-w-2xl">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accent-dark font-medium mb-2">Automation Toolkit &middot; Internal</p>
+            <h3 data-i18n="p5.title" class="text-lg font-bold text-ink dark:text-white mb-2">Bộ công cụ Tự động hóa Dữ liệu &amp; Vận hành SMT</h3>
+            <p data-i18n="p5.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed">
+              Các script Python và macro AutoHotkey hỗ trợ đối chiếu BOM vật tư, chuẩn hóa bảng báo cáo Excel và rút ngắn thao tác nhập liệu lặp lại trên hệ thống quản lý sản xuất.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-2 shrink-0">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-muted dark:text-[#9E9D97]">
+              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border">Python</span>
+              <span class="px-2.5 py-1 rounded-md bg-paper dark:bg-obsidian-bg border border-hairline dark:border-obsidian-border">AutoHotkey</span>
+            </div>
+            <a href="https://github.com/haibanhvinhtuy1111" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors no-print">
+              <span data-i18n="p5.cta">Xem thêm trên GitHub</span> &nearr;
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-5">
+          <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted dark:text-[#9E9D97] mb-2">03 / Contact</p>
+          <h2 data-i18n="contact.title" class="heading-tight text-2xl sm:text-3xl font-bold text-ink dark:text-white mb-3">
+            Kết nối &amp; Liên hệ
+          </h2>
+          <p data-i18n="contact.desc" class="text-sm text-muted dark:text-[#A8A7A0] leading-relaxed">
+            Sẵn sàng trao đổi về cơ hội thực tập, vị trí Software Engineering, công cụ tự động hóa hoặc vận hành sản xuất SMT.
+          </p>
+        </div>
+
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Email (Hãy thay địa chỉ email thật của bạn ở 2 chỗ bên dưới) -->
+          <div class="rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="font-mono text-[11px] uppercase text-muted dark:text-[#9E9D97]">Email</p>
+              <a id="email-link" href="mailto:phamngochai@example.com" class="text-sm font-semibold text-ink dark:text-white hover:text-accent dark:hover:text-accent-dark truncate block mt-0.5">
+                phamngochai@example.com
+              </a>
+            </div>
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email="phamngochai@example.com"
+              class="no-print shrink-0 px-2.5 py-1.5 rounded-lg border border-hairline dark:border-obsidian-border text-xs font-medium text-muted dark:text-[#C5C4BE] hover:text-ink dark:hover:text-white transition-colors"
+            >
+              Copy
+            </button>
+          </div>
+
+          <!-- GitHub -->
+          <a href="https://github.com/haibanhvinhtuy1111" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-4 hover:border-ink/35 dark:hover:border-white/30 transition-colors block">
+            <p class="font-mono text-[11px] uppercase text-muted dark:text-[#9E9D97]">GitHub</p>
+            <p class="text-sm font-semibold text-ink dark:text-white mt-0.5 truncate">@haibanhvinhtuy1111 &nearr;</p>
+          </a>
+
+          <!-- Zalo (Thay SĐT Zalo thật của bạn vào link https://zalo.me/0xxxxxxxxx) -->
+          <a href="https://zalo.me/0000000000" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-4 hover:border-ink/35 dark:hover:border-white/30 transition-colors block">
+            <p class="font-mono text-[11px] uppercase text-muted dark:text-[#9E9D97]">Zalo</p>
+            <p class="text-sm font-semibold text-ink dark:text-white mt-0.5 truncate">zalo.me/your-phone &nearr;</p>
+          </a>
+
+          <!-- Telegram (Thay username Telegram thật của bạn vào link https://t.me/username) -->
+          <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-hairline dark:border-obsidian-border bg-white dark:bg-obsidian-card p-4 hover:border-ink/35 dark:hover:border-white/30 transition-colors block">
+            <p class="font-mono text-[11px] uppercase text-muted dark:text-[#9E9D97]">Telegram</p>
+            <p class="text-sm font-semibold text-ink dark:text-white mt-0.5 truncate">@your_telegram &nearr;</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-hairline dark:border-obsidian-border py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted dark:text-[#8E8D87]">
+      <p>&copy; <span id="year">2026</span> Phạm Ngọc Hải &middot; phamngochai.cv</p>
+      <a href="#top" data-i18n="footer.top" class="hover:text-ink dark:hover:text-white transition-colors no-print">Lên đầu trang &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('pnh_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    // Mobile menu
+    var mobileBtn = document.getElementById('mobile-menu-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', function () {
+      var open = !mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Project filter
+    var filterBtns = document.querySelectorAll('.filter-btn');
+    var projectCards = document.querySelectorAll('#projects-grid article');
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(function (b) {
+          var active = b === btn;
+          b.className = active
+            ? 'filter-btn px-3 py-1.5 rounded-md text-xs font-medium bg-ink text-paper dark:bg-[#F3F3F1] dark:text-obsidian-bg transition-colors'
+            : 'filter-btn px-3 py-1.5 rounded-md text-xs font-medium text-muted dark:text-[#A8A7A0] hover:text-ink dark:hover:text-white transition-colors';
+        });
+        projectCards.forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    // Copy email
+    var copyBtn = document.getElementById('copy-email-btn');
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(function () {
+          var prev = copyBtn.textContent;
+          copyBtn.textContent = currentLang === 'vi' ? 'Đã chép' : 'Copied';
+          setTimeout(function () { copyBtn.textContent = prev; }, 1600);
+        });
+      }
+    });
+
+    // VI / EN Language switcher
+    var dict = {
+      vi: {
+        'nav.about': 'Giới thiệu',
+        'nav.skills': 'Kỹ năng',
+        'nav.projects': 'Dự án',
+        'nav.contact': 'Liên hệ',
+        'hero.bio': 'Mình kết hợp tư duy kỹ thuật phần mềm với kinh nghiệm thực chiến trong vận hành và quản lý vật tư dây chuyền SMT. Tập trung xây dựng các ứng dụng web tối giản và công cụ tự động hóa giúp giảm thao tác thủ công, chuẩn hóa dữ liệu chấm công, sản lượng và công việc hằng ngày.',
+        'hero.cv': 'Tải / In CV (PDF)',
+        'hero.contact': 'Liên hệ nhanh',
+        'meta.roleLabel': 'Định hướng',
+        'meta.opsLabel': 'Chuyên môn',
+        'meta.langLabel': 'Ngoại ngữ',
+        'meta.langValue': 'Tiếng Trung (Công việc)',
+        'skills.title': 'Kỹ năng & Chuyên môn',
+        'skills.subtitle': 'Kết hợp giữa lập trình ứng dụng, tự động hóa quy trình và thực tế vận hành dây chuyền sản xuất.',
+        'skills.devTitle': 'Lập trình & Tự động hóa',
+        'skills.devDesc': 'Xây dựng web app nhẹ, responsive trên di động và viết script tối ưu tác vụ lặp lại trong công việc.',
+        'skills.smtTitle': 'Vận hành & Vật tư SMT',
+        'skills.smtDesc': 'Nắm vững luồng cấp phát linh kiện, kiểm soát tồn kho và phối hợp đảm bảo tiến độ dây chuyền SMT.',
+        'skills.smt1': 'Quản lý vật tư SMT',
+        'skills.smt3': 'Điều phối sản xuất',
+        'skills.smt4': 'Kiểm soát tồn kho',
+        'skills.langTitle': 'Tiếng Trung & Giao tiếp',
+        'skills.langDesc': 'Làm việc trực tiếp với kỹ sư, quản lý và tài liệu sản xuất trong môi trường nhà máy FDI.',
+        'skills.cn': 'Tiếng Trung (中文)',
+        'skills.cnLevel': 'Giao tiếp & Công việc',
+        'skills.en': 'Tiếng Anh',
+        'skills.enLevel': 'Đọc tài liệu kỹ thuật',
+        'skills.vi': 'Tiếng Việt',
+        'skills.viLevel': 'Bản ngữ',
+        'projects.title': 'Dự án cá nhân',
+        'projects.filterAll': 'Tất cả',
+        'projects.filterAuto': 'Tự động hóa',
+        'p1.title': 'Chấm Công & Bảng Tính Lương',
+        'p1.desc': 'Ứng dụng web tối ưu cho điện thoại giúp theo dõi ngày công, tăng ca, tính lương tự động kèm biểu đồ trực quan và chế độ Dark Mode.',
+        'p2.desc': 'Công cụ quản lý công ca và tính lương chi tiết cho nhân sự khối sản xuất, hỗ trợ lưu dữ liệu cục bộ nhanh và ổn định.',
+        'p3.title': 'Drive Bài Giảng (Telegram Lectures)',
+        'p3.desc': 'Giao diện kiểu Google Drive giúp tổ chức, tìm kiếm và xem lại tài liệu học tập kết nối API serverless gọn nhẹ.',
+        'p4.title': 'Web Xem Phim (Next.js)',
+        'p4.desc': 'Ứng dụng web xây dựng trên Next.js App Router tích hợp nguồn API phim, tìm kiếm nhanh và tối ưu tải trang.',
+        'p5.title': 'Bộ công cụ Tự động hóa Dữ liệu & Vận hành SMT',
+        'p5.desc': 'Các script Python và macro AutoHotkey hỗ trợ đối chiếu BOM vật tư, chuẩn hóa bảng báo cáo Excel và rút ngắn thao tác nhập liệu lặp lại trên hệ thống quản lý sản xuất.',
+        'p5.cta': 'Xem thêm trên GitHub',
+        'contact.title': 'Kết nối & Liên hệ',
+        'contact.desc': 'Sẵn sàng trao đổi về cơ hội thực tập, vị trí Software Engineering, công cụ tự động hóa hoặc vận hành sản xuất SMT.',
+        'footer.top': 'Lên đầu trang ↑'
+      },
+      en: {
+        'nav.about': 'About',
+        'nav.skills': 'Skills',
+        'nav.projects': 'Projects',
+        'nav.contact': 'Contact',
+        'hero.bio': 'I combine software engineering fundamentals with hands-on experience in SMT material and production operations. I focus on building lightweight web apps and workflow automation tools that eliminate manual tasks and streamline daily reporting.',
+        'hero.cv': 'Download / Print CV',
+        'hero.contact': 'Quick Contact',
+        'meta.roleLabel': 'Focus',
+        'meta.opsLabel': 'Domain',
+        'meta.langLabel': 'Languages',
+        'meta.langValue': 'Chinese (Working)',
+        'skills.title': 'Skills & Expertise',
+        'skills.subtitle': 'Bridging software development, process automation, and real-world SMT manufacturing operations.',
+        'skills.devTitle': 'Software & Automation',
+        'skills.devDesc': 'Building fast, mobile-friendly web applications and writing scripts to automate repetitive daily workflows.',
+        'skills.smtTitle': 'SMT Material & Operations',
+        'skills.smtDesc': 'Experienced with component kitting, stock control, and coordinating material flow across SMT production lines.',
+        'skills.smt1': 'SMT Material Control',
+        'skills.smt3': 'Production Coordination',
+        'skills.smt4': 'Inventory Tracking',
+        'skills.langTitle': 'Chinese & Communication',
+        'skills.langDesc': 'Working directly with engineers, supervisors, and bilingual technical documentation in FDI factory environments.',
+        'skills.cn': 'Chinese (中文)',
+        'skills.cnLevel': 'Conversational & Work',
+        'skills.en': 'English',
+        'skills.enLevel': 'Technical Reading',
+        'skills.vi': 'Vietnamese',
+        'skills.viLevel': 'Native',
+        'projects.title': 'Selected Projects',
+        'projects.filterAll': 'All',
+        'projects.filterAuto': 'Automation',
+        'p1.title': 'Attendance & Payroll Tracker',
+        'p1.desc': 'Mobile-first web app to track shifts, overtime, and monthly payroll with interactive charts and dark mode support.',
+        'p2.desc': 'Shift and salary calculator tailored for manufacturing staff with fast, reliable local storage persistence.',
+        'p3.title': 'Lecture Drive (Telegram Lectures)',
+        'p3.desc': 'Google Drive-inspired web interface to organize, search, and browse study materials backed by lightweight serverless APIs.',
+        'p4.title': 'Movie Streaming Web App (Next.js)',
+        'p4.desc': 'Modern web application built with Next.js App Router, REST API integration, fast search, and responsive playback.',
+        'p5.title': 'SMT Operations & Data Automation Toolkit',
+        'p5.desc': 'Python scripts and AutoHotkey macros for BOM verification, Excel report formatting, and speeding up repetitive ERP/MES data entry.',
+        'p5.cta': 'View more on GitHub',
+        'contact.title': 'Get in Touch',
+        'contact.desc': 'Open to software engineering internships, automation tooling collaborations, and SMT operations opportunities.',
+        'footer.top': 'Back to top ↑'
+      }
+    };
+
+    var currentLang = 'vi';
+    var langBtn = document.getElementById('lang-toggle');
+    langBtn.addEventListener('click', function () {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      document.documentElement.lang = currentLang;
+      langBtn.textContent = currentLang === 'vi' ? 'EN' : 'VI';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.getAttribute('data-i18n');
+        if (dict[currentLang][key]) {
+          el.textContent = dict[currentLang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
