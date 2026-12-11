@@ -13,8 +13,8 @@
 
   <!-- Main Headline -->
   <text x="86" y="256" fill="#141513" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800" letter-spacing="-2">Phạm Ngọc Hải</text>
-  <text x="86" y="308" fill="#0B6B61" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">Software Engineering &amp; SMT Production Operations</text>
-  <text x="86" y="362" fill="#4A4C46" font-family="system-ui, -apple-system, sans-serif" font-size="21">Web Applications · Python &amp; AutoHotkey Automation · Trilingual FDI Factory Ops</text>
+  <text x="86" y="308" fill="#0B6B61" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700">Software Engineer · SMT Operations</text>
+  <text x="86" y="362" fill="#4A4C46" font-family="system-ui, -apple-system, sans-serif" font-size="20">Web Apps · Python/AutoHotkey Automation · VI/EN/中文</text>
 
   <!-- Tech Chips -->
   <g font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600">
