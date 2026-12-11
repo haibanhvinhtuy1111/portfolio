@@ -1,6 +1,6 @@
 // Minimal offline-resilient Service Worker for phamngochai.cv
 // Strategy: Network-first for HTML & API-bypass; stale-while-revalidate for static assets.
-const CACHE_NAME = 'pnh-portfolio-v3';
+const CACHE_NAME = 'pnh-portfolio-v4';
 const CORE_ASSETS = ['/', '/index.html', '/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
