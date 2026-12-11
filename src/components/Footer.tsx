@@ -1,3 +1,4 @@
+import { pick } from '../data/uiCopy.ts';
 import type { Locale } from '../types/portfolio.ts';
 
 interface FooterProps {
@@ -18,18 +19,21 @@ export function Footer({ name, domain, locale, onOpenPalette }: FooterProps) {
             &copy; {CURRENT_YEAR} {name} &middot; {domain}
           </span>
           <span>
-            {locale === 'vi'
-              ? 'Xây dựng bằng React, TypeScript, Modular CSS & Python/AHK Tooling'
-              : 'Engineered with React, TypeScript, Modular CSS & Python/AHK Tooling'}
+            {pick(
+              locale,
+              'React · TypeScript · Modular CSS · Python / AutoHotkey · Serverless API',
+              'React · TypeScript · Modular CSS · Python / AutoHotkey · Serverless API',
+              'React · TypeScript · 模块化 CSS · Python / AutoHotkey · Serverless 接口',
+            )}
           </span>
         </div>
 
         <div className="footer-actions no-print">
           <button type="button" className="footer-link" onClick={onOpenPalette}>
-            {locale === 'vi' ? 'Bảng lệnh (⌘K)' : 'Command Palette (⌘K)'}
+            {pick(locale, 'Bảng lệnh (⌘K)', 'Command Palette (⌘K)', '命令面板 (⌘K)')}
           </button>
           <a href="#top" className="footer-link">
-            {locale === 'vi' ? 'Lên đầu trang ↑' : 'Back to top ↑'}
+            {pick(locale, 'Lên đầu trang ↑', 'Back to top ↑', '返回顶部 ↑')}
           </a>
         </div>
       </div>

@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Motion System — Subtle Scroll Reveal & View Transitions API Theme Switch
+   ========================================================================== */
+
+/* Progressive scroll-reveal: visible by default unless JS sets data-motion="ready" */
+:root[data-motion='ready'] [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 540ms var(--ease-out),
+    transform 540ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+:root[data-motion='ready'] [data-reveal][data-revealed='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* View Transitions API radial theme sweep */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion='ready'] [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -4,9 +4,9 @@
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography (Vietnamese + Latin + Simplified Chinese) */
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Type Scale */

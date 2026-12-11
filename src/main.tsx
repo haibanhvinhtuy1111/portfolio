@@ -5,6 +5,7 @@ import './styles/reset.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/sections.css';
+import './styles/motion.css';
 import './styles/print.css';
 import App from './App.tsx';
 
@@ -18,3 +19,12 @@ createRoot(rootEl).render(
     <App />
   </StrictMode>,
 );
+
+// Register minimal offline Service Worker only in production builds
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Non-fatal if Service Worker registration is restricted
+    });
+  });
+}

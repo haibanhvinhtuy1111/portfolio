@@ -6,33 +6,40 @@
   "avatarUrl": "https://avatars.githubusercontent.com/u/177933628?v=4",
   "location": {
     "vi": "Việt Nam",
-    "en": "Vietnam"
+    "en": "Vietnam",
+    "zh": "越南"
   },
   "timezone": "Asia/Ho_Chi_Minh",
   "availability": {
     "vi": "Sẵn sàng trao đổi cơ hội Software Engineering & Automation",
-    "en": "Open to Software Engineering & Automation opportunities"
+    "en": "Open to Software Engineering & Automation opportunities",
+    "zh": "开放交流软件工程、流程自动化与 SMT 产线运营机会"
   },
   "headline": {
     "vi": "Kỹ thuật Phần mềm & Vận hành Dây chuyền SMT",
-    "en": "Software Engineering & SMT Production Operations"
+    "en": "Software Engineering & SMT Production Operations",
+    "zh": "软件工程与 SMT 产线物料运营"
   },
   "bio": {
     "vi": "Mình kết hợp tư duy kỹ thuật phần mềm với kinh nghiệm thực chiến trong vận hành và quản lý vật tư dây chuyền SMT. Tập trung xây dựng các ứng dụng web tối ưu cho người dùng thực tế và công cụ tự động hóa Python/AutoHotkey giúp giảm thao tác thủ công, chuẩn hóa dữ liệu chấm công, sản lượng và công việc hằng ngày.",
-    "en": "I bridge software engineering fundamentals with hands-on SMT material control and production line operations. I focus on shipping fast, practical web applications and Python/AutoHotkey automation tools that eliminate repetitive manual tasks and standardize shift, payroll, and factory reporting."
+    "en": "I bridge software engineering fundamentals with hands-on SMT material control and production line operations. I focus on shipping fast, practical web applications and Python/AutoHotkey automation tools that eliminate repetitive manual tasks and standardize shift, payroll, and factory reporting.",
+    "zh": "我将软件工程思维与外资电子厂 SMT 产线物料管控的实战经验相结合，专注于开发轻量高效的移动端 Web 应用，以及基于 Python 与 AutoHotkey 的自动化工具，减少重复人工操作，规范考勤、排班、BOM 核对与日常生产报表。"
   },
   "meta": {
     "focus": {
       "vi": "Web App & Tự động hóa",
-      "en": "Web Dev & Automation"
+      "en": "Web Dev & Automation",
+      "zh": "Web 开发与自动化工具"
     },
     "domain": {
       "vi": "Vật tư & Vận hành SMT",
-      "en": "SMT Material & Ops"
+      "en": "SMT Material & Ops",
+      "zh": "SMT 物料与产线运营"
     },
     "languages": {
       "vi": "Tiếng Trung (Công việc)",
-      "en": "Chinese (Working)"
+      "en": "Chinese (Working)",
+      "zh": "中文（工作沟通）"
     },
     "domainUrl": "phamngochai.cv"
   },
@@ -41,33 +48,39 @@
       "value": "05+",
       "label": {
         "vi": "Sản phẩm & Công cụ",
-        "en": "Shipped Tools & Apps"
+        "en": "Shipped Tools & Apps",
+        "zh": "已上线应用与脚本"
       },
       "detail": {
         "vi": "Web App trên Vercel & Script nội bộ",
-        "en": "Live Vercel web apps & internal scripts"
+        "en": "Live Vercel web apps & internal scripts",
+        "zh": "Vercel 在线应用及产线内部脚本"
       }
     },
     {
       "value": "SMT",
       "label": {
         "vi": "Kinh nghiệm nhà máy",
-        "en": "Factory Domain"
+        "en": "Factory Domain",
+        "zh": "电子制造实战"
       },
       "detail": {
         "vi": "BOM · Kitting · Tồn kho · Điều phối line",
-        "en": "BOM · Kitting · Stock · Line coordination"
+        "en": "BOM · Kitting · Stock · Line coordination",
+        "zh": "BOM 核对 · 齐套备料 · 库存 · 产线协调"
       }
     },
     {
       "value": "03",
       "label": {
         "vi": "Ngôn ngữ làm việc",
-        "en": "Working Languages"
+        "en": "Working Languages",
+        "zh": "三语工作能力"
       },
       "detail": {
         "vi": "Việt (Bản ngữ) · Trung (FDI) · Anh (Tài liệu)",
-        "en": "VI (Native) · ZH (FDI Ops) · EN (Docs)"
+        "en": "VI (Native) · ZH (FDI Ops) · EN (Docs)",
+        "zh": "越南语（母语）· 中文（外企沟通）· 英语（技术文档）"
       }
     }
   ],
@@ -78,15 +91,18 @@
       "track": "engineering",
       "role": {
         "vi": "Sinh viên Kỹ thuật Phần mềm",
-        "en": "Software Engineering Student"
+        "en": "Software Engineering Student",
+        "zh": "软件工程专业在校生"
       },
       "context": {
         "vi": "Phát triển ứng dụng Web & Công cụ Tự động hóa",
-        "en": "Full-stack Web Development & Workflow Automation"
+        "en": "Full-stack Web Development & Workflow Automation",
+        "zh": "全栈 Web 应用开发与工作流自动化"
       },
       "summary": {
         "vi": "Rèn luyện nền tảng lập trình hiện đại (TypeScript, React, Next.js, Python), tập trung thiết kế giao diện rõ ràng, dễ dùng trên di động và tối ưu hiệu năng triển khai serverless.",
-        "en": "Building strong foundations in modern software engineering (TypeScript, React, Next.js, Python), focusing on mobile-first usability, modular architecture, and lightweight serverless deployment."
+        "en": "Building strong foundations in modern software engineering (TypeScript, React, Next.js, Python), focusing on mobile-first usability, modular architecture, and lightweight serverless deployment.",
+        "zh": "系统夯实 TypeScript、React、Next.js 与 Python 开发基础，注重移动端优先体验、模块化代码结构与轻量化 Serverless 部署。"
       },
       "highlights": {
         "vi": [
@@ -98,6 +114,11 @@
           "Shipped 4+ production web apps on Vercel with fast loading and responsive mobile layouts",
           "Integrated REST APIs, GramJS serverless endpoints, HLS playback, and Chart.js visualizations",
           "Applied Git workflows, deterministic data validation, and structured CSV/JSON tooling"
+        ],
+        "zh": [
+          "在 Vercel 独立上线 4+ 款实用 Web 应用，兼顾响应速度与手机端操作手感",
+          "整合 REST API、GramJS Serverless 接口、HLS 流媒体播放与 Chart.js 数据可视化",
+          "坚持 Git 分支协作规范、自动化单元测试与 CSV/JSON 数据校验"
         ]
       }
     },
@@ -107,15 +128,18 @@
       "track": "smt",
       "role": {
         "vi": "Vận hành & Quản lý Vật tư SMT",
-        "en": "SMT Material Control & Line Operations"
+        "en": "SMT Material Control & Line Operations",
+        "zh": "SMT 物料管控与产线运营"
       },
       "context": {
         "vi": "Môi trường nhà máy sản xuất điện tử FDI",
-        "en": "FDI Electronics Manufacturing Environment"
+        "en": "FDI Electronics Manufacturing Environment",
+        "zh": "外资电子制造工厂（FDI）现场环境"
       },
       "summary": {
         "vi": "Trực tiếp theo dõi luồng cấp phát linh kiện SMD, đối chiếu BOM theo lệnh sản xuất (Work Order), kiểm soát tồn kho và phối hợp giao tiếp tiếng Trung với kỹ sư, quản lý dây chuyền.",
-        "en": "Managed SMD component kitting flows, reconciled BOM requirements against work orders, controlled line-side inventory, and coordinated directly in Chinese with factory engineers and supervisors."
+        "en": "Managed SMD component kitting flows, reconciled BOM requirements against work orders, controlled line-side inventory, and coordinated directly in Chinese with factory engineers and supervisors.",
+        "zh": "负责贴片 SMD 元件发料与齐套流程，按工单（Work Order）核对 BOM 与线边库存，并直接使用中文与工程师及产线主管协作推进换线排程。"
       },
       "highlights": {
         "vi": [
@@ -127,6 +151,11 @@
           "Reconciled component BOMs with feeder attrition buffers to flag shortages ahead of line changeovers",
           "Standardized Excel production and inventory handoff sheets to minimize manual reconciliation errors",
           "Communicated daily in Chinese (中文) with engineering leads and factory floor supervisors"
+        ],
+        "zh": [
+          "结合飞达损耗系数提前核对工单 BOM，在转产换线前及时预警缺料风险",
+          "规范 Excel 产量、库存与交接班报表模板，显著降低手工对账出错率",
+          "日常使用中文直接对接外资厂工程团队与产线管理层，高效处理现场异常"
         ]
       }
     },
@@ -136,15 +165,18 @@
       "track": "product",
       "role": {
         "vi": "Xây dựng Công cụ Nội bộ & Tiện ích Nhân sự Sản xuất",
-        "en": "Internal Tooling & Workforce Utility Builder"
+        "en": "Internal Tooling & Workforce Utility Builder",
+        "zh": "产线内部提效工具与实用软件开发"
       },
       "context": {
         "vi": "Chuyển hóa bài toán thực tế thành phần mềm",
-        "en": "Turning Shop-Floor Friction into Software"
+        "en": "Turning Shop-Floor Friction into Software",
+        "zh": "将车间痛点转化为高效数字化工具"
       },
       "summary": {
         "vi": "Từ các thao tác lặp lại hằng ngày tại nhà máy và nhu cầu tính lương ca kíp của anh em sản xuất, tự thiết kế và phát triển các web app chấm công, bảng lương và macro tự động hóa.",
-        "en": "Translated recurring shop-floor bottlenecks and shift-payroll complexity into practical mobile web apps and desktop automation macros used directly in daily routines."
+        "en": "Translated recurring shop-floor bottlenecks and shift-payroll complexity into practical mobile web apps and desktop automation macros used directly in daily routines.",
+        "zh": "针对工厂日常重复录入以及一线员工核对倒班加班工资的实际需求，独立设计并交付考勤薪资 Web 应用与桌面自动化宏脚本。"
       },
       "highlights": {
         "vi": [
@@ -156,6 +188,11 @@
           "Authored Python BOM/Excel reconciliation scripts and AutoHotkey macros for repetitive ERP/MES entry",
           "Created Attendance Tracker & Dobest Salary Pro supporting night shifts, overtime rules, and local persistence",
           "Prioritized offline-first reliability and single-thumb mobile ergonomics for factory workers"
+        ],
+        "zh": [
+          "编写 Python BOM/Excel 自动清洗脚本与 AutoHotkey 快捷键宏，大幅提速 MES/ERP 录入",
+          "打造考勤计薪助手与 Dobest Salary Pro，清晰核算夜班津贴、加班倍率与本地数据存储",
+          "坚持离线可用（Offline-first）与单手移动端交互，适配车间弱网使用场景"
         ]
       }
     }
@@ -170,7 +207,8 @@
       "external": false,
       "hint": {
         "vi": "Phản hồi nhanh qua email công việc",
-        "en": "Direct response for roles & collaborations"
+        "en": "Direct response for roles & collaborations",
+        "zh": "工作机会与项目合作邮件直达"
       }
     },
     {
@@ -181,7 +219,8 @@
       "external": true,
       "hint": {
         "vi": "Mã nguồn dự án & lịch sử commit",
-        "en": "Source repositories & commit activity"
+        "en": "Source repositories & commit activity",
+        "zh": "开源项目仓库与代码提交记录"
       }
     },
     {
@@ -192,7 +231,8 @@
       "external": true,
       "hint": {
         "vi": "Trao đổi nhanh tại Việt Nam",
-        "en": "Fast messaging in Vietnam"
+        "en": "Fast messaging in Vietnam",
+        "zh": "越南本地即时沟通"
       }
     },
     {
@@ -203,7 +243,8 @@
       "external": true,
       "hint": {
         "vi": "Kết nối kỹ thuật & trao đổi dự án",
-        "en": "Technical discussions & quick chat"
+        "en": "Technical discussions & quick chat",
+        "zh": "技术交流与快速联系"
       }
     }
   ]

@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import type { Locale, Theme } from '../types/portfolio.ts';
+import { LOCALE_LABELS, pick } from '../data/uiCopy.ts';
+import type { ThemeToggleOrigin } from '../hooks/useTheme.ts';
+import type { Locale, LocalizedText, Theme } from '../types/portfolio.ts';
 import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './Icons.tsx';
 
 export interface NavItem {
   id: string;
-  label: { vi: string; en: string };
+  label: LocalizedText;
 }
 
 interface HeaderProps {
@@ -15,10 +17,12 @@ interface HeaderProps {
   progress: number;
   locale: Locale;
   theme: Theme;
-  onToggleLocale: () => void;
-  onToggleTheme: () => void;
+  onSelectLocale: (next: Locale) => void;
+  onToggleTheme: (origin?: ThemeToggleOrigin) => void;
   onOpenPalette: () => void;
 }
+
+const LOCALES: readonly Locale[] = ['vi', 'en', 'zh'];
 
 export function Header({
   monogram,
@@ -28,7 +32,7 @@ export function Header({
   progress,
   locale,
   theme,
-  onToggleLocale,
+  onSelectLocale,
   onToggleTheme,
   onOpenPalette,
 }: HeaderProps) {
@@ -52,7 +56,10 @@ export function Header({
           </span>
         </a>
 
-        <nav className="nav-desktop" aria-label={locale === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}>
+        <nav
+          className="nav-desktop"
+          aria-label={pick(locale, 'Điều hướng chính', 'Primary navigation', '主导航')}
+        >
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -71,37 +78,48 @@ export function Header({
             type="button"
             className="cmd-trigger"
             onClick={onOpenPalette}
-            aria-label={locale === 'vi' ? 'Mở bảng lệnh nhanh (Ctrl+K)' : 'Open command palette (Ctrl+K)'}
+            aria-label={pick(
+              locale,
+              'Mở bảng lệnh nhanh (Ctrl+K)',
+              'Open command palette (Ctrl+K)',
+              '打开命令面板 (Ctrl+K)',
+            )}
           >
             <SearchIcon width={14} height={14} />
-            <span>{locale === 'vi' ? 'Đi nhanh' : 'Jump'}</span>
+            <span>{pick(locale, 'Đi nhanh', 'Jump', '快速跳转')}</span>
             <kbd className="kbd">⌘K</kbd>
           </button>
 
-          <button
-            id="lang-toggle"
-            type="button"
-            className="icon-btn"
-            onClick={onToggleLocale}
-            aria-label={locale === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
-            title={locale === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+          <div
+            className="lang-switcher"
+            role="group"
+            aria-label={pick(locale, 'Chọn ngôn ngữ', 'Select language', '切换语言')}
           >
-            {locale === 'vi' ? 'EN' : 'VI'}
-          </button>
+            {LOCALES.map((code) => (
+              <button
+                key={code}
+                id={`lang-${code}`}
+                type="button"
+                className="lang-option"
+                aria-pressed={locale === code}
+                onClick={() => onSelectLocale(code)}
+              >
+                {LOCALE_LABELS[code]}
+              </button>
+            ))}
+          </div>
 
           <button
             id="theme-toggle"
             type="button"
             className="icon-btn"
-            onClick={onToggleTheme}
+            onClick={(event) =>
+              onToggleTheme({ clientX: event.clientX, clientY: event.clientY })
+            }
             aria-label={
               theme === 'dark'
-                ? locale === 'vi'
-                  ? 'Chuyển sang giao diện sáng'
-                  : 'Switch to light theme'
-                : locale === 'vi'
-                  ? 'Chuyển sang giao diện tối'
-                  : 'Switch to dark theme'
+                ? pick(locale, 'Chuyển sang giao diện sáng', 'Switch to light theme', '切换浅色模式')
+                : pick(locale, 'Chuyển sang giao diện tối', 'Switch to dark theme', '切换深色模式')
             }
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
@@ -144,7 +162,9 @@ export function Header({
                 onOpenPalette();
               }}
             >
-              <span>{locale === 'vi' ? 'Mở bảng lệnh nhanh' : 'Open Command Palette'}</span>
+              <span>
+                {pick(locale, 'Mở bảng lệnh nhanh', 'Open Command Palette', '打开命令面板')}
+              </span>
               <span className="kbd">⌘K</span>
             </button>
           </nav>

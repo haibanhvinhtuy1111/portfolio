@@ -9,27 +9,33 @@
     "year": "2026",
     "title": {
       "vi": "Chấm Công & Bảng Tính Lương",
-      "en": "Attendance & Payroll Tracker"
+      "en": "Attendance & Payroll Tracker",
+      "zh": "考勤打卡与月薪统计应用"
     },
     "tagline": {
       "vi": "PWA tối ưu di động theo dõi công ca, tăng ca và biểu đồ thu nhập hằng tháng",
-      "en": "Mobile-first PWA tracking daily shifts, overtime multipliers, and visual monthly payroll"
+      "en": "Mobile-first PWA tracking daily shifts, overtime multipliers, and visual monthly payroll",
+      "zh": "移动端优先 PWA，记录每日班次、加班倍率并生成可视化月度薪资图表"
     },
     "description": {
       "vi": "Ứng dụng web tối ưu cho điện thoại giúp theo dõi ngày công, tăng ca, tính lương tự động kèm biểu đồ trực quan và chế độ Dark Mode.",
-      "en": "Mobile-first web app to track shifts, overtime, and monthly payroll with interactive charts and dark mode support."
+      "en": "Mobile-first web app to track shifts, overtime, and monthly payroll with interactive charts and dark mode support.",
+      "zh": "专为手机端优化的考勤与薪资核算 Web 应用，支持自动统计加班费、交互式收支图表及深色模式。"
     },
     "role": {
       "vi": "Thiết kế giao diện & Lập trình toàn bộ ứng dụng",
-      "en": "Solo UI/UX Design & Front-End Engineering"
+      "en": "Solo UI/UX Design & Front-End Engineering",
+      "zh": "独立负责 UI/UX 设计与前端全流程实现"
     },
     "challenge": {
       "vi": "Nhân sự làm việc theo ca thường ghi chú giờ tăng ca rải rác trong ghi chú điện thoại, dẫn đến khó đối chiếu bảng lương cuối tháng và dễ nhầm hệ số tăng ca ngày thường/cuối tuần.",
-      "en": "Shift workers often scatter overtime logs in phone notes, making month-end payroll verification slow and prone to weekday vs. weekend rate mistakes."
+      "en": "Shift workers often scatter overtime logs in phone notes, making month-end payroll verification slow and prone to weekday vs. weekend rate mistakes.",
+      "zh": "倒班员工常将加班工时零散记在手机备忘录中，月底核对工资条时耗时费力，且容易混淆平时与周末加班倍率。"
     },
     "solution": {
       "vi": "Thiết kế giao diện lịch chấm công chạm nhanh một tay trên điện thoại, tự động cộng dồn công thường, tăng ca, phụ cấp và trực quan hóa xu hướng thu nhập ngay trên biểu đồ Chart.js.",
-      "en": "Built a single-thumb mobile calendar interface that logs shifts in seconds, automatically tallies overtime and allowances, and visualizes income breakdown via Chart.js."
+      "en": "Built a single-thumb mobile calendar interface that logs shifts in seconds, automatically tallies overtime and allowances, and visualizes income breakdown via Chart.js.",
+      "zh": "设计适合单手操作的移动端考勤日历，几秒即可录入当日班次，自动累计基本工时、加班费与津贴，并通过 Chart.js 直观呈现收入结构。"
     },
     "architecture": {
       "vi": [
@@ -43,6 +49,12 @@
         "Interactive payroll and overtime breakdown rendered with Chart.js",
         "Instant browser-side persistence paired with synchronized Light/Dark mode",
         "Zero-latency static hosting deployed on Vercel"
+      ],
+      "zh": [
+        "移动端优先 PWA 交互体验，可直接添加到手机主屏幕随时打开",
+        "集成 Chart.js 实时渲染月度收入构成与加班工时分布",
+        "浏览器本地即时持久化存储，并同步支持浅色 / 深色主题切换",
+        "部署于 Vercel 静态边缘节点，弱网环境下也能瞬间打开"
       ]
     },
     "impact": {
@@ -53,6 +65,10 @@
       "en": [
         "Turns tedious end-of-month overtime checks into an instant visual summary",
         "High-contrast layout stays legible during quick shift breaks on mobile"
+      ],
+      "zh": [
+        "将月底核对考勤与加班工资的耗时从数十分钟缩短至几秒",
+        "高对比度排版设计，方便员工在换班间隙快速核对记录"
       ]
     },
     "stack": ["HTML5", "CSS3", "JavaScript", "Chart.js", "PWA", "Vercel"],
@@ -69,27 +85,33 @@
     "year": "2026",
     "title": {
       "vi": "Dobest Salary Pro",
-      "en": "Dobest Salary Pro"
+      "en": "Dobest Salary Pro",
+      "zh": "Dobest Salary Pro 产线薪资核算工具"
     },
     "tagline": {
       "vi": "Công cụ quản lý công ca và tính lương chi tiết cho khối sản xuất (v5.1)",
-      "en": "Detailed shift & payroll calculator engineered for manufacturing personnel (v5.1)"
+      "en": "Detailed shift & payroll calculator engineered for manufacturing personnel (v5.1)",
+      "zh": "面向制造产线员工的细粒度班次与薪资核算工具（v5.1）"
     },
     "description": {
       "vi": "Công cụ quản lý công ca và tính lương chi tiết cho nhân sự khối sản xuất, hỗ trợ lưu dữ liệu cục bộ nhanh và ổn định.",
-      "en": "Shift and salary calculator tailored for manufacturing staff with fast, reliable local storage persistence."
+      "en": "Shift and salary calculator tailored for manufacturing staff with fast, reliable local storage persistence.",
+      "zh": "贴合工厂薪酬规则的排班与薪资计算工具，支持离线本地保存，运行快速且稳定。"
     },
     "role": {
       "vi": "Phân tích nghiệp vụ lương sản xuất & Phát triển sản phẩm",
-      "en": "Domain Analysis & Full Client Engineering"
+      "en": "Domain Analysis & Full Client Engineering",
+      "zh": "工厂薪酬规则梳理与全前端实现"
     },
     "challenge": {
       "vi": "Cấu trúc lương trong nhà máy sản xuất có nhiều khoản phụ cấp ca đêm, chuyên cần và bảo hiểm cần tính toán minh bạch mà không phụ thuộc kết nối mạng.",
-      "en": "Factory payroll involves intricate night-shift allowances, attendance bonuses, and deductions that staff want to verify reliably even without stable internet."
+      "en": "Factory payroll involves intricate night-shift allowances, attendance bonuses, and deductions that staff want to verify reliably even without stable internet.",
+      "zh": "制造业薪资包含夜班津贴、全勤奖、社保扣款等多项规则，一线人员需要在无网络环境下也能可靠试算与留存记录。"
     },
     "solution": {
       "vi": "Xây dựng ứng dụng offline-first lưu dữ liệu trực tiếp vào LocalStorage, chia rõ các nhóm thu nhập và bảo đảm độ ổn định cao qua nhiều phiên bản cải tiến (v5.1).",
-      "en": "Engineered an offline-first calculator backed by LocalStorage with transparent itemized breakdowns, iteratively hardened through v5.1 for browser stability."
+      "en": "Engineered an offline-first calculator backed by LocalStorage with transparent itemized breakdowns, iteratively hardened through v5.1 for browser stability.",
+      "zh": "采用 Offline-first 架构将记录直接写入 LocalStorage，拆分明晰的收入与扣款明细，并迭代至 v5.1 强化移动端浏览器稳定性。"
     },
     "architecture": {
       "vi": [
@@ -101,6 +123,11 @@
         "Zero-login LocalStorage persistence for instant private calculation",
         "Modularized payroll rules covering base rate, shift differentials, overtime, and deductions",
         "Hardened input parsing and script reliability across mobile browsers"
+      ],
+      "zh": [
+        "免登录 LocalStorage 本地存储，保障个人薪资隐私且秒级读写",
+        "将底薪、夜班补贴、加班倍率与扣项公式独立解耦，清晰透明",
+        "加固字符串解析与边界校验，确保在各类手机浏览器中零崩溃运行"
       ]
     },
     "impact": {
@@ -111,6 +138,10 @@
       "en": [
         "Matches real factory compensation structures with minimal input friction",
         "Remains usable offline anywhere on the shop floor"
+      ],
+      "zh": [
+        "精准匹配制造车间真实薪酬结构，操作简洁直观",
+        "在车间断网或弱网环境下依然稳定可用"
       ]
     },
     "stack": ["HTML5", "JavaScript", "LocalStorage", "Responsive UI", "Vercel"],
@@ -127,27 +158,33 @@
     "year": "2026",
     "title": {
       "vi": "Drive Bài Giảng (Telegram Lectures)",
-      "en": "Lecture Drive (Telegram Lectures)"
+      "en": "Lecture Drive (Telegram Lectures)",
+      "zh": "课程资料云盘（Telegram Lectures）"
     },
     "tagline": {
       "vi": "Không gian tổ chức & tìm kiếm tài liệu học tập kiểu Google Drive nối API serverless",
-      "en": "Google Drive-inspired study library backed by lightweight Telegram serverless APIs"
+      "en": "Google Drive-inspired study library backed by lightweight Telegram serverless APIs",
+      "zh": "类 Google Drive 界面的学习资料库，依托轻量 Telegram Serverless 接口驱动"
     },
     "description": {
       "vi": "Giao diện kiểu Google Drive giúp tổ chức, tìm kiếm và xem lại tài liệu học tập kết nối API serverless gọn nhẹ.",
-      "en": "Google Drive-inspired web interface to organize, search, and browse study materials backed by lightweight serverless APIs."
+      "en": "Google Drive-inspired web interface to organize, search, and browse study materials backed by lightweight serverless APIs.",
+      "zh": "仿 Google Drive 的资料整理与检索界面，通过轻量 Serverless API 连接 Telegram 频道快速查阅课件。"
     },
     "role": {
       "vi": "Thiết kế UI kiểu Drive & Tích hợp Serverless API",
-      "en": "UI Design & Serverless API Integration"
+      "en": "UI Design & Serverless API Integration",
+      "zh": "网盘交互界面设计与 Serverless API 对接"
     },
     "challenge": {
       "vi": "Tài liệu học tập và video bài giảng gửi trong nhóm Telegram thường bị trôi theo dòng tin nhắn, rất khó phân mục theo môn học hoặc tìm lại nhanh khi ôn thi.",
-      "en": "Study files and recorded lectures posted in Telegram channels quickly get buried in chat history, making structured review difficult."
+      "en": "Study files and recorded lectures posted in Telegram channels quickly get buried in chat history, making structured review difficult.",
+      "zh": "发在 Telegram 群组里的课件与录屏视频容易被聊天记录淹没，考前复习时难以按科目快速定位。"
     },
     "solution": {
       "vi": "Tạo giao diện quản lý thư mục và thanh tìm kiếm quen thuộc như Google Drive, kết nối qua Vercel Serverless Functions sử dụng thư viện Telegram (GramJS) để truy xuất tài liệu gọn nhẹ.",
-      "en": "Created a familiar Google Drive-style folder browser and fast search interface backed by Vercel Serverless Functions using the Telegram (GramJS) SDK."
+      "en": "Created a familiar Google Drive-style folder browser and fast search interface backed by Vercel Serverless Functions using the Telegram (GramJS) SDK.",
+      "zh": "打造熟悉的网盘目录浏览与即时搜索界面，后端通过 Vercel Serverless Functions 调用 Telegram（GramJS）SDK 按需拉取课件列表。"
     },
     "architecture": {
       "vi": [
@@ -159,6 +196,11 @@
         "Lightweight `/api` serverless layer integrating Telegram SDK with zero always-on server overhead",
         "Structured folder-and-file layout adapting seamlessly between desktop and mobile viewports",
         "Fast title search eliminating endless scrolling through raw chat feeds"
+      ],
+      "zh": [
+        "轻量 `/api` Serverless 后端直接对接 Telegram SDK，零常驻服务器运维成本",
+        "清晰的目录树与文件列表布局，桌面端与移动端无缝自适应",
+        "支持按标题快速筛选检索，告别反复翻找冗长聊天记录"
       ]
     },
     "impact": {
@@ -169,6 +211,10 @@
       "en": [
         "Transforms unstructured chat uploads into a clean, navigable study repository",
         "Speeds up exam review and resource discovery across devices"
+      ],
+      "zh": [
+        "将零散的聊天文件转化为结构清晰的在线学习资料库",
+        "显著提升同学间的课件共享与跨设备复习效率"
       ]
     },
     "stack": ["JavaScript", "Node.js", "Telegram API", "Serverless Functions", "Vercel"],
@@ -186,27 +232,33 @@
     "year": "2026",
     "title": {
       "vi": "Web Xem Phim (Next.js)",
-      "en": "Movie Streaming Web App (Next.js)"
+      "en": "Movie Streaming Web App (Next.js)",
+      "zh": "在线影视流媒体平台（Next.js）"
     },
     "tagline": {
       "vi": "Ứng dụng Next.js App Router tích hợp REST API, tìm kiếm nhanh & phát luồng HLS",
-      "en": "Next.js App Router app integrating REST film APIs, instant search, and HLS streaming"
+      "en": "Next.js App Router app integrating REST film APIs, instant search, and HLS streaming",
+      "zh": "基于 Next.js App Router 的影视点播应用，整合 REST API、即时搜索与 HLS 播放"
     },
     "description": {
       "vi": "Ứng dụng web xây dựng trên Next.js App Router tích hợp nguồn API phim, tìm kiếm nhanh và tối ưu tải trang.",
-      "en": "Modern web application built with Next.js App Router, REST API integration, fast search, and responsive playback."
+      "en": "Modern web application built with Next.js App Router, REST API integration, fast search, and responsive playback.",
+      "zh": "基于 Next.js App Router 构建的现代影视 Web 应用，支持多源 REST API 聚合检索与流畅流媒体播放。"
     },
     "role": {
       "vi": "Kiến trúc Next.js App Router & Tích hợp trình phát HLS",
-      "en": "Next.js App Router Architecture & HLS Player Integration"
+      "en": "Next.js App Router Architecture & HLS Player Integration",
+      "zh": "Next.js App Router 架构设计与 HLS 播放器集成"
     },
     "challenge": {
       "vi": "Cần xây dựng một trải nghiệm duyệt và phát video trực tuyến nhanh, cấu trúc component rõ ràng, hỗ trợ linh hoạt việc đổi nguồn API thông qua biến môi trường.",
-      "en": "Deliver a fast media-browsing and playback web app with clean component architecture and configurable upstream API endpoints."
+      "en": "Deliver a fast media-browsing and playback web app with clean component architecture and configurable upstream API endpoints.",
+      "zh": "需要构建加载迅速、组件分层清晰的在线影视浏览与播放体验，并支持通过环境变量灵活切换上游片源接口。"
     },
     "solution": {
       "vi": "Tổ chức dự án bài bản với Next.js 14 App Router (`app/`, `components/`, `lib/`), tách riêng cấu hình `API_BASE` qua biến môi trường và tích hợp `hls.js` để phát luồng video ổn định trên nhiều trình duyệt.",
-      "en": "Structured the codebase using Next.js 14 App Router (`app/`, `components/`, `lib/`), externalized `API_BASE` via environment variables, and integrated `hls.js` for adaptive stream playback."
+      "en": "Structured the codebase using Next.js 14 App Router (`app/`, `components/`, `lib/`), externalized `API_BASE` via environment variables, and integrated `hls.js` for adaptive stream playback.",
+      "zh": "使用 Next.js 14 App Router 规范划分 `app/`、`components/` 与 `lib/` 层级，外置 `API_BASE` 环境变量配置，并集成 `hls.js` 保障跨浏览器自适应流畅播放。"
     },
     "architecture": {
       "vi": [
@@ -218,6 +270,11 @@
         "Next.js 14 App Router & React 18 separating routes, reusable components, and `lib/` API clients",
         "Integrated `hls.js` for reliable adaptive streaming across desktop and mobile browsers",
         "Environment-driven `API_BASE` configuration for flexible Vercel deployments"
+      ],
+      "zh": [
+        "Next.js 14 App Router + React 18 清晰解耦路由、复用组件与 `lib/` 接口客户端",
+        "集成 `hls.js` 实现跨桌面与移动浏览器的稳定 HLS 分片流播放",
+        "通过 `API_BASE` 环境变量配置片源地址，部署至 Vercel 即可随时热切换"
       ]
     },
     "impact": {
@@ -228,6 +285,10 @@
       "en": [
         "Demonstrates structured multi-layer React/Next.js architecture and async API orchestration",
         "Smooth catalog discovery and episode switching across screen sizes"
+      ],
+      "zh": [
+        "完整体现多层级 React/Next.js 工程组织能力与异步接口调度经验",
+        "多终端自适应布局，分类浏览与选集切换流畅自然"
       ]
     },
     "stack": ["Next.js 14", "React 18", "HLS.js", "REST API", "CSS", "Vercel"],
@@ -245,38 +306,49 @@
     "year": "2026",
     "title": {
       "vi": "Bộ công cụ Tự động hóa Dữ liệu & Vận hành SMT",
-      "en": "SMT Operations & Data Automation Toolkit"
+      "en": "SMT Operations & Data Automation Toolkit",
+      "zh": "SMT 物料数据与产线自动化工具集"
     },
     "tagline": {
       "vi": "Script Python đối chiếu BOM + macro AutoHotkey tối ưu nhập liệu dây chuyền SMT",
-      "en": "Python BOM reconciliation scripts & AutoHotkey macros accelerating SMT floor workflows"
+      "en": "Python BOM reconciliation scripts & AutoHotkey macros accelerating SMT floor workflows",
+      "zh": "Python BOM 齐套核对脚本 + AutoHotkey 宏工具，全面提速 SMT 现场作业"
     },
     "description": {
       "vi": "Các script Python và macro AutoHotkey hỗ trợ đối chiếu BOM vật tư, chuẩn hóa bảng báo cáo Excel và rút ngắn thao tác nhập liệu lặp lại trên hệ thống quản lý sản xuất.",
-      "en": "Python scripts and AutoHotkey macros for BOM verification, Excel report formatting, and speeding up repetitive ERP/MES data entry."
+      "en": "Python scripts and AutoHotkey macros for BOM verification, Excel report formatting, and speeding up repetitive ERP/MES data entry.",
+      "zh": "结合 Python 脚本与 AutoHotkey 宏命令，自动完成 SMT 工单 BOM 核对、Excel 报表清洗与 MES/ERP 重复录入提效。"
     },
     "role": {
       "vi": "Tác giả kịch bản tự động hóa & Vận hành trực tiếp tại dây chuyền",
-      "en": "Automation Author & Direct SMT Floor Operator"
+      "en": "Automation Author & Direct SMT Floor Operator",
+      "zh": "自动化脚本作者与 SMT 产线一线运营"
     },
     "challenge": {
       "vi": "Khi chuẩn bị chuyển mã (changeover) trên dây chuyền SMT, việc đối chiếu thủ công hàng trăm dòng BOM với tồn kho thực tế và nhập lặp lại mã cuộn linh kiện lên hệ thống MES vừa tốn thời gian vừa dễ sai lệch.",
-      "en": "During SMT line changeovers, manually cross-checking hundreds of BOM lines against warehouse balances and keying repetitive reel codes into MES software is slow and error-prone."
+      "en": "During SMT line changeovers, manually cross-checking hundreds of BOM lines against warehouse balances and keying repetitive reel codes into MES software is slow and error-prone.",
+      "zh": "SMT 产线换线转产前，人工核对数百行 BOM 与库存余量、并在 MES 中重复敲入料盘编码既耗时又极易产生人为差错。"
     },
     "solution": {
       "vi": "Xây dựng script Python tự động tính nhu cầu linh kiện theo lệnh sản xuất (có tính hệ số hao hụt feeder), phân loại mã thiếu vật tư, kết hợp macro AutoHotkey rút gọn thao tác bàn phím lặp lại.",
-      "en": "Built Python reconciliation scripts that calculate net demand with feeder attrition buffers and flag shortages automatically, paired with AutoHotkey macros for repetitive MES/ERP input sequences."
+      "en": "Built Python reconciliation scripts that calculate net demand with feeder attrition buffers and flag shortages automatically, paired with AutoHotkey macros for repetitive MES/ERP input sequences.",
+      "zh": "编写 Python 脚本自动按工单与飞达损耗率核算净需求并标识缺料料号，配合 AutoHotkey v2 快捷键宏自动填充 MES/ERP 表单字段。"
     },
     "architecture": {
       "vi": [
         "Script Python chuẩn hóa dữ liệu BOM/CSV, tính hao hụt feeder (%) và xuất danh sách cảnh báo thiếu hàng",
         "Macro AutoHotkey hỗ trợ điền nhanh trường dữ liệu, chuyển tab và xác nhận bản ghi trên MES/ERP",
-        "Có thể trải nghiệm ngay phiên bản mô phỏng trực tiếp tại mục 03 / SMT Lab bên dưới"
+        "Có thể trải nghiệm ngay phiên bản mô phỏng trực tiếp (hỗ trợ kéo-thả CSV) tại mục 03 / SMT Lab"
       ],
       "en": [
         "Python CLI reconciling BOM vs. on-hand stock with configurable feeder attrition buffers and CSV reporting",
         "AutoHotkey v2 macros streamlining repetitive barcode confirmation and form navigation in ERP/MES",
-        "Interactive browser simulation & reference source code available right below in Section 03 / SMT Lab"
+        "Live interactive browser port (with real CSV upload & inline stock editing) available in Section 03 / SMT Lab"
+      ],
+      "zh": [
+        "Python 命令行工具自动核对 BOM 与库存，支持可调飞达损耗率并导出齐套 CSV 报表",
+        "AutoHotkey v2 宏脚本自动串联料号、批次、数量录入与班次时间戳签发",
+        "可在下方 03 / SMT Lab 实时体验交互版本，支持拖拽上传真实 BOM CSV 与直接编辑库存"
       ]
     },
     "impact": {
@@ -287,6 +359,10 @@
       "en": [
         "Significantly reduces pre-changeover kitting verification time and manual keying errors",
         "Produces clean, consistent handoff reports across shifts"
+      ],
+      "zh": [
+        "显著缩短换线前的齐套排查时间，大幅降低人工录入错漏率",
+        "形成标准化报表输出，方便跨班次快速核对与交接"
       ]
     },
     "stack": ["Python", "AutoHotkey", "CSV / Excel", "SMT BOM", "ERP / MES Workflow"],

@@ -2,27 +2,38 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Locale, LocalizedList, LocalizedText } from '../types/portfolio.ts';
 
 const STORAGE_KEY = 'pnh_locale';
+const LOCALE_ORDER: readonly Locale[] = ['vi', 'en', 'zh'];
+
+function isValidLocale(value: string | null): value is Locale {
+  return value === 'vi' || value === 'en' || value === 'zh';
+}
 
 function readInitialLocale(): Locale {
   if (typeof window !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
     const urlLang = params.get('lang');
-    if (urlLang === 'en' || urlLang === 'vi') return urlLang;
+    if (isValidLocale(urlLang)) return urlLang;
   }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'vi') return saved;
+    if (isValidLocale(saved)) return saved;
   } catch {
     // Ignore storage errors
   }
   return 'vi';
 }
 
+const HTML_LANG_MAP: Record<Locale, string> = {
+  vi: 'vi',
+  en: 'en',
+  zh: 'zh-Hans',
+};
+
 export function useLocale() {
   const [locale, setLocale] = useState<Locale>(readInitialLocale);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
+    document.documentElement.lang = HTML_LANG_MAP[locale];
     try {
       localStorage.setItem(STORAGE_KEY, locale);
     } catch {
@@ -30,8 +41,11 @@ export function useLocale() {
     }
   }, [locale]);
 
-  const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === 'vi' ? 'en' : 'vi'));
+  const cycleLocale = useCallback(() => {
+    setLocale((prev) => {
+      const idx = LOCALE_ORDER.indexOf(prev);
+      return LOCALE_ORDER[(idx + 1) % LOCALE_ORDER.length];
+    });
   }, []);
 
   const t = useCallback(
@@ -44,5 +58,5 @@ export function useLocale() {
     [locale],
   );
 
-  return { locale, setLocale, toggleLocale, t, tList };
+  return { locale, setLocale, cycleLocale, t, tList };
 }

@@ -6,11 +6,13 @@
       "eyebrow": "SOFTWARE & AUTOMATION",
       "title": {
         "vi": "Lập trình & Tự động hóa",
-        "en": "Software & Automation"
+        "en": "Software & Automation",
+        "zh": "软件开发与流程自动化"
       },
       "description": {
         "vi": "Xây dựng web app nhẹ, responsive trên di động và viết script tối ưu các tác vụ lặp lại trong vận hành hằng ngày.",
-        "en": "Building lightweight, mobile-first web apps and pragmatic scripts that eliminate repetitive operational tasks."
+        "en": "Building lightweight, mobile-first web apps and pragmatic scripts that eliminate repetitive operational tasks.",
+        "zh": "开发轻量响应式的移动端 Web 应用，并编写实用脚本消除日常运营中的重复手工操作。"
       },
       "highlights": {
         "vi": [
@@ -20,6 +22,10 @@
         "en": [
           "Mobile-first interfaces with React, Next.js App Router, and clean Vanilla CSS",
           "Deterministic Python & AutoHotkey tooling eliminating repetitive manual work"
+        ],
+        "zh": [
+          "采用 React、Next.js App Router 与模块化 CSS 打造移动端优先界面",
+          "利用 Python 与 AutoHotkey 自动化处理 CSV/Excel 核对与系统录入"
         ]
       },
       "tags": [
@@ -29,7 +35,8 @@
           "projectIds": ["haixemphim"],
           "note": {
             "vi": "Xây dựng giao diện component hóa, kiểm soát kiểu dữ liệu chặt chẽ và quản lý trạng thái rõ ràng.",
-            "en": "Building modular component architectures with strict typing and predictable client state."
+            "en": "Building modular component architectures with strict typing and predictable client state.",
+            "zh": "构建模块化组件架构，通过严格类型约束保证前端状态清晰可维护。"
           }
         },
         {
@@ -38,7 +45,8 @@
           "projectIds": ["haixemphim"],
           "note": {
             "vi": "Sử dụng App Router, tích hợp nguồn REST API phim và tối ưu trải nghiệm tải trang trên Vercel.",
-            "en": "Leveraging App Router, REST API integration, and fast edge delivery on Vercel."
+            "en": "Leveraging App Router, REST API integration, and fast edge delivery on Vercel.",
+            "zh": "基于 App Router 架构对接 REST API 数据源，并在 Vercel 实现快速边缘分发。"
           }
         },
         {
@@ -47,7 +55,8 @@
           "projectIds": ["chamcong", "salary-manager", "telegram-lectures"],
           "note": {
             "vi": "Nắm chắc nền tảng Web chuẩn: thiết kế responsive, LocalStorage, Chart.js, PWA và tối ưu DOM.",
-            "en": "Strong web fundamentals: semantic layouts, LocalStorage persistence, Chart.js, PWA, and crisp Vanilla CSS."
+            "en": "Strong web fundamentals: semantic layouts, LocalStorage persistence, Chart.js, PWA, and crisp Vanilla CSS.",
+            "zh": "扎实掌握语义化布局、LocalStorage 本地存储、Chart.js 图表与 PWA 离线体验。"
           }
         },
         {
@@ -56,7 +65,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Viết script đối chiếu BOM vật tư, tính hao hụt feeder, làm sạch và chuẩn hóa báo cáo Excel/CSV.",
-            "en": "Writing scripts to reconcile SMT BOMs, compute feeder attrition, and clean Excel/CSV reports."
+            "en": "Writing scripts to reconcile SMT BOMs, compute feeder attrition, and clean Excel/CSV reports.",
+            "zh": "编写脚本核对 SMT 工单 BOM、核算飞达损耗并自动输出标准 Excel/CSV 报表。"
           }
         },
         {
@@ -65,7 +75,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Thiết kế macro bàn phím rút gọn chuỗi nhập liệu lặp lại trên hệ thống ERP/MES nhà máy.",
-            "en": "Authoring keyboard automation macros to speed up repetitive ERP/MES factory data entry."
+            "en": "Authoring keyboard automation macros to speed up repetitive ERP/MES factory data entry.",
+            "zh": "编写快捷键宏脚本，加速工厂 ERP/MES 系统的条码核销与批量表单录入。"
           }
         },
         {
@@ -74,7 +85,8 @@
           "projectIds": ["chamcong", "salary-manager", "telegram-lectures", "haixemphim"],
           "note": {
             "vi": "Quản lý mã nguồn có hệ thống, cấu hình CI/CD và triển khai nhanh web app kèm serverless API.",
-            "en": "Clean Git workflows, CI/CD checks, and rapid web + serverless API deployments."
+            "en": "Clean Git workflows, CI/CD checks, and rapid web + serverless API deployments.",
+            "zh": "规范 Git 版本管理、配置 GitHub Actions CI 流水线并快速部署前端与 Serverless 接口。"
           }
         }
       ]
@@ -85,11 +97,13 @@
       "eyebrow": "MANUFACTURING OPS",
       "title": {
         "vi": "Vận hành & Vật tư SMT",
-        "en": "SMT Material & Operations"
+        "en": "SMT Material & Operations",
+        "zh": "SMT 物料与产线运营"
       },
       "description": {
         "vi": "Nắm vững luồng cấp phát linh kiện dán bề mặt (SMD), kiểm soát tồn kho thực tế và phối hợp giữ nhịp dây chuyền.",
-        "en": "Hands-on command of SMD component kitting flows, real-time stock accuracy, and production line pacing."
+        "en": "Hands-on command of SMD component kitting flows, real-time stock accuracy, and production line pacing.",
+        "zh": "熟悉贴片 SMD 元件发料、齐套备料与账实一致管控，协同保障 SMT 产线稳定节拍。"
       },
       "highlights": {
         "vi": [
@@ -99,6 +113,10 @@
         "en": [
           "Pre-changeover BOM verification & feeder attrition control across lines",
           "Reel-level SMD stock accuracy and clean shift handoff reporting"
+        ],
+        "zh": [
+          "转线前完成工单 BOM 齐套核对与飞达抛料损耗预估",
+          "精准管控料盘库存动态并输出规范的班次交接报表"
         ]
       },
       "tags": [
@@ -108,7 +126,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Quản lý cuộn linh kiện (reel), kiểm soát mức ẩm/MSD và cấp phát đúng mã linh kiện lên line SMT.",
-            "en": "Managing SMD reels, feeder allocation, and accurate material issuance across active SMT lines."
+            "en": "Managing SMD reels, feeder allocation, and accurate material issuance across active SMT lines.",
+            "zh": "负责 SMD 料盘流转、飞达站位核对与产线精准发料，严防错料与停线风险。"
           }
         },
         {
@@ -117,7 +136,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Bóc tách BOM theo Work Order, đối chiếu số lượng tồn kho và chuẩn bị bộ kit trước giờ chuyển mã.",
-            "en": "Breaking down Work Order BOMs, checking warehouse balance, and staging kitting sets before changeover."
+            "en": "Breaking down Work Order BOMs, checking warehouse balance, and staging kitting sets before changeover.",
+            "zh": "按工单拆解 BOM 需求、核对仓库实时余量，在换线前完成全套备料。"
           }
         },
         {
@@ -126,7 +146,8 @@
           "projectIds": ["chamcong", "salary-manager"],
           "note": {
             "vi": "Phối hợp giữa kho vật tư, kỹ thuật SMT và tổ sản xuất để đảm bảo tiến độ bàn giao ca.",
-            "en": "Coordinating between warehouse, SMT engineers, and floor leaders to maintain shift output targets."
+            "en": "Coordinating between warehouse, SMT engineers, and floor leaders to maintain shift output targets.",
+            "zh": "衔接仓库、SMT 工程与生产班组，确保换线节拍与班次产出达成。"
           }
         },
         {
@@ -135,7 +156,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Theo dõi xuất–nhập–tồn linh kiện theo cuộn, hạn chế lệch kho và cảnh báo sớm mã có nguy cơ thiếu.",
-            "en": "Tracking reel-level stock movements to reduce discrepancies and surface shortage risks early."
+            "en": "Tracking reel-level stock movements to reduce discrepancies and surface shortage risks early.",
+            "zh": "追踪料盘级进销存明细，减少账实差异并提前暴露潜在缺料料号。"
           }
         },
         {
@@ -144,7 +166,8 @@
           "projectIds": ["smt-automation"],
           "note": {
             "vi": "Tổ chức bảng biểu sản lượng, hao hụt vật tư và kết hợp Python tự động hóa khâu tổng hợp báo cáo.",
-            "en": "Structuring production and loss reports, enhanced with Python automation to remove manual copy-paste."
+            "en": "Structuring production and loss reports, enhanced with Python automation to remove manual copy-paste.",
+            "zh": "构建产量与抛料统计表格，结合 Python 脚本取代繁琐的手工复制粘贴汇总。"
           }
         }
       ]
@@ -155,48 +178,57 @@
       "code": "ZH",
       "name": {
         "vi": "Tiếng Trung (中文)",
-        "en": "Chinese (中文)"
+        "en": "Chinese (中文)",
+        "zh": "中文（普通话）"
       },
       "level": {
         "vi": "Giao tiếp & Công việc FDI",
-        "en": "Conversational & Factory Work"
+        "en": "Conversational & Factory Work",
+        "zh": "工厂日常与工作沟通"
       },
       "percent": 82,
       "context": {
         "vi": "Trao đổi trực tiếp với kỹ sư, quản lý dây chuyền và đọc hiểu tài liệu sản xuất SMT song ngữ.",
-        "en": "Working directly with factory engineers, supervisors, and bilingual SMT production documentation."
+        "en": "Working directly with factory engineers, supervisors, and bilingual SMT production documentation.",
+        "zh": "可直接与外资厂工程师及产线主管沟通协作，熟练阅读中越双语 SMT 作业指导与物料单据。"
       }
     },
     {
       "code": "EN",
       "name": {
         "vi": "Tiếng Anh",
-        "en": "English"
+        "en": "English",
+        "zh": "英语"
       },
       "level": {
         "vi": "Đọc tài liệu kỹ thuật",
-        "en": "Technical Reading & Docs"
+        "en": "Technical Reading & Docs",
+        "zh": "技术文档阅读"
       },
       "percent": 72,
       "context": {
         "vi": "Nghiên cứu tài liệu API, framework web (React, Next.js, Python) và báo cáo kỹ thuật.",
-        "en": "Reading API specifications, web framework documentation (React, Next.js, Python), and datasheets."
+        "en": "Reading API specifications, web framework documentation (React, Next.js, Python), and datasheets.",
+        "zh": "能够高效阅读 API 规范、React/Next.js/Python 官方技术文档及元件规格书（Datasheet）。"
       }
     },
     {
       "code": "VI",
       "name": {
         "vi": "Tiếng Việt",
-        "en": "Vietnamese"
+        "en": "Vietnamese",
+        "zh": "越南语"
       },
       "level": {
         "vi": "Bản ngữ",
-        "en": "Native"
+        "en": "Native",
+        "zh": "母语"
       },
       "percent": 100,
       "context": {
         "vi": "Giao tiếp chuyên nghiệp, trình bày tài liệu quy trình và làm việc nhóm hiệu quả.",
-        "en": "Native fluency across technical documentation, cross-team alignment, and operational training."
+        "en": "Native fluency across technical documentation, cross-team alignment, and operational training.",
+        "zh": "母语水平，擅长撰写清晰流程文档、跨部门沟通与产线新人交接培训。"
       }
     }
   ]

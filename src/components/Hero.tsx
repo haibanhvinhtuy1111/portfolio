@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { pick } from '../data/uiCopy.ts';
 import { useVietnamClock } from '../hooks/useVietnamClock.ts';
 import type { Locale, ProfileData, Theme } from '../types/portfolio.ts';
 import { ArrowRightIcon, DownloadIcon, GitHubIcon } from './Icons.tsx';
@@ -18,12 +19,18 @@ export function Hero({ profile, locale, theme, onPrintCv }: HeroProps) {
   return (
     <section id="about" className="hero-section">
       <div className="container">
-        {/* Editorial Specification Folio Header (no cliché pulsing pill) */}
         <div className="hero-folio-bar">
           <div className="hero-folio-left">
             <span className="hero-folio-accent">FOLIO 2026</span>
             <span className="hero-folio-slash" aria-hidden="true">/</span>
-            <span>CURRICULUM VITAE &amp; ENGINEERING INDEX</span>
+            <span>
+              {pick(
+                locale,
+                'CURRICULUM VITAE & ENGINEERING INDEX',
+                'CURRICULUM VITAE & ENGINEERING INDEX',
+                '个人履历与工程项目索引',
+              )}
+            </span>
           </div>
           <div className="hero-folio-right">
             <span>{profile.location[locale]}</span>
@@ -33,7 +40,6 @@ export function Hero({ profile, locale, theme, onPrintCv }: HeroProps) {
         </div>
 
         <div className="hero-grid">
-          {/* Left Column: Primary Identity & Positioning */}
           <div className="hero-copy">
             <div>
               <h1 className="hero-name">{profile.name}</h1>
@@ -50,16 +56,16 @@ export function Hero({ profile, locale, theme, onPrintCv }: HeroProps) {
                 onClick={onPrintCv}
               >
                 <DownloadIcon />
-                <span>{locale === 'vi' ? 'Tải / In CV (PDF)' : 'Export CV (PDF)'}</span>
+                <span>{pick(locale, 'Tải / In CV (PDF)', 'Export CV (PDF)', '导出 / 打印简历')}</span>
               </button>
 
               <a href="#projects" className="btn btn-secondary">
-                <span>{locale === 'vi' ? 'Xem dự án' : 'Explore Work'}</span>
+                <span>{pick(locale, 'Xem dự án', 'Explore Work', '查看项目')}</span>
                 <ArrowRightIcon />
               </a>
 
               <a href="#smt-lab" className="btn btn-secondary">
-                <span>{locale === 'vi' ? 'Thử SMT Lab' : 'Try SMT Lab'}</span>
+                <span>{pick(locale, 'Thử SMT Lab', 'Try SMT Lab', '体验 SMT 实验室')}</span>
               </a>
 
               <a
@@ -84,14 +90,16 @@ export function Hero({ profile, locale, theme, onPrintCv }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column: Engineering Dossier + Interactive PCB Trace Plate */}
-          <aside className="surface-card dossier-card" aria-label={locale === 'vi' ? 'Hồ sơ tóm tắt' : 'Profile dossier'}>
+          <aside
+            className="surface-card dossier-card"
+            aria-label={pick(locale, 'Hồ sơ tóm tắt', 'Profile dossier', '个人资料概览')}
+          >
             <div className="dossier-identity">
               <div className="dossier-avatar">
                 {!avatarFailed ? (
                   <img
                     src={profile.avatarUrl}
-                    alt={`${locale === 'vi' ? 'Ảnh đại diện' : 'Portrait of'} ${profile.name}`}
+                    alt={`${pick(locale, 'Ảnh đại diện', 'Portrait of', '头像')} ${profile.name}`}
                     onError={() => setAvatarFailed(true)}
                   />
                 ) : (
@@ -109,26 +117,26 @@ export function Hero({ profile, locale, theme, onPrintCv }: HeroProps) {
 
             <dl className="dossier-specs">
               <div className="dossier-spec-row">
-                <dt>{locale === 'vi' ? 'Định hướng' : 'Focus'}</dt>
+                <dt>{pick(locale, 'Định hướng', 'Focus', '发展方向')}</dt>
                 <dd>{profile.meta.focus[locale]}</dd>
               </div>
               <div className="dossier-spec-row">
-                <dt>{locale === 'vi' ? 'Chuyên môn' : 'Domain'}</dt>
+                <dt>{pick(locale, 'Chuyên môn', 'Domain', '专业领域')}</dt>
                 <dd>{profile.meta.domain[locale]}</dd>
               </div>
               <div className="dossier-spec-row">
-                <dt>{locale === 'vi' ? 'Ngoại ngữ' : 'Languages'}</dt>
+                <dt>{pick(locale, 'Ngoại ngữ', 'Languages', '工作语言')}</dt>
                 <dd>{profile.meta.languages[locale]}</dd>
               </div>
               <div className="dossier-spec-row">
-                <dt>Website</dt>
+                <dt>{pick(locale, 'Website', 'Website', '个人网站')}</dt>
                 <dd className="is-mono">{profile.meta.domainUrl}</dd>
               </div>
             </dl>
 
             <PcbTraceCanvas
               theme={theme}
-              captionRight={locale === 'vi' ? 'DI CHUỘT ĐỂ DÒ MẠCH' : 'HOVER TO PROBE'}
+              captionRight={pick(locale, 'DI CHUỘT ĐỂ DÒ MẠCH', 'HOVER TO PROBE', '悬停探测走线')}
             />
           </aside>
         </div>

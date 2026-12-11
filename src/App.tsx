@@ -3,24 +3,31 @@ import { Capabilities } from './components/Capabilities.tsx';
 import { CommandPalette } from './components/CommandPalette.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
 import { Footer } from './components/Footer.tsx';
-import { Header, type NavItem } from './components/Header.tsx';
+import { Header } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
 import { JourneySection } from './components/JourneySection.tsx';
+import { NoteModal } from './components/NoteModal.tsx';
+import { NotesSection } from './components/NotesSection.tsx';
 import { ProjectModal } from './components/ProjectModal.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
 import { SmtWorkbench } from './components/SmtWorkbench.tsx';
 import { Toast } from './components/Toast.tsx';
 import bomSampleJson from './data/bomSample.json';
+import { ENGINEERING_NOTES } from './data/notes.ts';
 import profileJson from './data/profile.json';
 import projectsJson from './data/projects.json';
 import skillsJson from './data/skills.json';
+import { LOCALE_NAMES, NAV_COPY, pick } from './data/uiCopy.ts';
 import { useGitHubProfile } from './hooks/useGitHubProfile.ts';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts.ts';
 import { useLocale } from './hooks/useLocale.ts';
+import { useScrollReveal } from './hooks/useReveal.ts';
 import { useScrollSpy } from './hooks/useScrollSpy.ts';
-import { useTheme } from './hooks/useTheme.ts';
+import { useTheme, type ThemeToggleOrigin } from './hooks/useTheme.ts';
 import type {
   BomSampleData,
+  EngineeringNote,
+  Locale,
   ProfileData,
   ProjectItem,
   SkillsData,
@@ -31,25 +38,17 @@ const profile = profileJson as ProfileData;
 const skills = skillsJson as SkillsData;
 const projects = projectsJson as ProjectItem[];
 const bomSample = bomSampleJson as BomSampleData;
-
-const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'about', label: { vi: 'Giới thiệu', en: 'About' } },
-  { id: 'skills', label: { vi: 'Kỹ năng', en: 'Skills' } },
-  { id: 'projects', label: { vi: 'Dự án', en: 'Projects' } },
-  { id: 'smt-lab', label: { vi: 'SMT Lab', en: 'SMT Lab' } },
-  { id: 'journey', label: { vi: 'Hành trình', en: 'Journey' } },
-  { id: 'contact', label: { vi: 'Liên hệ', en: 'Contact' } },
-] as const;
-
-const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
+const SECTION_IDS = NAV_COPY.map((item) => item.id);
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const { locale, toggleLocale } = useLocale();
+  const { locale, setLocale } = useLocale();
   const { activeId, progress } = useScrollSpy(SECTION_IDS);
   const githubStats = useGitHubProfile(profile.githubUsername);
+  useScrollReveal();
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedNote, setSelectedNote] = useState<EngineeringNote | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -62,7 +61,7 @@ export function App() {
     toastTimerRef.current = window.setTimeout(() => {
       setToastMessage(null);
       toastTimerRef.current = null;
-    }, 2400);
+    }, 2500);
   }, []);
 
   useEffect(() => {
@@ -75,12 +74,14 @@ export function App() {
 
   const handleOpenPalette = useCallback(() => {
     setSelectedProject(null);
+    setSelectedNote(null);
     setPaletteOpen((prev) => !prev);
   }, []);
 
   const handleCloseAll = useCallback(() => {
     setPaletteOpen(false);
     setSelectedProject(null);
+    setSelectedNote(null);
   }, []);
 
   useKeyboardShortcuts({
@@ -98,8 +99,19 @@ export function App() {
   const handleInspectProjectById = useCallback((projectId: string) => {
     const match = projects.find((item) => item.id === projectId);
     if (match) {
+      setSelectedNote(null);
       setSelectedProject(match);
     }
+  }, []);
+
+  const handleOpenProject = useCallback((project: ProjectItem) => {
+    setSelectedNote(null);
+    setSelectedProject(project);
+  }, []);
+
+  const handleOpenNote = useCallback((note: EngineeringNote) => {
+    setSelectedProject(null);
+    setSelectedNote(note);
   }, []);
 
   const handlePrintCv = useCallback(() => {
@@ -113,46 +125,59 @@ export function App() {
     const ok = await copyToClipboard(emailAddress);
     if (ok) {
       showToast(
-        locale === 'vi'
-          ? `Đã sao chép email: ${emailAddress}`
-          : `Copied email: ${emailAddress}`,
+        pick(
+          locale,
+          `Đã sao chép email: ${emailAddress}`,
+          `Copied email: ${emailAddress}`,
+          `已复制邮箱：${emailAddress}`,
+        ),
       );
     }
   }, [emailAddress, locale, showToast]);
 
-  const handleToggleTheme = useCallback(() => {
-    toggleTheme();
-    showToast(
-      theme === 'dark'
-        ? locale === 'vi'
-          ? 'Đã chuyển sang giao diện Sáng'
-          : 'Switched to Light Mode'
-        : locale === 'vi'
-          ? 'Đã chuyển sang giao diện Tối'
-          : 'Switched to Dark Mode',
-    );
-  }, [locale, showToast, theme, toggleTheme]);
+  const handleToggleTheme = useCallback(
+    (origin?: ThemeToggleOrigin) => {
+      toggleTheme(origin);
+      showToast(
+        theme === 'dark'
+          ? pick(locale, 'Đã chuyển sang giao diện Sáng', 'Switched to Light Mode', '已切换至浅色模式')
+          : pick(locale, 'Đã chuyển sang giao diện Tối', 'Switched to Dark Mode', '已切换至深色模式'),
+      );
+    },
+    [locale, showToast, theme, toggleTheme],
+  );
 
-  const handleToggleLocale = useCallback(() => {
-    toggleLocale();
-    showToast(locale === 'vi' ? 'Switched language to English' : 'Đã chuyển sang Tiếng Việt');
-  }, [locale, showToast, toggleLocale]);
+  const handleSelectLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return;
+      setLocale(next);
+      showToast(
+        pick(
+          next,
+          `Đã chuyển ngôn ngữ sang ${LOCALE_NAMES[next]}`,
+          `Language switched to ${LOCALE_NAMES[next]}`,
+          `界面语言已切换为 ${LOCALE_NAMES[next]}`,
+        ),
+      );
+    },
+    [locale, setLocale, showToast],
+  );
 
   return (
     <div id="top">
       <a href="#main-content" className="skip-link">
-        {locale === 'vi' ? 'Bỏ qua đến nội dung chính' : 'Skip to main content'}
+        {pick(locale, 'Bỏ qua đến nội dung chính', 'Skip to main content', '跳至主要内容')}
       </a>
 
       <Header
         monogram={profile.monogram}
         domain={profile.domain}
-        navItems={NAV_ITEMS}
+        navItems={NAV_COPY}
         activeSection={activeId}
         progress={progress}
         locale={locale}
         theme={theme}
-        onToggleLocale={handleToggleLocale}
+        onSelectLocale={handleSelectLocale}
         onToggleTheme={handleToggleTheme}
         onOpenPalette={() => setPaletteOpen(true)}
       />
@@ -175,13 +200,19 @@ export function App() {
           projects={projects}
           githubStats={githubStats}
           locale={locale}
-          onSelectProject={setSelectedProject}
+          onSelectProject={handleOpenProject}
         />
 
         <SmtWorkbench
           bomSample={bomSample}
           locale={locale}
           onNotify={showToast}
+        />
+
+        <NotesSection
+          notes={ENGINEERING_NOTES}
+          locale={locale}
+          onSelectNote={handleOpenNote}
         />
 
         <JourneySection entries={profile.journey} locale={locale} />
@@ -209,18 +240,28 @@ export function App() {
         onSelectProject={setSelectedProject}
       />
 
+      <NoteModal
+        note={selectedNote}
+        notes={ENGINEERING_NOTES}
+        locale={locale}
+        onClose={() => setSelectedNote(null)}
+        onSelectNote={setSelectedNote}
+      />
+
       <CommandPalette
         open={paletteOpen}
         locale={locale}
         theme={theme}
         projects={projects}
+        notes={ENGINEERING_NOTES}
         email={emailAddress}
         githubUrl={`https://github.com/${profile.githubUsername}`}
         onClose={() => setPaletteOpen(false)}
         onNavigateSection={handleNavigateSection}
-        onOpenProject={setSelectedProject}
-        onToggleTheme={handleToggleTheme}
-        onToggleLocale={handleToggleLocale}
+        onOpenProject={handleOpenProject}
+        onOpenNote={handleOpenNote}
+        onToggleTheme={() => handleToggleTheme()}
+        onSelectLocale={handleSelectLocale}
         onCopyEmail={handleCopyEmail}
         onPrintCv={handlePrintCv}
       />
