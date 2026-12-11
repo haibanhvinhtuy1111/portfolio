@@ -6,6 +6,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/sections.css';
 import './styles/motion.css';
+import './styles/v4.css';
 import './styles/print.css';
 import App from './App.tsx';
 

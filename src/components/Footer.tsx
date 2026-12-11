@@ -6,11 +6,22 @@ interface FooterProps {
   domain: string;
   locale: Locale;
   onOpenPalette: () => void;
+  onOpenTerminal: () => void;
+  onOpenAiTwin: () => void;
+  onOpenCvStudio: () => void;
 }
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export function Footer({ name, domain, locale, onOpenPalette }: FooterProps) {
+export function Footer({
+  name,
+  domain,
+  locale,
+  onOpenPalette,
+  onOpenTerminal,
+  onOpenAiTwin,
+  onOpenCvStudio,
+}: FooterProps) {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
@@ -21,19 +32,28 @@ export function Footer({ name, domain, locale, onOpenPalette }: FooterProps) {
           <span>
             {pick(
               locale,
-              'React · TypeScript · Modular CSS · Python / AutoHotkey · Serverless API',
-              'React · TypeScript · Modular CSS · Python / AutoHotkey · Serverless API',
-              'React · TypeScript · 模块化 CSS · Python / AutoHotkey · Serverless 接口',
+              'React · TypeScript · Three.js/GLSL · Rust/WASM · Python · Serverless AI',
+              'React · TypeScript · Three.js/GLSL · Rust/WASM · Python · Serverless AI',
+              'React · TypeScript · Three.js/GLSL · Rust/WASM · Python · Serverless AI',
             )}
           </span>
         </div>
 
-        <div className="footer-actions no-print">
+        <div className="footer-actions no-print" style={{ flexWrap: 'wrap' }}>
+          <button type="button" className="footer-link" onClick={onOpenAiTwin}>
+            AI Twin
+          </button>
+          <button type="button" className="footer-link" onClick={onOpenTerminal}>
+            Terminal (~/$)
+          </button>
+          <button type="button" className="footer-link" onClick={onOpenCvStudio}>
+            CV Studio
+          </button>
           <button type="button" className="footer-link" onClick={onOpenPalette}>
-            {pick(locale, 'Bảng lệnh (⌘K)', 'Command Palette (⌘K)', '命令面板 (⌘K)')}
+            {pick(locale, 'Bảng lệnh (⌘K)', 'Command (⌘K)', '命令面板 (⌘K)')}
           </button>
           <a href="#top" className="footer-link">
-            {pick(locale, 'Lên đầu trang ↑', 'Back to top ↑', '返回顶部 ↑')}
+            {pick(locale, 'Lên đầu ↑', 'Top ↑', '顶部 ↑')}
           </a>
         </div>
       </div>

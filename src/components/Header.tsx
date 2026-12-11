@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LOCALE_LABELS, pick } from '../data/uiCopy.ts';
 import type { ThemeToggleOrigin } from '../hooks/useTheme.ts';
 import type { Locale, LocalizedText, Theme } from '../types/portfolio.ts';
+import { soundEngine } from '../utils/soundEngine.ts';
 import { CloseIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './Icons.tsx';
 
 export interface NavItem {
@@ -17,9 +18,13 @@ interface HeaderProps {
   progress: number;
   locale: Locale;
   theme: Theme;
+  sfxEnabled: boolean;
   onSelectLocale: (next: Locale) => void;
   onToggleTheme: (origin?: ThemeToggleOrigin) => void;
+  onToggleSfx: () => void;
   onOpenPalette: () => void;
+  onOpenAiTwin: () => void;
+  onOpenTerminal: () => void;
 }
 
 const LOCALES: readonly Locale[] = ['vi', 'en', 'zh'];
@@ -32,9 +37,13 @@ export function Header({
   progress,
   locale,
   theme,
+  sfxEnabled,
   onSelectLocale,
   onToggleTheme,
+  onToggleSfx,
   onOpenPalette,
+  onOpenAiTwin,
+  onOpenTerminal,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -66,6 +75,7 @@ export function Header({
               href={`#${item.id}`}
               className="nav-link"
               data-active={activeSection === item.id}
+              onClick={() => soundEngine.play('click')}
             >
               {item.label[locale]}
             </a>
@@ -74,10 +84,40 @@ export function Header({
 
         <div className="header-controls">
           <button
+            id="ai-twin-trigger"
+            type="button"
+            className="header-pill-btn"
+            onClick={() => {
+              soundEngine.play('click');
+              onOpenAiTwin();
+            }}
+            aria-label={pick(locale, 'Mở AI Engineering Twin', 'Open AI Engineering Twin', '打开 AI 履历助手')}
+          >
+            <span>AI</span>
+          </button>
+
+          <button
+            id="terminal-trigger"
+            type="button"
+            className="header-pill-btn header-pill-btn--desktop"
+            onClick={() => {
+              soundEngine.play('click');
+              onOpenTerminal();
+            }}
+            aria-label={pick(locale, 'Mở Terminal tương tác (Ctrl+`)', 'Open interactive terminal (Ctrl+`)', '打开交互式终端 (Ctrl+`)')}
+            title="Workstation Terminal (Ctrl+`)"
+          >
+            <span>~/$</span>
+          </button>
+
+          <button
             id="command-palette-trigger"
             type="button"
             className="cmd-trigger"
-            onClick={onOpenPalette}
+            onClick={() => {
+              soundEngine.play('click');
+              onOpenPalette();
+            }}
             aria-label={pick(
               locale,
               'Mở bảng lệnh nhanh (Ctrl+K)',
@@ -86,7 +126,6 @@ export function Header({
             )}
           >
             <SearchIcon width={14} height={14} />
-            <span>{pick(locale, 'Đi nhanh', 'Jump', '快速跳转')}</span>
             <kbd className="kbd">⌘K</kbd>
           </button>
 
@@ -102,7 +141,10 @@ export function Header({
                 type="button"
                 className="lang-option"
                 aria-pressed={locale === code}
-                onClick={() => onSelectLocale(code)}
+                onClick={() => {
+                  soundEngine.play('click');
+                  onSelectLocale(code);
+                }}
               >
                 {LOCALE_LABELS[code]}
               </button>
@@ -110,12 +152,26 @@ export function Header({
           </div>
 
           <button
+            id="sfx-toggle"
+            type="button"
+            className="header-pill-btn header-pill-btn--desktop"
+            data-active={sfxEnabled}
+            aria-pressed={sfxEnabled}
+            onClick={onToggleSfx}
+            aria-label={sfxEnabled ? 'Mute hardware SFX' : 'Enable hardware micro-SFX'}
+            title={sfxEnabled ? 'Hardware Micro-SFX: ON' : 'Hardware Micro-SFX: OFF'}
+          >
+            <span>SFX</span>
+          </button>
+
+          <button
             id="theme-toggle"
             type="button"
             className="icon-btn"
-            onClick={(event) =>
-              onToggleTheme({ clientX: event.clientX, clientY: event.clientY })
-            }
+            onClick={(event) => {
+              soundEngine.play('switch');
+              onToggleTheme({ clientX: event.clientX, clientY: event.clientY });
+            }}
             aria-label={
               theme === 'dark'
                 ? pick(locale, 'Chuyển sang giao diện sáng', 'Switch to light theme', '切换浅色模式')
@@ -154,6 +210,41 @@ export function Header({
                 <span className="kbd">0{idx + 1}</span>
               </a>
             ))}
+            <button
+              type="button"
+              className="mobile-nav-link"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAiTwin();
+              }}
+            >
+              <span>{pick(locale, 'Hỏi AI Engineering Twin', 'Ask AI Engineering Twin', '打开 AI 履历助手')}</span>
+              <span className="kbd">AI</span>
+            </button>
+            <button
+              type="button"
+              className="mobile-nav-link"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenTerminal();
+              }}
+            >
+              <span>{pick(locale, 'Mở Workstation Terminal', 'Open Workstation Terminal', '打开工程终端')}</span>
+              <span className="kbd">~/$</span>
+            </button>
+            <button
+              type="button"
+              className="mobile-nav-link"
+              onClick={() => {
+                setMobileOpen(false);
+                onToggleSfx();
+              }}
+            >
+              <span>
+                {pick(locale, 'Âm thanh cơ học SFX', 'Hardware Micro-SFX', '机械微音效 SFX')}
+              </span>
+              <span className="kbd">{sfxEnabled ? 'ON' : 'OFF'}</span>
+            </button>
             <button
               type="button"
               className="mobile-nav-link"

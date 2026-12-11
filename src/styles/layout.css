@@ -173,12 +173,14 @@
 
 .lang-option {
   height: 28px;
-  padding: 0 0.46rem;
+  padding: 0 0.48rem;
   border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 0.71rem;
   font-weight: 500;
   color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
