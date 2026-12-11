@@ -1,3 +1,4 @@
+import { pick } from '../data/uiCopy.ts';
 import type { JourneyEntry, Locale } from '../types/portfolio.ts';
 
 interface JourneySectionProps {
@@ -7,19 +8,22 @@ interface JourneySectionProps {
 
 export function JourneySection({ entries, locale }: JourneySectionProps) {
   return (
-    <section id="journey" className="section">
+    <section id="journey" className="section" data-reveal>
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="section-eyebrow">04 / Experience &amp; Track</p>
+            <p className="section-eyebrow">05 / Experience &amp; Track</p>
             <h2 className="section-title">
-              {locale === 'vi' ? 'Hành trình & Thực chiến' : 'Experience & Engineering Track'}
+              {pick(locale, 'Hành trình & Thực chiến', 'Experience & Engineering Track', '成长路径与实战履历')}
             </h2>
           </div>
           <p className="section-subtitle">
-            {locale === 'vi'
-              ? 'Giao điểm giữa học tập Kỹ thuật Phần mềm và áp lực vận hành chính xác trong môi trường sản xuất điện tử.'
-              : 'Where software engineering discipline meets high-tempo electronics manufacturing execution.'}
+            {pick(
+              locale,
+              'Giao điểm giữa học tập Kỹ thuật Phần mềm và áp lực vận hành chính xác trong môi trường sản xuất điện tử.',
+              'Where software engineering discipline meets high-tempo electronics manufacturing execution.',
+              '连接软件工程训练与高节拍电子制造现场管理的复合实践历程。',
+            )}
           </p>
         </div>
 

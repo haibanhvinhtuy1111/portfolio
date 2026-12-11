@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { pick } from '../data/uiCopy.ts';
 import type { Locale, ProjectItem } from '../types/portfolio.ts';
 import {
   ArrowUpRightIcon,
@@ -70,8 +71,8 @@ export function ProjectModal({
               type="button"
               className="icon-btn"
               onClick={() => onSelectProject(prevProject)}
-              aria-label={locale === 'vi' ? 'Dự án trước' : 'Previous project'}
-              title={locale === 'vi' ? 'Dự án trước (←)' : 'Previous project (←)'}
+              aria-label={pick(locale, 'Dự án trước', 'Previous project', '上一个项目')}
+              title={pick(locale, 'Dự án trước (←)', 'Previous project (←)', '上一个项目 (←)')}
             >
               <ChevronLeftIcon />
             </button>
@@ -79,8 +80,8 @@ export function ProjectModal({
               type="button"
               className="icon-btn"
               onClick={() => onSelectProject(nextProject)}
-              aria-label={locale === 'vi' ? 'Dự án kế tiếp' : 'Next project'}
-              title={locale === 'vi' ? 'Dự án kế tiếp (→)' : 'Next project (→)'}
+              aria-label={pick(locale, 'Dự án kế tiếp', 'Next project', '下一个项目')}
+              title={pick(locale, 'Dự án kế tiếp (→)', 'Next project (→)', '下一个项目 (→)')}
             >
               <ChevronRightIcon />
             </button>
@@ -90,7 +91,7 @@ export function ProjectModal({
             type="button"
             className="icon-btn"
             onClick={onClose}
-            aria-label={locale === 'vi' ? 'Đóng cửa sổ chi tiết' : 'Close case study drawer'}
+            aria-label={pick(locale, 'Đóng cửa sổ chi tiết', 'Close case study drawer', '关闭详情抽屉')}
           >
             <CloseIcon />
           </button>
@@ -113,27 +114,27 @@ export function ProjectModal({
 
           <div className="case-meta-grid">
             <div>
-              <p className="case-meta-label">{locale === 'vi' ? 'Vai trò' : 'Role'}</p>
+              <p className="case-meta-label">{pick(locale, 'Vai trò', 'Role', '担任角色')}</p>
               <p className="case-meta-val">{project.role[locale]}</p>
             </div>
             <div>
-              <p className="case-meta-label">{locale === 'vi' ? 'Phân loại' : 'Category'}</p>
+              <p className="case-meta-label">{pick(locale, 'Phân loại', 'Category', '项目类型')}</p>
               <p className="case-meta-val">{project.categoryLabel}</p>
             </div>
           </div>
 
           <div className="case-block">
-            <h4>{locale === 'vi' ? '01 · Bài toán thực tế' : '01 · Problem Context'}</h4>
+            <h4>{pick(locale, '01 · Bài toán thực tế', '01 · Problem Context', '01 · 业务痛点')}</h4>
             <p>{project.challenge[locale]}</p>
           </div>
 
           <div className="case-block">
-            <h4>{locale === 'vi' ? '02 · Giải pháp triển khai' : '02 · Solution Approach'}</h4>
+            <h4>{pick(locale, '02 · Giải pháp triển khai', '02 · Solution Approach', '02 · 解决方案')}</h4>
             <p>{project.solution[locale]}</p>
           </div>
 
           <div className="case-block">
-            <h4>{locale === 'vi' ? '03 · Điểm nhấn kỹ thuật' : '03 · Technical Highlights'}</h4>
+            <h4>{pick(locale, '03 · Điểm nhấn kỹ thuật', '03 · Technical Highlights', '03 · 技术架构要点')}</h4>
             <ul className="case-list">
               {project.architecture[locale].map((point) => (
                 <li key={point}>{point}</li>
@@ -142,7 +143,7 @@ export function ProjectModal({
           </div>
 
           <div className="case-block">
-            <h4>{locale === 'vi' ? '04 · Giá trị mang lại' : '04 · Practical Impact'}</h4>
+            <h4>{pick(locale, '04 · Giá trị mang lại', '04 · Practical Impact', '04 · 实际价值')}</h4>
             <ul className="case-list">
               {project.impact[locale].map((point) => (
                 <li key={point}>{point}</li>
@@ -151,7 +152,7 @@ export function ProjectModal({
           </div>
 
           <div className="case-block">
-            <h4>{locale === 'vi' ? '05 · Công nghệ sử dụng' : '05 · Technology Stack'}</h4>
+            <h4>{pick(locale, '05 · Công nghệ sử dụng', '05 · Technology Stack', '05 · 技术栈')}</h4>
             <div className="skill-tags">
               {project.stack.map((tech) => (
                 <span key={tech} className="mono-tag">
@@ -163,7 +164,9 @@ export function ProjectModal({
         </div>
 
         <div className="case-drawer-footer">
-          <span className="kbd">← / → {locale === 'vi' ? 'chuyển dự án' : 'navigate'} · ESC</span>
+          <span className="kbd">
+            ← / → {pick(locale, 'chuyển dự án', 'navigate', '切换项目')} · ESC
+          </span>
           <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
             <a
               href={project.repoUrl}
@@ -172,7 +175,7 @@ export function ProjectModal({
               className="btn btn-secondary btn-sm"
             >
               <GitHubIcon width={14} height={14} />
-              <span>{locale === 'vi' ? 'Mã nguồn GitHub' : 'Source on GitHub'}</span>
+              <span>{pick(locale, 'Mã nguồn GitHub', 'Source on GitHub', '查看 GitHub 源码')}</span>
             </a>
 
             {project.demoUrl && (
@@ -182,7 +185,7 @@ export function ProjectModal({
                 rel="noopener noreferrer"
                 className="btn btn-accent btn-sm"
               >
-                <span>{locale === 'vi' ? 'Mở Live Demo' : 'Open Live Demo'}</span>
+                <span>{pick(locale, 'Mở Live Demo', 'Open Live Demo', '打开在线演示')}</span>
                 <ArrowUpRightIcon />
               </a>
             )}

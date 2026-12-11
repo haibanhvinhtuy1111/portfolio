@@ -1,14 +1,16 @@
-export type Locale = 'vi' | 'en';
+export type Locale = 'vi' | 'en' | 'zh';
 export type Theme = 'light' | 'dark';
 
 export interface LocalizedText {
   vi: string;
   en: string;
+  zh: string;
 }
 
 export interface LocalizedList {
   vi: string[];
   en: string[];
+  zh: string[];
 }
 
 export interface MetricItem {
@@ -169,4 +171,24 @@ export interface GitHubRepoStats {
   topLanguages: Array<{ name: string; count: number }>;
   repoUpdatedAt: Record<string, string>;
   source: 'live' | 'fallback';
+}
+
+export interface EngineeringNote {
+  slug: string;
+  code: string;
+  publishedAt: string;
+  readMinutes: number;
+  tags: string[];
+  title: LocalizedText;
+  summary: LocalizedText;
+  bodyMarkdown: string;
+}
+
+export interface ContactSubmission {
+  name: string;
+  contact: string;
+  topic: 'software' | 'automation' | 'smt' | 'other';
+  message: string;
+  companyWebsite?: string;
+  locale?: Locale;
 }

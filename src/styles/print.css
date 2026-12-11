@@ -15,11 +15,18 @@
   .no-print,
   .pcb-plate,
   .workbench-section,
+  .notes-section,
+  .contact-form-card,
   .overlay-backdrop,
   .palette-backdrop,
   .toast,
   .skip-link {
     display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   :root,

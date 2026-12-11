@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { pick } from '../data/uiCopy.ts';
 import type { Locale, SkillTag, SkillsData } from '../types/portfolio.ts';
 import { ArrowRightIcon } from './Icons.tsx';
 
@@ -13,19 +14,22 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
   const [selectedTag, setSelectedTag] = useState<SkillTag | null>(defaultTag);
 
   return (
-    <section id="skills" className="section">
+    <section id="skills" className="section" data-reveal>
       <div className="container">
         <div className="section-header">
           <div>
             <p className="section-eyebrow">01 / Capabilities</p>
             <h2 className="section-title">
-              {locale === 'vi' ? 'Kỹ năng & Chuyên môn' : 'Skills & Technical Expertise'}
+              {pick(locale, 'Kỹ năng & Chuyên môn', 'Skills & Technical Expertise', '专业技能与核心能力')}
             </h2>
           </div>
           <p className="section-subtitle">
-            {locale === 'vi'
-              ? 'Kết hợp giữa lập trình ứng dụng web hiện đại, tự động hóa dữ liệu và thực tế vận hành dây chuyền SMT.'
-              : 'Combining modern web engineering, workflow automation, and practical SMT electronics manufacturing operations.'}
+            {pick(
+              locale,
+              'Kết hợp giữa lập trình ứng dụng web hiện đại, tự động hóa dữ liệu và thực tế vận hành dây chuyền SMT.',
+              'Combining modern web engineering, workflow automation, and practical SMT electronics manufacturing operations.',
+              '融合现代 Web 应用开发、数据处理自动化与外资电子厂 SMT 产线一线运营实战。',
+            )}
           </p>
         </div>
 
@@ -50,7 +54,12 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
 
               <div className="capability-tags-wrap">
                 <p className="capability-tags-label no-print">
-                  {locale === 'vi' ? 'Chọn kỹ năng để xem chi tiết' : 'Select tag to inspect usage'}
+                  {pick(
+                    locale,
+                    'Chọn kỹ năng để xem chi tiết',
+                    'Select tag to inspect usage',
+                    '点击标签查看实战应用',
+                  )}
                 </p>
                 <div className="skill-tags" role="group" aria-label={pillar.title[locale]}>
                   {pillar.tags.map((tag) => {
@@ -72,7 +81,6 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
             </article>
           ))}
 
-          {/* Pillar 3: Trilingual Communication Matrix */}
           <article className="surface-card capability-card">
             <div className="capability-top">
               <div className="capability-head">
@@ -80,12 +88,15 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
                 <span className="capability-num">03</span>
               </div>
               <h3 className="capability-title">
-                {locale === 'vi' ? 'Tiếng Trung & Giao tiếp FDI' : 'Chinese & Cross-Team Fluency'}
+                {pick(locale, 'Tiếng Trung & Giao tiếp FDI', 'Chinese & Cross-Team Fluency', '中文与外企跨团队沟通')}
               </h3>
               <p className="capability-desc">
-                {locale === 'vi'
-                  ? 'Làm việc trực tiếp với kỹ sư, quản lý và tài liệu sản xuất song ngữ trong môi trường nhà máy FDI.'
-                  : 'Collaborating directly with engineers, line supervisors, and bilingual production specifications in FDI factories.'}
+                {pick(
+                  locale,
+                  'Làm việc trực tiếp với kỹ sư, quản lý và tài liệu sản xuất song ngữ trong môi trường nhà máy FDI.',
+                  'Collaborating directly with engineers, line supervisors, and bilingual production specifications in FDI factories.',
+                  '在外资电子厂环境中，直接使用中文对接工程师、产线主管与双语生产技术资料。',
+                )}
               </p>
             </div>
 
@@ -106,12 +117,12 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
           </article>
         </div>
 
-        {/* Interactive Skill Detail Bar */}
         {selectedTag && (
           <div className="skill-insight-bar no-print" aria-live="polite">
             <div className="skill-insight-copy">
               <span className="skill-insight-label">
-                {locale === 'vi' ? 'Ứng dụng thực tế' : 'Applied In Practice'} · {selectedTag.label}
+                {pick(locale, 'Ứng dụng thực tế', 'Applied In Practice', '实战应用场景')} ·{' '}
+                {selectedTag.label}
               </span>
               <p className="skill-insight-text">{selectedTag.note[locale]}</p>
             </div>
@@ -121,7 +132,9 @@ export function Capabilities({ skills, locale, onInspectProject }: CapabilitiesP
                 className="btn btn-secondary btn-sm"
                 onClick={() => onInspectProject(selectedTag.projectIds[0])}
               >
-                <span>{locale === 'vi' ? 'Xem dự án áp dụng' : 'Inspect related case study'}</span>
+                <span>
+                  {pick(locale, 'Xem dự án áp dụng', 'Inspect related case study', '查看关联项目')}
+                </span>
                 <ArrowRightIcon />
               </button>
             )}

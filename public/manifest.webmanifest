@@ -1,0 +1,21 @@
+{
+  "name": "Phạm Ngọc Hải — Software Engineering & SMT Operations",
+  "short_name": "phamngochai.cv",
+  "description": "Portfolio & Engineering CV — Web Applications, Python/AutoHotkey Automation & SMT Material Operations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F3EE",
+  "theme_color": "#0B6B61",
+  "lang": "vi",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

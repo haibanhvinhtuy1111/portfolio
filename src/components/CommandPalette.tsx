@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { Locale, ProjectItem, Theme } from '../types/portfolio.ts';
+import { NAV_COPY, pick } from '../data/uiCopy.ts';
+import type { EngineeringNote, Locale, ProjectItem, Theme } from '../types/portfolio.ts';
 import { SearchIcon } from './Icons.tsx';
 
 export interface PaletteAction {
   id: string;
-  group: 'sections' | 'projects' | 'actions';
+  group: 'actions' | 'projects' | 'notes' | 'sections';
   label: string;
   description: string;
-  shortcut?: string;
   run: () => void;
 }
 
@@ -16,13 +16,15 @@ interface CommandPaletteProps {
   locale: Locale;
   theme: Theme;
   projects: ProjectItem[];
+  notes: EngineeringNote[];
   email: string;
   githubUrl: string;
   onClose: () => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenProject: (project: ProjectItem) => void;
+  onOpenNote: (note: EngineeringNote) => void;
   onToggleTheme: () => void;
-  onToggleLocale: () => void;
+  onSelectLocale: (next: Locale) => void;
   onCopyEmail: () => void;
   onPrintCv: () => void;
 }
@@ -36,13 +38,15 @@ function CommandPaletteDialog({
   locale,
   theme,
   projects,
+  notes,
   email,
   githubUrl,
   onClose,
   onNavigateSection,
   onOpenProject,
+  onOpenNote,
   onToggleTheme,
-  onToggleLocale,
+  onSelectLocale,
   onCopyEmail,
   onPrintCv,
 }: CommandPaletteProps) {
@@ -51,50 +55,13 @@ function CommandPaletteDialog({
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const actions = useMemo<PaletteAction[]>(() => {
-    const sections: PaletteAction[] = [
-      {
-        id: 'nav-about',
-        group: 'sections',
-        label: locale === 'vi' ? 'Giới thiệu & Hồ sơ' : 'About & Dossier',
-        description: '#about',
-        run: () => onNavigateSection('about'),
-      },
-      {
-        id: 'nav-skills',
-        group: 'sections',
-        label: locale === 'vi' ? '01 · Kỹ năng & Chuyên môn' : '01 · Skills & Expertise',
-        description: '#skills',
-        run: () => onNavigateSection('skills'),
-      },
-      {
-        id: 'nav-projects',
-        group: 'sections',
-        label: locale === 'vi' ? '02 · Dự án cá nhân' : '02 · Selected Projects',
-        description: '#projects',
-        run: () => onNavigateSection('projects'),
-      },
-      {
-        id: 'nav-lab',
-        group: 'sections',
-        label: locale === 'vi' ? '03 · SMT BOM Automation Lab' : '03 · SMT BOM Automation Lab',
-        description: '#smt-lab',
-        run: () => onNavigateSection('smt-lab'),
-      },
-      {
-        id: 'nav-journey',
-        group: 'sections',
-        label: locale === 'vi' ? '04 · Hành trình & Kinh nghiệm' : '04 · Experience & Track',
-        description: '#journey',
-        run: () => onNavigateSection('journey'),
-      },
-      {
-        id: 'nav-contact',
-        group: 'sections',
-        label: locale === 'vi' ? '05 · Liên hệ' : '05 · Contact',
-        description: '#contact',
-        run: () => onNavigateSection('contact'),
-      },
-    ];
+    const sections: PaletteAction[] = NAV_COPY.map((item, idx) => ({
+      id: `nav-${item.id}`,
+      group: 'sections',
+      label: `0${idx + 1} · ${item.label[locale]}`,
+      description: `#${item.id}`,
+      run: () => onNavigateSection(item.id),
+    }));
 
     const projectItems: PaletteAction[] = projects.map((project) => ({
       id: `prj-${project.id}`,
@@ -104,61 +71,103 @@ function CommandPaletteDialog({
       run: () => onOpenProject(project),
     }));
 
+    const noteItems: PaletteAction[] = notes.map((note) => ({
+      id: `note-${note.slug}`,
+      group: 'notes',
+      label: `${note.code} — ${note.title[locale]}`,
+      description: note.tags.join(' · '),
+      run: () => onOpenNote(note),
+    }));
+
     const quickActions: PaletteAction[] = [
       {
         id: 'act-theme',
         group: 'actions',
         label:
           theme === 'dark'
-            ? locale === 'vi'
-              ? 'Chuyển sang giao diện Sáng'
-              : 'Switch to Light Mode'
-            : locale === 'vi'
-              ? 'Chuyển sang giao diện Tối'
-              : 'Switch to Dark Mode',
-        description: locale === 'vi' ? 'Đổi bảng màu Sáng / Tối' : 'Toggle archival light & graphite dark',
+            ? pick(locale, 'Chuyển sang giao diện Sáng', 'Switch to Light Mode', '切换为浅色主题')
+            : pick(locale, 'Chuyển sang giao diện Tối', 'Switch to Dark Mode', '切换为深色主题'),
+        description: pick(
+          locale,
+          'Đổi bảng màu Sáng / Tối',
+          'Toggle archival light & graphite dark',
+          '切换浅色纸感 / 深色石墨主题',
+        ),
         run: onToggleTheme,
       },
-      {
-        id: 'act-lang',
-        group: 'actions',
-        label: locale === 'vi' ? 'Switch Language to English (EN)' : 'Chuyển ngôn ngữ sang Tiếng Việt (VI)',
-        description: 'VI ↔ EN',
-        run: onToggleLocale,
-      },
+      ...(locale !== 'vi'
+        ? [
+            {
+              id: 'act-lang-vi',
+              group: 'actions' as const,
+              label: 'Chuyển ngôn ngữ sang Tiếng Việt (VI)',
+              description: 'Language → Tiếng Việt',
+              run: () => onSelectLocale('vi'),
+            },
+          ]
+        : []),
+      ...(locale !== 'en'
+        ? [
+            {
+              id: 'act-lang-en',
+              group: 'actions' as const,
+              label: 'Switch Language to English (EN)',
+              description: 'Language → English',
+              run: () => onSelectLocale('en'),
+            },
+          ]
+        : []),
+      ...(locale !== 'zh'
+        ? [
+            {
+              id: 'act-lang-zh',
+              group: 'actions' as const,
+              label: '切换界面语言为简体中文 (中文)',
+              description: 'Language → 简体中文',
+              run: () => onSelectLocale('zh'),
+            },
+          ]
+        : []),
       {
         id: 'act-copy-email',
         group: 'actions',
-        label: locale === 'vi' ? 'Sao chép địa chỉ Email' : 'Copy Email Address',
+        label: pick(locale, 'Sao chép địa chỉ Email', 'Copy Email Address', '复制电子邮箱'),
         description: email,
         run: onCopyEmail,
       },
       {
         id: 'act-print',
         group: 'actions',
-        label: locale === 'vi' ? 'In / Lưu CV định dạng PDF (A4)' : 'Print / Save Resume as PDF (A4)',
+        label: pick(
+          locale,
+          'In / Lưu CV định dạng PDF (A4)',
+          'Print / Save Resume as PDF (A4)',
+          '打印 / 导出 A4 PDF 简历',
+        ),
         description: 'window.print()',
         run: onPrintCv,
       },
       {
         id: 'act-github',
         group: 'actions',
-        label: locale === 'vi' ? 'Mở trang GitHub cá nhân' : 'Open GitHub Profile',
+        label: pick(locale, 'Mở trang GitHub cá nhân', 'Open GitHub Profile', '打开 GitHub 主页'),
         description: githubUrl,
         run: () => window.open(githubUrl, '_blank', 'noopener,noreferrer'),
       },
     ];
 
-    return [...quickActions, ...projectItems, ...sections];
+    return [...quickActions, ...projectItems, ...noteItems, ...sections];
   }, [
     email,
     githubUrl,
     locale,
+    notes,
     onCopyEmail,
     onNavigateSection,
+    onOpenNote,
     onOpenProject,
     onPrintCv,
-    onToggleLocale,
+    onSelectLocale,
     onToggleTheme,
     projects,
     theme,
@@ -181,9 +190,10 @@ function CommandPaletteDialog({
   const safeIndex = filtered.length > 0 ? Math.min(selectedIndex, filtered.length - 1) : 0;
 
   const groups: Array<{ key: PaletteAction['group']; title: string }> = [
-    { key: 'actions', title: locale === 'vi' ? 'Thao tác nhanh' : 'Quick Actions' },
-    { key: 'projects', title: locale === 'vi' ? 'Mở Case Study dự án' : 'Project Case Studies' },
-    { key: 'sections', title: locale === 'vi' ? 'Đi tới mục' : 'Navigate Section' },
+    { key: 'actions', title: pick(locale, 'Thao tác nhanh', 'Quick Actions', '快捷操作') },
+    { key: 'projects', title: pick(locale, 'Case Study dự án', 'Project Case Studies', '项目案例') },
+    { key: 'notes', title: pick(locale, 'Ghi chú kỹ thuật', 'Engineering Notes', '技术笔记') },
+    { key: 'sections', title: pick(locale, 'Đi tới mục', 'Navigate Section', '跳转页面区块') },
   ];
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -209,7 +219,7 @@ function CommandPaletteDialog({
       className="palette-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label={locale === 'vi' ? 'Bảng lệnh điều hướng nhanh' : 'Quick command palette'}
+      aria-label={pick(locale, 'Bảng lệnh điều hướng nhanh', 'Quick command palette', '快捷命令面板')}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -227,11 +237,12 @@ function CommandPaletteDialog({
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder={
-              locale === 'vi'
-                ? 'Tìm dự án, đi tới mục, đổi ngôn ngữ, in CV...'
-                : 'Search projects, jump to section, switch theme or language...'
-            }
+            placeholder={pick(
+              locale,
+              'Tìm dự án, ghi chú, đổi ngôn ngữ VI/EN/中文, in CV...',
+              'Search projects, notes, switch VI/EN/中文, export CV...',
+              '搜索项目、笔记、切换语言（越/英/中）或打印简历…',
+            )}
           />
           <kbd className="kbd">ESC</kbd>
         </div>
@@ -239,9 +250,7 @@ function CommandPaletteDialog({
         <div className="palette-results" role="listbox">
           {filtered.length === 0 ? (
             <p className="palette-empty">
-              {locale === 'vi'
-                ? 'Không tìm thấy kết quả phù hợp.'
-                : 'No matching commands found.'}
+              {pick(locale, 'Không tìm thấy kết quả phù hợp.', 'No matching commands found.', '未找到匹配命令。')}
             </p>
           ) : (
             groups.map((group) => {
@@ -283,8 +292,8 @@ function CommandPaletteDialog({
 
         <div className="palette-footer">
           <div className="palette-hints">
-            <span>↑↓ {locale === 'vi' ? 'di chuyển' : 'move'}</span>
-            <span>↵ {locale === 'vi' ? 'chọn' : 'select'}</span>
+            <span>↑↓ {pick(locale, 'di chuyển', 'move', '选择')}</span>
+            <span>↵ {pick(locale, 'chọn', 'select', '确认')}</span>
           </div>
           <span>phamngochai.cv</span>
         </div>

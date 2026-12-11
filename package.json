@@ -1,15 +1,16 @@
 {
   "name": "phamngochai-portfolio",
   "private": true,
-  "version": "2.0.0",
-  "description": "Precision Tech Editorial portfolio & CV for Pham Ngoc Hai — Software Engineering & SMT Operations",
+  "version": "3.0.0",
+  "description": "Precision Tech Editorial trilingual (VI/EN/ZH) portfolio, SMT BOM Workbench, Engineering Notes & Serverless API",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "npm run validate && tsc -b && vite build",
     "lint": "oxlint",
     "validate": "node scripts/validate-data.mjs",
-    "test": "node --experimental-strip-types --test src/utils/bomReconciler.test.ts",
+    "test": "node --experimental-strip-types --test src/utils/*.test.ts",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

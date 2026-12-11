@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { pick } from '../data/uiCopy.ts';
 import type { GitHubRepoStats, Locale, ProjectCategory, ProjectItem } from '../types/portfolio.ts';
 import { ArrowRightIcon, ArrowUpRightIcon, GitHubIcon } from './Icons.tsx';
 import { ProjectSchematicSvg } from './ProjectSchematicSvg.tsx';
@@ -14,8 +15,9 @@ interface ProjectsSectionProps {
 
 function formatShortDate(iso: string | null, locale: Locale): string {
   if (!iso) return '2026';
+  const intlLocale = locale === 'vi' ? 'vi-VN' : locale === 'zh' ? 'zh-CN' : 'en-US';
   try {
-    return new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
+    return new Intl.DateTimeFormat(intlLocale, {
       month: 'short',
       year: 'numeric',
     }).format(new Date(iso));
@@ -47,25 +49,32 @@ export function ProjectsSection({
   );
 
   const filterTabs: Array<{ value: FilterValue; label: string; count: number }> = [
-    { value: 'all', label: locale === 'vi' ? 'Tất cả' : 'All', count: counts.all },
+    { value: 'all', label: pick(locale, 'Tất cả', 'All', '全部'), count: counts.all },
     { value: 'webapp', label: 'Web App', count: counts.webapp },
-    { value: 'automation', label: locale === 'vi' ? 'Tự động hóa' : 'Automation', count: counts.automation },
+    {
+      value: 'automation',
+      label: pick(locale, 'Tự động hóa', 'Automation', '自动化脚本'),
+      count: counts.automation,
+    },
   ];
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section" data-reveal>
       <div className="container">
         <div className="section-header">
           <div>
             <p className="section-eyebrow">02 / Selected Work</p>
             <h2 className="section-title">
-              {locale === 'vi' ? 'Dự án & Công cụ tiêu biểu' : 'Selected Projects & Tooling'}
+              {pick(locale, 'Dự án & Công cụ tiêu biểu', 'Selected Projects & Tooling', '精选项目与工程工具')}
             </h2>
           </div>
           <p className="section-subtitle">
-            {locale === 'vi'
-              ? 'Nhấn vào từng dự án để xem Case Study chi tiết gồm bài toán thực tế, kiến trúc kỹ thuật và liên kết trải nghiệm.'
-              : 'Select any project to open its full case study — real-world context, architecture highlights, and live links.'}
+            {pick(
+              locale,
+              'Nhấn vào từng dự án để xem Case Study chi tiết gồm bài toán thực tế, kiến trúc kỹ thuật và liên kết trải nghiệm.',
+              'Select any project to open its full case study — real-world context, architecture highlights, and live links.',
+              '点击任意项目即可展开完整案例分析，查看业务痛点、技术架构要点与在线演示链接。',
+            )}
           </p>
         </div>
 
@@ -73,7 +82,7 @@ export function ProjectsSection({
           <div
             className="segmented"
             role="tablist"
-            aria-label={locale === 'vi' ? 'Lọc dự án theo nhóm' : 'Filter projects by category'}
+            aria-label={pick(locale, 'Lọc dự án theo nhóm', 'Filter projects by category', '按类别筛选项目')}
           >
             {filterTabs.map((tab) => (
               <button
@@ -95,17 +104,15 @@ export function ProjectsSection({
             <GitHubIcon width={14} height={14} />
             <span>
               <strong>{githubStats.publicRepos}</strong>{' '}
-              {locale === 'vi' ? 'public repos' : 'public repos'}
+              {pick(locale, 'public repos', 'public repos', '个公开仓库')}
             </span>
             <span className="github-strip-sep" aria-hidden="true">|</span>
             <span>
-              {locale === 'vi' ? 'Cập nhật:' : 'Updated:'}{' '}
+              {pick(locale, 'Cập nhật:', 'Updated:', '最近更新：')}{' '}
               <strong>{formatShortDate(githubStats.latestPush, locale)}</strong>
             </span>
             <span className="github-strip-sep" aria-hidden="true">|</span>
-            <span>
-              {githubStats.topLanguages.map((l) => l.name).join(' · ')}
-            </span>
+            <span>{githubStats.topLanguages.map((l) => l.name).join(' · ')}</span>
           </div>
         </div>
 
@@ -132,7 +139,7 @@ export function ProjectsSection({
                           rel="noopener noreferrer"
                           className="project-ext-link project-ext-link--primary"
                         >
-                          <span>Demo</span>
+                          <span>{pick(locale, 'Demo', 'Demo', '在线演示')}</span>
                           <ArrowUpRightIcon />
                         </a>
                       )}
@@ -181,7 +188,7 @@ export function ProjectsSection({
                       className="project-detail-btn no-print"
                       onClick={() => onSelectProject(project)}
                     >
-                      <span>{locale === 'vi' ? 'Case Study' : 'Case Study'}</span>
+                      <span>{pick(locale, 'Case Study', 'Case Study', '项目详情')}</span>
                       <ArrowRightIcon />
                     </button>
                   </div>
