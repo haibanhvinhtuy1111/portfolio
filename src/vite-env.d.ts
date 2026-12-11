@@ -14,3 +14,13 @@ declare module '*.md?raw' {
   const src: string;
   export default src;
 }
+
+declare module '*.rs?raw' {
+  const src: string;
+  export default src;
+}
+
+declare module '*.glsl?raw' {
+  const src: string;
+  export default src;
+}

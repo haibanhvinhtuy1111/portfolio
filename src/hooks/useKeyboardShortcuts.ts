@@ -2,15 +2,26 @@ import { useEffect } from 'react';
 
 interface ShortcutHandlers {
   onOpenPalette: () => void;
+  onToggleTerminal: () => void;
   onCloseAll: () => void;
 }
 
-export function useKeyboardShortcuts({ onOpenPalette, onCloseAll }: ShortcutHandlers) {
+export function useKeyboardShortcuts({
+  onOpenPalette,
+  onToggleTerminal,
+  onCloseAll,
+}: ShortcutHandlers) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         onOpenPalette();
+        return;
+      }
+
+      if ((event.metaKey || event.ctrlKey) && event.key === '`') {
+        event.preventDefault();
+        onToggleTerminal();
         return;
       }
 
@@ -21,5 +32,5 @@ export function useKeyboardShortcuts({ onOpenPalette, onCloseAll }: ShortcutHand
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onOpenPalette, onCloseAll]);
+  }, [onOpenPalette, onToggleTerminal, onCloseAll]);
 }

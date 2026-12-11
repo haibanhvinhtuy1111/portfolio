@@ -1,44 +1,41 @@
-# Phạm Ngọc Hải — Portfolio & Engineering CV (`phamngochai.cv`)
+# Phạm Ngọc Hải — Portfolio & Engineering Workstation (`phamngochai.cv`)
 
-Portfolio & CV cá nhân đa ngôn ngữ (**Tiếng Việt · English · 简体中文**) thiết kế theo phong cách **Precision Tech Editorial** — kết hợp kỹ thuật phần mềm hiện đại với thực chiến vận hành & tự động hóa dây chuyền SMT.
+Portfolio & CV kỹ thuật đa ngôn ngữ (**Tiếng Việt · English · 简体中文**) phiên bản **v4.0 World-Class Edition** — kết hợp **3D WebGL/GLSL**, **Rust WebAssembly**, **Python WASM Sandbox**, **Serverless AI Copilot**, **Interactive Terminal** và **Tailored A4 CV Studio**.
 
-## Nâng cấp nổi bật (v3.0)
+## Điểm nhấn công nghệ & trải nghiệm (v4.0)
 
-- **Đa ngôn ngữ 3 thứ tiếng (`VI / EN / 中文`)**: Chuyển mượt toàn bộ giao diện, dự án, SMT Lab, Command Palette và bản in CV A4 sang Tiếng Việt, Tiếng Anh hoặc Tiếng Trung Giản thể (`?lang=vi|en|zh`).
-- **SMT BOM Workbench dùng thật ([`src/components/SmtWorkbench.tsx`](src/components/SmtWorkbench.tsx))**:
-  - Kéo-thả hoặc tải lên file BOM `.csv` thật từ máy tính (kèm nút tải file mẫu và đặt lại dữ liệu mặc định).
-  - Chỉnh sửa trực tiếp số lượng tồn kho từng dòng linh kiện SMD ngay trên bảng và cập nhật KPI tức thì.
-  - Biểu đồ thanh trực quan tỷ lệ phủ vật tư (`Feeder Kitting Coverage %`) theo từng vị trí feeder.
-  - Xuất file báo cáo `.csv` có UTF-8 BOM mở chuẩn trên Excel và xem mã nguồn gốc Python / AutoHotkey.
-- **Mục Engineering Notes bằng Markdown (`src/content/notes/*.md`)**: 3 bài ghi chú kỹ thuật viết bằng Markdown thuần, phân tích bằng parser không phụ thuộc thư viện ngoài (`src/utils/markdown.ts`) và đọc trực tiếp trong ngăn trượt Reader Drawer.
-- **Form liên hệ Fullstack Serverless → Telegram (`api/contact.ts`)**: Vercel Serverless Function nhận lời nhắn từ form liên hệ, kiểm tra dữ liệu bằng TypeScript, chống spam bằng honeypot + giới hạn tần suất IP và bắn thông báo tức thì tới Telegram Bot.
-- **Chuyển động tinh tế & PWA/SEO**:
-  - Scroll-reveal mượt theo nhịp cuộn (`src/hooks/useReveal.ts`) và chuyển giao diện Sáng ↔ Tối bằng **View Transitions API** (`src/hooks/useTheme.ts`).
-  - Hỗ trợ PWA (`public/manifest.webmanifest`, `public/sw.js`), SEO `sitemap.xml` và ảnh chia sẻ xã hội `public/og-cover.svg`.
-- **Kiểm thử & CI đầy đủ**: Unit test bằng `node --test` (BOM reconciler, CSV parser, Markdown parser, Contact validator), kiểm thử Python CLI, Oxlint, TypeScript strict và **Playwright E2E** tự động chạy trong `.github/workflows/deploy.yml`.
+- **3D Interactive SMT PCB Digital Twin (`Three.js` + Custom `GLSL` Shaders)**:
+  - Mô phỏng trực tiếp bo mạch SMT 3D với shader FR-4 + đường mạch đồng 45° (`src/shaders/pcbCopper.*.glsl`) và 3 chế độ: *Assembly 3D*, *Copper X-Ray*, *Pick & Place Simulation*.
+  - Liên kết 2 chiều với bảng BOM: click chip `STM32F103C8T6`, `USB-C`, `AMS1117`, `0402/0603` trên bo 3D để kiểm tra tồn kho và highlight đúng dòng bảng.
+- **Multi-Runtime SMT Compute Lab (`Rust/WASM` + `Pyodide Python` + `CSV`)**:
+  - **Rust → WebAssembly (`crates/bom-wasm`)**: Crate Rust biên dịch ra file `public/wasm/bom_solver.wasm` chỉ **380 bytes**, chạy benchmark 250.000 dòng BOM trên **Web Worker** đối chiếu trực tiếp với JavaScript (100% khớp checksum).
+  - **Live Python Sandbox (Pyodide WASM)**: Sửa và chạy trực tiếp `tools/smt-automation/bom_reconciler.py` ngay trong trình duyệt (lazy-load on-demand, có fallback cục bộ khi offline).
+  - Kéo-thả file BOM `.csv`, chỉnh sửa tồn kho từng dòng, xem biểu đồ phủ vật tư theo Feeder và xuất CSV chuẩn Excel.
+- **AI Engineering Twin (`api/ask.ts` + `AiTwinDrawer.tsx`)**:
+  - Trợ lý phỏng vấn 3 ngôn ngữ (`VI / EN / 中文`) nối **Google Gemini 2.5 Flash** qua Vercel Serverless API, tự động chuyển sang bộ suy luận cục bộ dựa trên dữ liệu thật (`src/utils/localTwinEngine.ts`) khi chưa cấu hình API key.
+- **Workstation Engineering Terminal (`~/$`, `Ctrl+\``) & Tactile Hardware Craft**:
+  - Shell tương tác chạy lệnh thật (`help`, `whoami`, `ls`, `open haixemphim`, `smt --qty 1500`, `lang zh`, `theme dark`, `cv`, `ai`).
+  - Hiệu ứng ánh sáng specular theo con trỏ chuột (`useSpatialCards`), chuyển theme **View Transitions API** và âm thanh cơ học tổng hợp thuần bằng **Web Audio API** (`SFX`, tắt mặc định).
+- **Tailored A4 CV Studio (`CvStudioModal.tsx`)**:
+  - Tùy biến bố cục CV theo vị trí ứng tuyển (*Full Hybrid*, *Software Engineering*, *SMT & Automation*) và 3 ngôn ngữ, hỗ trợ in PDF A4 hoặc xuất file Markdown `.md`.
+- **Serverless Contact API → Telegram (`api/contact.ts`), Engineering Notes Markdown, PWA & CI**:
+  - Kiểm thử tự động toàn diện: Rust `cargo test` + 15 Node TypeScript unit tests + Python CLI + Oxlint + 6 Playwright E2E tests trên GitHub Actions.
 
 ## Chạy cục bộ & Kiểm thử
 
 ```bash
 npm install
 npm run dev          # Chạy dev server Vite
-npm run validate     # Kiểm tra toàn vẹn dữ liệu JSON (VI/EN/ZH) & Markdown notes
+npm run validate     # Kiểm tra toàn vẹn dữ liệu 3 ngôn ngữ & Markdown notes
+npm run test:rust    # Chạy Rust unit tests (crates/bom-wasm)
+npm run build:wasm   # Biên dịch lại Rust -> public/wasm/bom_solver.wasm
 npm test             # Chạy toàn bộ unit test TypeScript
 npm run lint         # Kiểm tra mã nguồn bằng Oxlint
 npm run build        # Kiểm tra kiểu TypeScript & build production
 npm run test:e2e     # Chạy bộ test E2E Playwright trên bản build
 ```
 
-### Chạy thử công cụ CLI Python đối chiếu BOM
+## Biến môi trường tùy chọn trên Vercel (`.env.example`)
 
-```bash
-python3 tools/smt-automation/bom_reconciler.py --qty 1200 --attrition 1.5
-```
-
-## Kích hoạt gửi tin nhắn về Telegram trên Vercel
-
-1. Tạo bot qua `@BotFather` để lấy `TELEGRAM_BOT_TOKEN` và lấy `TELEGRAM_CHAT_ID` của bạn (ví dụ qua `@userinfobot`).
-2. Vào **Vercel Dashboard → Project Settings → Environment Variables**, thêm 2 biến trong `.env.example`:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-3. Redeploy — form liên hệ ở mục **06 / Contact** sẽ gửi thẳng lời nhắn tới Telegram của bạn qua `POST /api/contact`.
+- `TELEGRAM_BOT_TOKEN` & `TELEGRAM_CHAT_ID` — Bật gửi thông báo trực tiếp từ form liên hệ (`POST /api/contact`) tới Telegram.
+- `GEMINI_API_KEY` — Bật chế độ Gemini 2.5 Flash trực tiếp cho **AI Engineering Twin** (`POST /api/ask`); nếu chưa cấu hình, AI Twin vẫn hoạt động mượt bằng chế độ **Local Grounded**.

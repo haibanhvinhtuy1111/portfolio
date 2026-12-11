@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AiTwinDrawer } from './components/AiTwinDrawer.tsx';
 import { Capabilities } from './components/Capabilities.tsx';
 import { CommandPalette } from './components/CommandPalette.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
+import { CvStudioModal } from './components/CvStudioModal.tsx';
 import { Footer } from './components/Footer.tsx';
 import { Header } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
@@ -11,6 +13,7 @@ import { NotesSection } from './components/NotesSection.tsx';
 import { ProjectModal } from './components/ProjectModal.tsx';
 import { ProjectsSection } from './components/ProjectsSection.tsx';
 import { SmtWorkbench } from './components/SmtWorkbench.tsx';
+import { TerminalModal } from './components/TerminalModal.tsx';
 import { Toast } from './components/Toast.tsx';
 import bomSampleJson from './data/bomSample.json';
 import { ENGINEERING_NOTES } from './data/notes.ts';
@@ -23,6 +26,7 @@ import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts.ts';
 import { useLocale } from './hooks/useLocale.ts';
 import { useScrollReveal } from './hooks/useReveal.ts';
 import { useScrollSpy } from './hooks/useScrollSpy.ts';
+import { useSpatialCards } from './hooks/useSpatialCards.ts';
 import { useTheme, type ThemeToggleOrigin } from './hooks/useTheme.ts';
 import type {
   BomSampleData,
@@ -33,6 +37,9 @@ import type {
   SkillsData,
 } from './types/portfolio.ts';
 import { copyToClipboard } from './utils/clipboard.ts';
+import type { TwinCitation } from './utils/localTwinEngine.ts';
+import { soundEngine } from './utils/soundEngine.ts';
+import type { TerminalSideEffect } from './utils/terminalEngine.ts';
 
 const profile = profileJson as ProfileData;
 const skills = skillsJson as SkillsData;
@@ -41,15 +48,20 @@ const bomSample = bomSampleJson as BomSampleData;
 const SECTION_IDS = NAV_COPY.map((item) => item.id);
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme, toggleTheme } = useTheme();
   const { locale, setLocale } = useLocale();
   const { activeId, progress } = useScrollSpy(SECTION_IDS);
   const githubStats = useGitHubProfile(profile.githubUsername);
   useScrollReveal();
+  useSpatialCards();
 
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedNote, setSelectedNote] = useState<EngineeringNote | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+  const [cvStudioOpen, setCvStudioOpen] = useState(false);
+  const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => soundEngine.isEnabled());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -72,21 +84,37 @@ export function App() {
     };
   }, []);
 
-  const handleOpenPalette = useCallback(() => {
-    setSelectedProject(null);
-    setSelectedNote(null);
-    setPaletteOpen((prev) => !prev);
-  }, []);
-
-  const handleCloseAll = useCallback(() => {
+  const closeAllOverlays = useCallback(() => {
     setPaletteOpen(false);
     setSelectedProject(null);
     setSelectedNote(null);
+    setAiOpen(false);
+    setTerminalOpen(false);
+    setCvStudioOpen(false);
+  }, []);
+
+  const handleOpenPalette = useCallback(() => {
+    setSelectedProject(null);
+    setSelectedNote(null);
+    setAiOpen(false);
+    setTerminalOpen(false);
+    setCvStudioOpen(false);
+    setPaletteOpen((prev) => !prev);
+  }, []);
+
+  const handleToggleTerminal = useCallback(() => {
+    setSelectedProject(null);
+    setSelectedNote(null);
+    setPaletteOpen(false);
+    setAiOpen(false);
+    setCvStudioOpen(false);
+    setTerminalOpen((prev) => !prev);
   }, []);
 
   useKeyboardShortcuts({
     onOpenPalette: handleOpenPalette,
-    onCloseAll: handleCloseAll,
+    onToggleTerminal: handleToggleTerminal,
+    onCloseAll: closeAllOverlays,
   });
 
   const handleNavigateSection = useCallback((sectionId: string) => {
@@ -99,20 +127,30 @@ export function App() {
   const handleInspectProjectById = useCallback((projectId: string) => {
     const match = projects.find((item) => item.id === projectId);
     if (match) {
-      setSelectedNote(null);
+      closeAllOverlays();
       setSelectedProject(match);
     }
-  }, []);
+  }, [closeAllOverlays]);
 
   const handleOpenProject = useCallback((project: ProjectItem) => {
-    setSelectedNote(null);
+    closeAllOverlays();
     setSelectedProject(project);
-  }, []);
+  }, [closeAllOverlays]);
 
   const handleOpenNote = useCallback((note: EngineeringNote) => {
-    setSelectedProject(null);
+    closeAllOverlays();
     setSelectedNote(note);
-  }, []);
+  }, [closeAllOverlays]);
+
+  const handleOpenAiTwin = useCallback(() => {
+    closeAllOverlays();
+    setAiOpen(true);
+  }, [closeAllOverlays]);
+
+  const handleOpenCvStudio = useCallback(() => {
+    closeAllOverlays();
+    setCvStudioOpen(true);
+  }, [closeAllOverlays]);
 
   const handlePrintCv = useCallback(() => {
     window.print();
@@ -124,6 +162,7 @@ export function App() {
   const handleCopyEmail = useCallback(async () => {
     const ok = await copyToClipboard(emailAddress);
     if (ok) {
+      soundEngine.play('confirm');
       showToast(
         pick(
           locale,
@@ -163,6 +202,79 @@ export function App() {
     [locale, setLocale, showToast],
   );
 
+  const handleToggleSfx = useCallback(() => {
+    const next = !sfxEnabled;
+    soundEngine.setEnabled(next);
+    setSfxEnabled(next);
+    showToast(
+      next
+        ? pick(locale, 'Đã bật âm thanh cơ học SFX', 'Hardware micro-SFX enabled', '已开启机械微音效 SFX')
+        : pick(locale, 'Đã tắt âm thanh SFX', 'Hardware micro-SFX muted', '已关闭微音效 SFX'),
+    );
+  }, [locale, sfxEnabled, showToast]);
+
+  const handleNavigateCitation = useCallback(
+    (citation: TwinCitation) => {
+      if (citation.type === 'project') {
+        handleInspectProjectById(citation.id);
+      } else if (citation.type === 'note') {
+        const note = ENGINEERING_NOTES.find((n) => n.slug === citation.id);
+        if (note) handleOpenNote(note);
+      } else {
+        handleNavigateSection(citation.id);
+      }
+    },
+    [handleInspectProjectById, handleNavigateSection, handleOpenNote],
+  );
+
+  const handleTerminalEffect = useCallback(
+    (effect: TerminalSideEffect) => {
+      switch (effect.type) {
+        case 'set-locale':
+          if (effect.value === 'vi' || effect.value === 'en' || effect.value === 'zh') {
+            handleSelectLocale(effect.value);
+          }
+          break;
+        case 'set-theme':
+          if (effect.value === 'light' || effect.value === 'dark') {
+            setTheme(effect.value);
+          }
+          break;
+        case 'set-sfx': {
+          const on = effect.value === 'on';
+          soundEngine.setEnabled(on);
+          setSfxEnabled(on);
+          break;
+        }
+        case 'open-project':
+          if (effect.value) handleInspectProjectById(effect.value);
+          break;
+        case 'open-cv':
+          handleOpenCvStudio();
+          break;
+        case 'open-ai':
+          handleOpenAiTwin();
+          break;
+        case 'jump':
+          if (effect.value) {
+            setTerminalOpen(false);
+            handleNavigateSection(effect.value);
+          }
+          break;
+        default:
+          break;
+      }
+    },
+    [
+      handleInspectProjectById,
+      handleNavigateSection,
+      handleOpenAiTwin,
+      handleOpenCvStudio,
+      handleSelectLocale,
+      setTheme,
+    ],
+  );
+
   return (
     <div id="top">
       <a href="#main-content" className="skip-link">
@@ -177,9 +289,13 @@ export function App() {
         progress={progress}
         locale={locale}
         theme={theme}
+        sfxEnabled={sfxEnabled}
         onSelectLocale={handleSelectLocale}
         onToggleTheme={handleToggleTheme}
+        onToggleSfx={handleToggleSfx}
         onOpenPalette={() => setPaletteOpen(true)}
+        onOpenAiTwin={handleOpenAiTwin}
+        onOpenTerminal={handleToggleTerminal}
       />
 
       <main id="main-content">
@@ -187,7 +303,7 @@ export function App() {
           profile={profile}
           locale={locale}
           theme={theme}
-          onPrintCv={handlePrintCv}
+          onPrintCv={handleOpenCvStudio}
         />
 
         <Capabilities
@@ -206,6 +322,7 @@ export function App() {
         <SmtWorkbench
           bomSample={bomSample}
           locale={locale}
+          theme={theme}
           onNotify={showToast}
         />
 
@@ -220,7 +337,7 @@ export function App() {
         <ContactSection
           contacts={profile.contacts}
           locale={locale}
-          onPrintCv={handlePrintCv}
+          onPrintCv={handleOpenCvStudio}
           onNotify={showToast}
         />
       </main>
@@ -230,6 +347,9 @@ export function App() {
         domain={profile.domain}
         locale={locale}
         onOpenPalette={() => setPaletteOpen(true)}
+        onOpenTerminal={handleToggleTerminal}
+        onOpenAiTwin={handleOpenAiTwin}
+        onOpenCvStudio={handleOpenCvStudio}
       />
 
       <ProjectModal
@@ -248,10 +368,46 @@ export function App() {
         onSelectNote={setSelectedNote}
       />
 
+      <AiTwinDrawer
+        open={aiOpen}
+        locale={locale}
+        profile={profile}
+        skills={skills}
+        projects={projects}
+        notes={ENGINEERING_NOTES}
+        onClose={() => setAiOpen(false)}
+        onNavigateCitation={handleNavigateCitation}
+      />
+
+      <TerminalModal
+        open={terminalOpen}
+        locale={locale}
+        theme={theme}
+        sfxEnabled={sfxEnabled}
+        profile={profile}
+        projects={projects}
+        bomSample={bomSample}
+        onClose={() => setTerminalOpen(false)}
+        onEffect={handleTerminalEffect}
+      />
+
+      <CvStudioModal
+        open={cvStudioOpen}
+        locale={locale}
+        profile={profile}
+        skills={skills}
+        projects={projects}
+        onClose={() => setCvStudioOpen(false)}
+        onSelectLocale={handleSelectLocale}
+        onPrintCv={handlePrintCv}
+        onNotify={showToast}
+      />
+
       <CommandPalette
         open={paletteOpen}
         locale={locale}
         theme={theme}
+        sfxEnabled={sfxEnabled}
         projects={projects}
         notes={ENGINEERING_NOTES}
         email={emailAddress}
@@ -260,10 +416,13 @@ export function App() {
         onNavigateSection={handleNavigateSection}
         onOpenProject={handleOpenProject}
         onOpenNote={handleOpenNote}
+        onOpenAiTwin={handleOpenAiTwin}
+        onOpenTerminal={handleToggleTerminal}
+        onOpenCvStudio={handleOpenCvStudio}
         onToggleTheme={() => handleToggleTheme()}
+        onToggleSfx={handleToggleSfx}
         onSelectLocale={handleSelectLocale}
         onCopyEmail={handleCopyEmail}
-        onPrintCv={handlePrintCv}
       />
 
       <Toast message={toastMessage} />

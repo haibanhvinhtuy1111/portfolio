@@ -15,6 +15,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Rust build artifacts (compiled public/wasm/bom_solver.wasm is committed for zero-setup deploys)
+crates/bom-wasm/target
+
 # Playwright artifacts
 playwright-report
 test-results

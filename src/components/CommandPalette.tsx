@@ -15,6 +15,7 @@ interface CommandPaletteProps {
   open: boolean;
   locale: Locale;
   theme: Theme;
+  sfxEnabled: boolean;
   projects: ProjectItem[];
   notes: EngineeringNote[];
   email: string;
@@ -23,10 +24,13 @@ interface CommandPaletteProps {
   onNavigateSection: (sectionId: string) => void;
   onOpenProject: (project: ProjectItem) => void;
   onOpenNote: (note: EngineeringNote) => void;
+  onOpenAiTwin: () => void;
+  onOpenTerminal: () => void;
+  onOpenCvStudio: () => void;
   onToggleTheme: () => void;
+  onToggleSfx: () => void;
   onSelectLocale: (next: Locale) => void;
   onCopyEmail: () => void;
-  onPrintCv: () => void;
 }
 
 export function CommandPalette(props: CommandPaletteProps) {
@@ -37,6 +41,7 @@ export function CommandPalette(props: CommandPaletteProps) {
 function CommandPaletteDialog({
   locale,
   theme,
+  sfxEnabled,
   projects,
   notes,
   email,
@@ -45,10 +50,13 @@ function CommandPaletteDialog({
   onNavigateSection,
   onOpenProject,
   onOpenNote,
+  onOpenAiTwin,
+  onOpenTerminal,
+  onOpenCvStudio,
   onToggleTheme,
+  onToggleSfx,
   onSelectLocale,
   onCopyEmail,
-  onPrintCv,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -81,19 +89,44 @@ function CommandPaletteDialog({
 
     const quickActions: PaletteAction[] = [
       {
+        id: 'act-ai',
+        group: 'actions',
+        label: pick(locale, 'Mở AI Engineering Twin (Hỏi đáp hồ sơ)', 'Open AI Engineering Twin Copilot', '打开 AI 履历问答助手'),
+        description: 'POST /api/ask · Gemini / Grounded VI-EN-中文',
+        run: onOpenAiTwin,
+      },
+      {
+        id: 'act-terminal',
+        group: 'actions',
+        label: pick(locale, 'Mở Workstation Terminal (~/$)', 'Open Interactive Terminal (~/$)', '打开交互式工程终端 (~/$)'),
+        description: 'Ctrl+` · smt, ls, whoami, open',
+        run: onOpenTerminal,
+      },
+      {
+        id: 'act-cv-studio',
+        group: 'actions',
+        label: pick(locale, 'Mở Tailored A4 CV Studio (PDF / .MD)', 'Open Role-Tailored A4 CV Studio', '打开岗位定制 A4 简历工坊'),
+        description: 'SWE Focus / SMT Focus / Hybrid · VI / EN / 中文',
+        run: onOpenCvStudio,
+      },
+      {
         id: 'act-theme',
         group: 'actions',
         label:
           theme === 'dark'
             ? pick(locale, 'Chuyển sang giao diện Sáng', 'Switch to Light Mode', '切换为浅色主题')
             : pick(locale, 'Chuyển sang giao diện Tối', 'Switch to Dark Mode', '切换为深色主题'),
-        description: pick(
-          locale,
-          'Đổi bảng màu Sáng / Tối',
-          'Toggle archival light & graphite dark',
-          '切换浅色纸感 / 深色石墨主题',
-        ),
+        description: 'View Transitions API',
         run: onToggleTheme,
+      },
+      {
+        id: 'act-sfx',
+        group: 'actions',
+        label: sfxEnabled
+          ? pick(locale, 'Tắt âm thanh cơ học (SFX: ON)', 'Mute Hardware Micro-SFX (ON)', '关闭机械微音效 (SFX: ON)')
+          : pick(locale, 'Bật âm thanh cơ học (SFX: OFF)', 'Enable Hardware Micro-SFX (OFF)', '开启机械微音效 (SFX: OFF)'),
+        description: 'Web Audio API procedural clicks',
+        run: onToggleSfx,
       },
       ...(locale !== 'vi'
         ? [
@@ -136,18 +169,6 @@ function CommandPaletteDialog({
         run: onCopyEmail,
       },
       {
-        id: 'act-print',
-        group: 'actions',
-        label: pick(
-          locale,
-          'In / Lưu CV định dạng PDF (A4)',
-          'Print / Save Resume as PDF (A4)',
-          '打印 / 导出 A4 PDF 简历',
-        ),
-        description: 'window.print()',
-        run: onPrintCv,
-      },
-      {
         id: 'act-github',
         group: 'actions',
         label: pick(locale, 'Mở trang GitHub cá nhân', 'Open GitHub Profile', '打开 GitHub 主页'),
@@ -164,12 +185,16 @@ function CommandPaletteDialog({
     notes,
     onCopyEmail,
     onNavigateSection,
+    onOpenAiTwin,
+    onOpenCvStudio,
     onOpenNote,
     onOpenProject,
-    onPrintCv,
+    onOpenTerminal,
     onSelectLocale,
+    onToggleSfx,
     onToggleTheme,
     projects,
+    sfxEnabled,
     theme,
   ]);
 
@@ -239,9 +264,9 @@ function CommandPaletteDialog({
             onKeyDown={handleKeyDown}
             placeholder={pick(
               locale,
-              'Tìm dự án, ghi chú, đổi ngôn ngữ VI/EN/中文, in CV...',
-              'Search projects, notes, switch VI/EN/中文, export CV...',
-              '搜索项目、笔记、切换语言（越/英/中）或打印简历…',
+              'Tìm dự án, AI Twin, Terminal, CV Studio, VI/EN/中文...',
+              'Search projects, AI Twin, Terminal, CV Studio, VI/EN/中文...',
+              '搜索项目、AI 助手、终端、CV 工坊或切换语言…',
             )}
           />
           <kbd className="kbd">ESC</kbd>
