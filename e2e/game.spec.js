@@ -121,4 +121,58 @@ test.describe('PROJECT APOCALYPSE: LAST HUMAN — E2E Gameplay Verification', ()
 
     expect(errors).toEqual([]);
   });
+
+  test('supports full Mobile/Tablet Touch FPS controls, weapon tap switching, and zero overflow', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 844, height: 390 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    await page.goto('/');
+    await expect(page.locator('.game-title')).toBeVisible();
+
+    // Check zero horizontal overflow on mobile
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(2);
+
+    // Enable Touch Mode explicitly via Settings (also auto-enabled by hasTouch)
+    await page.click('#btn-settings');
+    await expect(page.locator('#touch-mode-on')).toBeVisible();
+    await page.click('#touch-mode-on');
+    await page.click('#btn-back-home');
+
+    // Launch Mission 1
+    await page.click('#btn-new-game');
+    await page.click('#btn-cinematic-next');
+    await page.click('.choice-btn >> nth=0');
+    await page.click('#btn-dialogue-deploy');
+
+    // Verify mobile virtual controls appear and PC pointer hint is hidden
+    await expect(page.locator('#touch-controls-root')).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('#touch-joystick')).toBeVisible();
+    await expect(page.locator('#touch-fire-btn')).toBeVisible();
+    await expect(page.locator('#hud-pointer-hint')).toBeHidden();
+
+    const initialMag = Number(await page.locator('#hud-ammo-mag').textContent());
+    await page.locator('#touch-fire-btn').dispatchEvent('pointerdown', { pointerId: 11, clientX: 780, clientY: 320 });
+    await expect
+      .poll(async () => Number(await page.locator('#hud-ammo-mag').textContent()), { timeout: 5000 })
+      .toBeLessThan(initialMag);
+    await page.locator('#touch-fire-btn').dispatchEvent('pointerup', { pointerId: 11 });
+
+    // Toggle ADS and Crouch via touch buttons
+    await page.locator('#touch-ads-btn').dispatchEvent('pointerdown', { pointerId: 12 });
+    await expect(page.locator('#hud-crosshair')).toHaveClass(/ads/);
+
+    // Tap weapon slot 2 directly on HUD to switch to Thunder 12
+    await page.click('[data-slot-idx="1"]');
+    await expect(page.locator('#hud-weapon-name')).toContainText('Thunder 12');
+
+    await context.close();
+    expect(errors).toEqual([]);
+  });
 });

@@ -114,6 +114,9 @@ export function createDefaultSave() {
       sfxVolume: 0.85,
       musicVolume: 0.45,
       mouseSensitivity: 1.0,
+      touchControls: 'auto',
+      touchSensitivity: 1.15,
+      aimAssist: true,
       fov: 75,
     },
   };

@@ -59,6 +59,10 @@ export class PlayerController {
     this.keys = new Set();
     this.mouseDownLeft = false;
     this.fireBuffered = false;
+    this.touchMove = { x: 0, y: 0, sprint: false };
+    this.touchFire = false;
+    this.touchCrouchToggle = false;
+    this.touchAdsToggle = false;
     this.isPointerLocked = false;
     this.enabled = false;
     this.nearbyInteractable = null;
@@ -115,7 +119,9 @@ export class PlayerController {
 
     this._onMouseDown = (e) => {
       if (!this.enabled) return;
-      if (e.target && typeof e.target.closest === 'function' && e.target.closest('button')) return;
+      if (e.target && typeof e.target.closest === 'function') {
+        if (e.target.closest('button') || e.target.closest('#touch-controls-root')) return;
+      }
       this.audioManager.unlock();
       if (e.button === 0) {
         this.mouseDownLeft = true;
@@ -132,7 +138,7 @@ export class PlayerController {
     this._onMouseUp = (e) => {
       if (e.button === 0) this.mouseDownLeft = false;
       if (e.button === 2) {
-        this.isAds = false;
+        this.isAds = this.touchAdsToggle;
         this._dragLook = false;
       }
     };
@@ -165,6 +171,82 @@ export class PlayerController {
     document.addEventListener('pointerlockchange', this._onPointerLockChange);
   }
 
+  // === TOUCH / MOBILE INPUT HELPERS ===
+  setTouchMove(x, y, sprint = false) {
+    this.touchMove.x = x;
+    this.touchMove.y = y;
+    this.touchMove.sprint = sprint;
+  }
+
+  applyLookDelta(dx, dy) {
+    if (!this.enabled || this.isDead) return;
+    const adsScale = this.isAds ? 0.52 : 1.0;
+    this.yaw -= dx * 0.0032 * adsScale;
+    this.pitch -= dy * 0.0028 * adsScale;
+    this.pitch = Math.max(-1.42, Math.min(1.42, this.pitch));
+  }
+
+  setTouchFire(active) {
+    this.touchFire = Boolean(active);
+    if (active) this.fireBuffered = true;
+  }
+
+  triggerJump() {
+    if (!this.enabled || this.isDead || !this.isGrounded) return;
+    this.velocity.y = this.levelManager.currentZone?.id === 'lunar_base' ? 7.6 : 8.2;
+    this.isGrounded = false;
+  }
+
+  toggleTouchCrouch() {
+    this.touchCrouchToggle = !this.touchCrouchToggle;
+  }
+
+  toggleTouchAds() {
+    this.touchAdsToggle = !this.touchAdsToggle;
+    this.isAds = this.touchAdsToggle;
+  }
+
+  /**
+   * Subtle mobile aim-assist magnetism when an enemy/boss is inside a tight 6.5° central cone.
+   */
+  applyMobileAimAssist(targets, dt) {
+    if (!this.enabled || this.isDead || targets.length === 0) return;
+    this.camera.getWorldDirection(_forward);
+
+    let bestDot = 0.992; // ~7.2 deg cone
+    let bestYawDiff = 0;
+    let bestPitchDiff = 0;
+
+    for (const ent of targets) {
+      if (!ent.alive) continue;
+      const targetY = ent.position.y + (ent.isBoss ? 2.1 : 1.35);
+      const dx = ent.position.x - this.position.x;
+      const dy = targetY - this.position.y;
+      const dz = ent.position.z - this.position.z;
+      const dist = Math.hypot(dx, dy, dz);
+      if (dist < 1.5 || dist > 55) continue;
+
+      const dot = (dx * _forward.x + dy * _forward.y + dz * _forward.z) / dist;
+      if (dot > bestDot) {
+        bestDot = dot;
+        const desiredYaw = Math.atan2(-dx, -dz);
+        let yawDiff = desiredYaw - this.yaw;
+        while (yawDiff > Math.PI) yawDiff -= Math.PI * 2;
+        while (yawDiff < -Math.PI) yawDiff += Math.PI * 2;
+        const flatDist = Math.hypot(dx, dz) || 1;
+        const desiredPitch = Math.atan2(dy, flatDist);
+        bestYawDiff = yawDiff;
+        bestPitchDiff = desiredPitch - this.pitch;
+      }
+    }
+
+    if (bestDot > 0.992) {
+      const pull = Math.min(1, dt * (this.touchFire || this.isAds ? 6.5 : 3.2));
+      this.yaw += bestYawDiff * pull * 0.45;
+      this.pitch = Math.max(-1.42, Math.min(1.42, this.pitch + bestPitchDiff * pull * 0.4));
+    }
+  }
+
   requestPointerLock() {
     if (this.domElement?.requestPointerLock) {
       try {
@@ -188,6 +270,11 @@ export class PlayerController {
     if (!flag) {
       this.keys.clear();
       this.mouseDownLeft = false;
+      this.fireBuffered = false;
+      this.touchFire = false;
+      this.touchMove = { x: 0, y: 0, sprint: false };
+      this.touchAdsToggle = false;
+      this.touchCrouchToggle = false;
       this.isAds = false;
       this._dragLook = false;
     }
@@ -208,6 +295,9 @@ export class PlayerController {
     this.pitch = 0;
     this.isGrounded = true;
     this.isCrouching = false;
+    this.touchCrouchToggle = false;
+    this.touchAdsToggle = false;
+    this.isAds = false;
     this.isDead = false;
     this.comboCount = 0;
     this.comboTimer = 0;
@@ -305,11 +395,18 @@ export class PlayerController {
     if (this.keys.has('ArrowUp')) this.pitch = Math.min(1.4, this.pitch + 1.4 * dt);
     if (this.keys.has('ArrowDown')) this.pitch = Math.max(-1.4, this.pitch - 1.4 * dt);
 
-    // Crouch & Sprint
-    this.isCrouching = this.keys.has('ControlLeft') || this.keys.has('ControlRight') || this.keys.has('KeyC');
-    const wantsSprint = (this.keys.has('ShiftLeft') || this.keys.has('ShiftRight')) && !this.isCrouching && !this.isAds;
+    // Crouch & Sprint (keyboard + mobile virtual controls)
+    this.isCrouching =
+      this.keys.has('ControlLeft') ||
+      this.keys.has('ControlRight') ||
+      this.keys.has('KeyC') ||
+      this.touchCrouchToggle;
+    const wantsSprint =
+      (this.keys.has('ShiftLeft') || this.keys.has('ShiftRight') || this.touchMove.sprint) &&
+      !this.isCrouching &&
+      !this.isAds;
 
-    // Movement vector relative to yaw
+    // Movement vector relative to yaw (WASD + analog virtual joystick)
     _forward.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
     _right.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     _moveDir.set(0, 0, 0);
@@ -319,8 +416,15 @@ export class PlayerController {
     if (this.keys.has('KeyD')) _moveDir.add(_right);
     if (this.keys.has('KeyA')) _moveDir.sub(_right);
 
-    const moving = _moveDir.lengthSq() > 0.001;
-    if (moving) _moveDir.normalize();
+    if (Math.abs(this.touchMove.x) > 0.01 || Math.abs(this.touchMove.y) > 0.01) {
+      _moveDir.addScaledVector(_forward, -this.touchMove.y);
+      _moveDir.addScaledVector(_right, this.touchMove.x);
+    }
+
+    const moveLen = _moveDir.length();
+    const moving = moveLen > 0.02;
+    const analogScale = moving ? Math.min(1, moveLen) : 0;
+    if (moving) _moveDir.divideScalar(moveLen);
 
     this.isSprinting = wantsSprint && moving && this.stamina > 6;
     if (this.isSprinting) {
@@ -330,13 +434,14 @@ export class PlayerController {
     }
 
     const baseSpeed = 7.2 * stats.moveSpeed;
-    const speed = this.isCrouching
-      ? baseSpeed * 0.55
-      : this.isSprinting
-        ? baseSpeed * 1.48
-        : this.isAds
-          ? baseSpeed * 0.65
-          : baseSpeed;
+    const speed =
+      (this.isCrouching
+        ? baseSpeed * 0.55
+        : this.isSprinting
+          ? baseSpeed * 1.48
+          : this.isAds
+            ? baseSpeed * 0.65
+            : baseSpeed) * analogScale;
 
     this.position.x += _moveDir.x * speed * dt;
     this.position.z += _moveDir.z * speed * dt;
@@ -344,8 +449,7 @@ export class PlayerController {
     // Jump & Zone Gravity (Lunar base has lower gravity!)
     const gravity = this.levelManager.currentZone?.id === 'lunar_base' ? 11.5 : 22.0;
     if (this.keys.has('Space') && this.isGrounded) {
-      this.velocity.y = this.levelManager.currentZone?.id === 'lunar_base' ? 7.6 : 8.2;
-      this.isGrounded = false;
+      this.triggerJump();
     }
 
     this.velocity.y -= gravity * dt;

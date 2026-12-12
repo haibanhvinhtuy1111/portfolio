@@ -7,6 +7,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/menu.css';
 import './styles/hud.css';
+import './styles/mobile.css';
 
 import { GameEngine } from './engine/GameEngine.js';
 

@@ -1,0 +1,529 @@
+/* Mobile & Tablet Touch FPS Controls + Responsive Small-Screen HUD & Menus */
+
+#game-viewport,
+#hud-root,
+#touch-controls-root {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+#touch-controls-root {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+}
+
+/* Right-half transparent look swipe surface */
+.touch-look-zone {
+  position: absolute;
+  top: 64px;
+  right: 0;
+  bottom: 0;
+  left: 42%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* Orientation Suggestion Banner (Portrait only) */
+.touch-portrait-tip {
+  position: absolute;
+  top: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 16, 26, 0.9);
+  border: 1px solid var(--border-accent);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  pointer-events: auto;
+  z-index: 5;
+  max-width: 90vw;
+}
+
+.touch-portrait-tip button {
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding: 0 0.2rem;
+}
+
+/* Left Thumb Analog Joystick + Secondary Fire */
+.touch-left-cluster {
+  position: absolute;
+  left: max(1.1rem, env(safe-area-inset-left));
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.touch-joystick {
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-joy-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 28, 42, 0.45) 0%, rgba(10, 20, 32, 0.72) 100%);
+  border: 2px solid rgba(46, 230, 214, 0.45);
+  box-shadow: inset 0 0 18px rgba(46, 230, 214, 0.14);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.touch-joystick.active .touch-joy-ring {
+  border-color: var(--cyan);
+}
+
+.touch-joystick.sprinting .touch-joy-ring {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.42);
+}
+
+.joy-sprint-label {
+  position: absolute;
+  top: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: rgba(245, 158, 11, 0.72);
+}
+
+.touch-joy-knob {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(46, 230, 214, 0.88), rgba(14, 96, 108, 0.92));
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+
+/* Contextual Interact Button */
+.touch-interact-btn {
+  position: absolute;
+  bottom: 7.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--cyan);
+  background: rgba(8, 22, 34, 0.92);
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 0 22px rgba(46, 230, 214, 0.35);
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.touch-interact-btn .t-key {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cyan);
+  color: #071118;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Right Thumb Tactical Action Cluster */
+.touch-right-cluster {
+  position: absolute;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.touch-utility-row,
+.touch-combat-arc {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.t-btn {
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  background: rgba(9, 18, 28, 0.78);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+  transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.t-btn:active,
+.t-btn.pressed {
+  transform: scale(0.92);
+}
+
+.t-btn.active {
+  border-color: var(--cyan);
+  background: rgba(46, 230, 214, 0.25);
+  color: var(--cyan);
+}
+
+.t-btn--sm {
+  width: 48px;
+  height: 48px;
+  font-size: 0.92rem;
+}
+
+.t-btn--sm small,
+.t-btn--skill small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+}
+
+.t-btn--skill {
+  width: 54px;
+  height: 54px;
+  border-color: rgba(56, 189, 248, 0.6);
+  font-size: 1rem;
+}
+
+.t-btn--skill.ready {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(46, 230, 214, 0.42);
+  color: var(--cyan);
+}
+
+.t-btn--med {
+  width: 54px;
+  height: 54px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.t-btn--fire {
+  width: 84px;
+  height: 84px;
+  border: 2.5px solid var(--orange);
+  background: radial-gradient(circle, rgba(255, 90, 54, 0.55) 0%, rgba(153, 27, 27, 0.82) 100%);
+  color: #fff7ed;
+  box-shadow: 0 0 24px rgba(255, 90, 54, 0.4);
+}
+
+.t-btn--fire.pressed {
+  background: radial-gradient(circle, rgba(255, 115, 75, 0.85) 0%, rgba(220, 38, 38, 0.92) 100%);
+}
+
+.fire-cross {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.t-btn--fire small {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.t-btn--fire-alt {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(255, 90, 54, 0.75);
+  background: rgba(153, 27, 27, 0.65);
+  color: #ffedd5;
+  font-size: 0.72rem;
+}
+
+/* Make weapon slots tappable on both touch & desktop */
+.weapon-hud-slots {
+  pointer-events: auto;
+}
+
+.weapon-slot-btn {
+  padding: 0.18rem 0.42rem;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: rgba(15, 25, 38, 0.65);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+.weapon-slot-btn.active {
+  border-color: var(--border-accent);
+  color: var(--cyan);
+  background: rgba(46, 230, 214, 0.14);
+  font-weight: 700;
+}
+
+/* =========================================================================
+   RESPONSIVE MOBILE HUD & MENU ADJUSTMENTS (Phones & Tablets)
+   ========================================================================= */
+
+body.touch-mode .hud-pointer-hint {
+  display: none !important;
+}
+
+/* Compact HUD when Touch Controls are active or on small/landscape mobile viewports */
+@media (max-width: 960px), (max-height: 540px) {
+  .hud-top-left {
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: max(0.5rem, env(safe-area-inset-left));
+    gap: 0.45rem;
+  }
+
+  .hud-radar {
+    width: 82px;
+    height: 82px;
+  }
+
+  .hud-objectives {
+    min-width: 170px;
+    max-width: 225px;
+    padding: 0.42rem 0.6rem;
+  }
+
+  .obj-title {
+    font-size: 0.74rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .obj-line {
+    font-size: 0.68rem;
+  }
+
+  .obj-side {
+    display: none;
+  }
+
+  .hud-top-right {
+    top: max(0.5rem, env(safe-area-inset-top));
+    right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  .hud-boss-bar {
+    top: 0.5rem;
+    width: min(320px, 42vw);
+    padding: 0.4rem 0.65rem;
+  }
+
+  .boss-weakpoint {
+    display: none;
+  }
+
+  /* Move Vitals & Weapon bar to compact top/bottom-center strip clear of thumb clusters */
+  body.touch-mode .hud-bottom-left {
+    bottom: auto;
+    top: max(6.2rem, calc(env(safe-area-inset-top) + 5.7rem));
+    left: max(0.5rem, env(safe-area-inset-left));
+    width: 176px;
+    padding: 0.42rem 0.55rem;
+  }
+
+  body.touch-mode .hud-operative-tag,
+  body.touch-mode .skill-hud-box {
+    display: none;
+  }
+
+  body.touch-mode .hud-bottom-right {
+    bottom: max(0.55rem, env(safe-area-inset-bottom));
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 240px;
+    max-width: 335px;
+    padding: 0.44rem 0.72rem;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 2px solid var(--orange);
+  }
+
+  body.touch-mode .tactical-belt {
+    display: none;
+  }
+
+  body.touch-mode .ammo-mag {
+    font-size: 1.35rem;
+  }
+
+  body.touch-mode .ammo-res {
+    font-size: 0.82rem;
+  }
+
+  body.touch-mode .weapon-hud-name {
+    font-size: 0.78rem;
+  }
+
+  /* Compact Menu Shell on Phones */
+  .menu-shell {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .menu-topbar,
+  .sub-header {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .sub-header h2 {
+    font-size: 0.96rem;
+  }
+
+  .home-grid {
+    gap: 1rem;
+    padding-top: 0.75rem;
+  }
+
+  .game-title {
+    font-size: 1.85rem;
+  }
+
+  .menu-btn {
+    grid-template-columns: 30px 1fr;
+    padding: 0.75rem 0.85rem;
+  }
+
+  .btn-sub {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 0.74rem;
+  }
+
+  .chapters-grid,
+  .weapons-grid,
+  .items-grid,
+  .codex-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-bars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mission-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mission-row .btn-solid {
+    width: 100%;
+  }
+
+  .campaign-toolbar,
+  .skill-banner,
+  .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .loading-box,
+  .cinematic-card,
+  .dialogue-card,
+  .pause-card,
+  .debrief-card {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .cinematic-card h2,
+  .pause-card h2,
+  .debrief-card h2 {
+    margin: 0.15rem 0 0.3rem;
+    font-size: 1.15rem;
+  }
+
+  .cinematic-lines {
+    margin: 0.45rem 0 0.7rem;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .cinematic-lines p {
+    margin: 0;
+  }
+
+  .dialogue-text {
+    font-size: 0.88rem;
+    line-height: 1.42;
+    margin: 0 0 0.7rem;
+  }
+
+  .choice-btn {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* Extra compact touch layout on narrow portrait phones (<= 480px) */
+@media (max-width: 480px) {
+  .touch-joystick {
+    width: 112px;
+    height: 112px;
+  }
+  .touch-joy-ring {
+    width: 104px;
+    height: 104px;
+  }
+  .touch-joy-knob {
+    width: 42px;
+    height: 42px;
+  }
+  .t-btn--fire {
+    width: 72px;
+    height: 72px;
+  }
+  .t-btn--med {
+    width: 44px;
+    height: 44px;
+    font-size: 0.64rem;
+  }
+  .t-btn--sm {
+    width: 40px;
+    height: 40px;
+  }
+  .t-btn--skill {
+    width: 46px;
+    height: 46px;
+  }
+  .t-btn--fire-alt {
+    width: 46px;
+    height: 46px;
+  }
+  body.touch-mode .hud-bottom-right {
+    bottom: 9.2rem;
+    min-width: 185px;
+  }
+  .touch-interact-btn {
+    bottom: 14rem;
+  }
+}
