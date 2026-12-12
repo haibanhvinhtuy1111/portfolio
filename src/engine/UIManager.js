@@ -756,6 +756,28 @@ export class UIManager {
             <input type="range" min="0.3" max="2.5" step="0.05" value="${st.mouseSensitivity}" data-setting="mouseSensitivity" />
           </label>
 
+          <h4 style="margin:1rem 0 0.5rem;font-family:var(--font-display);color:var(--cyan);">ĐIỀU KHIỂN CẢM ỨNG (MOBILE / TABLET)</h4>
+          <div class="preset-row">
+            ${[
+              { id: 'auto', label: 'TỰ ĐỘNG' },
+              { id: 'on', label: 'LUÔN BẬT' },
+              { id: 'off', label: 'TẮT' },
+            ]
+              .map(
+                (opt) =>
+                  `<button id="touch-mode-${opt.id}" class="preset-btn ${(st.touchControls || 'auto') === opt.id ? 'active' : ''}" data-touch-mode="${opt.id}">${opt.label}</button>`,
+              )
+              .join('')}
+          </div>
+          <label class="setting-row">
+            <span>Độ nhạy xoay cảm ứng (${(st.touchSensitivity || 1.15).toFixed(2)}×)</span>
+            <input type="range" min="0.5" max="2.5" step="0.05" value="${st.touchSensitivity || 1.15}" data-setting="touchSensitivity" />
+          </label>
+          <label class="setting-toggle">
+            <input type="checkbox" ${st.aimAssist !== false ? 'checked' : ''} data-toggle="aimAssist" />
+            <span>Hỗ trợ ngắm Mobile (Aim Assist nhẹ)</span>
+          </label>
+
           <div class="danger-zone">
             <p class="muted">Dữ liệu tiến trình được tự động lưu vào IndexedDB & LocalStorage.</p>
             <button id="btn-reset-save" class="btn-danger" data-action="reset-save">XÓA DỮ LIỆU LƯU GAME</button>
@@ -939,6 +961,14 @@ export class UIManager {
           this.engine.applyGraphicsSettings();
         });
       });
+      this.menuRoot.querySelectorAll('[data-touch-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.engine.saveManager.updateSettings({ touchControls: btn.dataset.touchMode });
+          this.engine.applyGraphicsSettings();
+          this.toast(`Điều khiển cảm ứng: ${btn.textContent}`, 'accent');
+          this.renderMainMenu('settings');
+        });
+      });
       this.menuRoot.querySelector('[data-action="reset-save"]')?.addEventListener('click', () => {
         this.engine.saveManager.resetSave();
         this.toast('Đã đặt lại toàn bộ dữ liệu lưu game.', 'warning');
@@ -953,6 +983,7 @@ export class UIManager {
 
   _mountHud() {
     this._hudMounted = true;
+    this._lastSlotSig = '';
     this.hudRoot.innerHTML = `
       <div class="hud-top-left">
         <canvas id="hud-radar" width="144" height="144" class="hud-radar"></canvas>
@@ -971,8 +1002,9 @@ export class UIManager {
       <div class="hud-top-right">
         <div id="hud-telemetry" class="hud-telemetry">60 FPS · MEDIUM</div>
         <div class="hud-quick-btns">
-          <button id="hud-btn-bag" class="hud-mini-btn" title="Túi đồ (Tab)">TÚI [TAB]</button>
-          <button id="hud-btn-pause" class="hud-mini-btn" title="Tạm dừng (Esc)">DỪNG [ESC]</button>
+          <button id="hud-btn-fullscreen" class="hud-mini-btn" title="Toàn màn hình">⛶</button>
+          <button id="hud-btn-bag" class="hud-mini-btn" title="Túi đồ (Tab)">TÚI</button>
+          <button id="hud-btn-pause" class="hud-mini-btn" title="Tạm dừng (Esc)">DỪNG</button>
         </div>
         <div id="hud-streak" class="hud-streak hidden"></div>
       </div>
@@ -1046,6 +1078,19 @@ export class UIManager {
     this._radarCtx = document.getElementById('hud-radar').getContext('2d');
     document.getElementById('hud-btn-pause').addEventListener('click', () => this.engine.pauseGame());
     document.getElementById('hud-btn-bag').addEventListener('click', () => this.engine.toggleInGameInventory());
+    document.getElementById('hud-btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+    document.getElementById('hud-weapon-slots').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-slot-idx]');
+      if (!btn) return;
+      this.engine.weaponSystem.switchSlot(Number(btn.dataset.slotIdx));
+      this.updateHud();
+    });
   }
 
   updateHud() {
@@ -1055,6 +1100,7 @@ export class UIManager {
     const slot = ws.getActiveSlotState();
     const char = this.engine.characterSystem.getActiveCharacter();
     const qs = this.engine.questSystem;
+    const isTouch = Boolean(this.engine.touchControls?.active);
 
     // Vitals
     document.getElementById('hud-operative-tag').textContent = `${char.name} · ${this.engine.levelManager.currentZone?.code || ''}`;
@@ -1075,14 +1121,21 @@ export class UIManager {
     else if (p.energy < char.active.energyCost) skillStateEl.textContent = `CẦN ${char.active.energyCost} EN`;
     else skillStateEl.textContent = 'SẴN SÀNG';
 
-    // Weapon & Ammo
+    // Weapon & Ammo (re-render tappable slot strip only when loadout or active slot changes)
     if (slot) {
       document.getElementById('hud-weapon-name').textContent = `${slot.stats.name} (LV.${slot.stats.level})`;
       document.getElementById('hud-ammo-mag').textContent = `${slot.mag}`;
       document.getElementById('hud-ammo-res').textContent = `${slot.reserve}`;
-      document.getElementById('hud-weapon-slots').innerHTML = ws.slotStates
-        .map((s, i) => `<span class="${i === ws.activeSlot ? 'active' : ''}">[${i + 1}] ${s.stats.name}</span>`)
-        .join('');
+      const sig = `${ws.activeSlot}:${ws.slotStates.map((s) => s.weaponId).join(',')}`;
+      if (sig !== this._lastSlotSig) {
+        this._lastSlotSig = sig;
+        document.getElementById('hud-weapon-slots').innerHTML = ws.slotStates
+          .map(
+            (s, i) =>
+              `<button type="button" class="weapon-slot-btn ${i === ws.activeSlot ? 'active' : ''}" data-slot-idx="${i}">[${i + 1}] ${s.stats.name.split(' ')[0]}</button>`,
+          )
+          .join('');
+      }
     }
     const relWrap = document.getElementById('hud-reload-wrap');
     relWrap.classList.toggle('hidden', !ws.reloading);
@@ -1099,11 +1152,13 @@ export class UIManager {
 
     // Telemetry & Pointer hint
     document.getElementById('hud-telemetry').textContent = `${this.engine.fps} FPS · ${this.save.settings.preset}`;
-    document.getElementById('hud-pointer-hint').classList.toggle('hidden', p.isPointerLocked || this.engine.state !== 'PLAYING');
+    document
+      .getElementById('hud-pointer-hint')
+      .classList.toggle('hidden', isTouch || p.isPointerLocked || this.engine.state !== 'PLAYING');
 
-    // Interact prompt
+    // Interact prompt (hidden in touch mode because #touch-interact-btn displays it directly)
     const interactEl = document.getElementById('hud-interact');
-    if (p.nearbyInteractable) {
+    if (p.nearbyInteractable && !isTouch) {
       interactEl.textContent = p.nearbyInteractable.label;
       interactEl.classList.remove('hidden');
     } else {

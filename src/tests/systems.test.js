@@ -13,6 +13,7 @@ import { SaveManager } from '../engine/SaveManager.js';
 import { InventorySystem } from '../engine/InventorySystem.js';
 import { CharacterSystem } from '../engine/CharacterSystem.js';
 import { QuestSystem } from '../engine/QuestSystem.js';
+import { computeJoystickVector } from '../engine/TouchControls.js';
 
 test('Catalog completeness meets full game specification', () => {
   assert.equal(WEAPONS.length, 25, 'Must have 25 weapons');
@@ -120,4 +121,23 @@ test('QuestSystem tracks main objectives, side quests, and unlocks achievements'
   save.data.stats.kills = 5;
   const unlocked = qs.checkAchievements();
   assert.ok(unlocked.some((a) => a.id === 'first_blood'));
+});
+
+test('TouchControls virtual joystick computes clamped analog vector and forward auto-sprint', () => {
+  const dead = computeJoystickVector(2, -1, 52);
+  assert.equal(dead.magnitude, 0);
+  assert.equal(dead.sprint, false);
+
+  const forwardSprint = computeJoystickVector(0, -80, 52);
+  assert.equal(forwardSprint.magnitude, 1);
+  assert.equal(forwardSprint.y, -1);
+  assert.equal(forwardSprint.sprint, true);
+
+  const backWalk = computeJoystickVector(0, 80, 52);
+  assert.equal(backWalk.y, 1);
+  assert.equal(backWalk.sprint, false);
+
+  const save = new SaveManager();
+  assert.equal(save.data.settings.touchControls, 'auto');
+  assert.equal(save.data.settings.aimAssist, true);
 });

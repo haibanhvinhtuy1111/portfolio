@@ -2,12 +2,18 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#070B10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>PROJECT APOCALYPSE: LAST HUMAN — 3D Tactical FPS</title>
     <meta
       name="description"
-      content="Tựa game bắn súng góc nhìn thứ nhất 3D trên trình duyệt: 10 chương cốt truyện, 20 nhiệm vụ, 14 khu vực, 12 nhân vật, 25 vũ khí, 20 kẻ địch và 10 Boss."
+      content="Tựa game bắn súng góc nhìn thứ nhất 3D trên trình duyệt (PC & Mobile): 10 chương cốt truyện, 20 nhiệm vụ, 14 khu vực, 12 nhân vật, 25 vũ khí, 20 kẻ địch và 10 Boss."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -37,6 +43,9 @@
 
       <!-- In-Game Tactical HUD -->
       <div id="hud-root" class="hidden" aria-live="polite"></div>
+
+      <!-- Mobile / Tablet Virtual Touch FPS Controls -->
+      <div id="touch-controls-root" class="hidden"></div>
 
       <!-- Main Menu & Sub-screens (Campaign, Character, Arsenal, Inventory, Upgrade, Codex, Settings, Credits) -->
       <div id="menu-root"></div>

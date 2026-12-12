@@ -17,6 +17,7 @@ Tập đoàn bí mật **HELIX** phát triển Dự án **ETERNITY** để đi�
 - **Hệ Thống Vật Phẩm, Chế Tạo & Cây Kỹ Năng 4 Nhánh**: 12 vật phẩm (6 độ hiếm Common → Mythic), bàn chế tạo, chợ đen mua/bán, cây kỹ năng *ASSAULT / SURVIVAL / TECH / TACTICAL*.
 - **Đồ Họa GLSL & Âm Thanh Web Audio API**: Sky Dome khí quyển GLSL, Fresnel Forcefield Shader, Tactical Visor Post-FX (Bloom, Chromatic Damage, EMP Glitch, Slow-Mo Grade), tổng hợp tiếng súng riêng từng loại & nhạc chiến đấu Boss.
 - **Tối Ưu Hiệu Năng**: `InstancedMesh`, Object Pooling (hạt, đạn, tia, sóng xung kích), giới hạn đèn động, 3 mức đồ họa **LOW / MEDIUM / HIGH** và **Auto-FPS Scaler** tự điều chỉnh chất lượng giữ 60 FPS.
+- **Hỗ Trợ Đầy Đủ PC & Điện Thoại / Máy Tính Bảng**: PC dùng chuột + bàn phím (Pointer Lock API); Mobile/Tablet tự động bật **Joystick ảo 360° (tự chạy nhanh), vuốt nửa phải để ngắm, nút bắn hỗ trợ kéo ngắm, ADS, Nhảy, Ngồi, Nạp, Kỹ năng Q, Lựu đạn, Medkit, Tương tác E, chạm đổi súng & Aim Assist nhẹ**.
 - **Lưu Game Tự Động**: IndexedDB + LocalStorage tự lưu checkpoint và toàn bộ tiến trình.
 
 ## Kiến Trúc 14 Module

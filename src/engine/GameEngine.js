@@ -28,6 +28,7 @@ import { EnemyAI } from './EnemyAI.js';
 import { BossController } from './BossController.js';
 import { MissionManager } from './MissionManager.js';
 import { UIManager } from './UIManager.js';
+import { TouchControls, detectTouchCapability } from './TouchControls.js';
 
 export class GameEngine {
   constructor() {
@@ -97,6 +98,13 @@ export class GameEngine {
     );
     this.missionManager = new MissionManager(this);
     this.ui = new UIManager(this);
+    this.touchControls = new TouchControls(this);
+    this.isMobileDevice = detectTouchCapability() && Math.min(window.innerWidth, window.innerHeight) <= 900;
+
+    // First-time mobile visit defaults to battery-friendly resolution cap if untouched
+    if (this.isMobileDevice && !this.saveManager.data.hasStarted && this.saveManager.data.settings.preset === 'MEDIUM') {
+      this.saveManager.updateSettings({ resolutionScale: 0.85, shadows: false });
+    }
 
     this._wireCallbacks();
     this._loadMenuBackdrop();
@@ -182,7 +190,10 @@ export class GameEngine {
 
   _wireCallbacks() {
     this.player.onReload = () => this.weaponSystem.startReload();
-    this.player.onSwitchSlot = (slot) => this.weaponSystem.switchSlot(slot);
+    this.player.onSwitchSlot = (slot) => {
+      this.weaponSystem.switchSlot(slot);
+      this.ui.updateHud();
+    };
     this.player.onThrowGrenade = () => {
       if (this.weaponSystem.throwGrenade()) {
         this.ui.toast('Đã ném Lựu Đạn M-47!', 'accent');
@@ -210,7 +221,8 @@ export class GameEngine {
 
   applyGraphicsSettings() {
     const s = this.saveManager.data.settings;
-    const baseDpr = this.isSoftwareRenderer ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.75);
+    const maxDpr = this.isMobileDevice ? 1.25 : 1.75;
+    const baseDpr = this.isSoftwareRenderer ? 0.65 : Math.min(window.devicePixelRatio || 1, maxDpr);
     const dpr = baseDpr * (s.resolutionScale || 1);
     this.renderer.setPixelRatio(Math.max(0.5, dpr));
     this.renderer.shadowMap.enabled = Boolean(s.shadows) && !this.isSoftwareRenderer;
@@ -222,6 +234,7 @@ export class GameEngine {
     this.composer.setPixelRatio(Math.max(0.5, dpr));
     this.composer.setSize(window.innerWidth, window.innerHeight);
     this.audio.syncVolumes();
+    this.touchControls?.syncVisibility(this.state);
   }
 
   setState(nextState) {
@@ -230,6 +243,7 @@ export class GameEngine {
     this.player.setEnabled(isPlaying);
     this.weaponSystem.viewmodelAnchor.visible = isPlaying || nextState === 'PAUSED' || nextState === 'INVENTORY';
     this.ui.onStateChange(nextState);
+    this.touchControls?.syncVisibility(nextState);
   }
 
   pauseGame() {
@@ -243,7 +257,9 @@ export class GameEngine {
     if (this.state !== 'PAUSED' && this.state !== 'INVENTORY') return;
     this.ui.clearOverlay();
     this.setState('PLAYING');
-    this.player.requestPointerLock();
+    if (!this.touchControls?.shouldShow()) {
+      this.player.requestPointerLock();
+    }
   }
 
   toggleInGameInventory() {
@@ -514,19 +530,23 @@ export class GameEngine {
     } else if (this.state === 'PLAYING') {
       this.player.update(dt);
 
+      const combatEntities = [
+        ...this.enemyAI.enemies,
+        ...(this.bossController.boss ? [this.bossController.boss] : []),
+      ];
+
+      if (this.touchControls?.active && this.saveManager.data.settings.aimAssist) {
+        this.player.applyMobileAimAssist(combatEntities, dt);
+      }
+
       const combatTargets = [...this.enemyAI.getActiveMeshes(), ...this.bossController.getActiveMeshes()];
-      if ((this.player.mouseDownLeft || this.player.fireBuffered) && !this.player.isDead) {
+      if ((this.player.mouseDownLeft || this.player.touchFire || this.player.fireBuffered) && !this.player.isDead) {
         this.player.fireBuffered = false;
         const fired = this.weaponSystem.tryFire(combatTargets, this.levelManager.levelGroup.children, (hit) =>
           this._handleWeaponHit(hit),
         );
         if (fired) this.ui.updateHud();
       }
-
-      const combatEntities = [
-        ...this.enemyAI.enemies,
-        ...(this.bossController.boss ? [this.bossController.boss] : []),
-      ];
 
       this.weaponSystem.update(
         dt,
@@ -557,11 +577,12 @@ export class GameEngine {
       if (this.hudSyncAccum >= 0.05) {
         this.hudSyncAccum = 0;
         this.ui.updateHud();
+        this.touchControls?.updateStates();
       }
     }
 
-    // Render 3D scene (throttle menu backdrop on software WebGL for snappy UI responsiveness)
-    if (this.isSoftwareRenderer && this.state === 'MENU') {
+    // Render 3D scene (throttle non-gameplay backdrop on software WebGL for snappy UI & loading transitions)
+    if (this.isSoftwareRenderer && this.state !== 'PLAYING') {
       this._menuFrameSkip = ((this._menuFrameSkip || 0) + 1) % 4;
       if (this._menuFrameSkip !== 0) return;
     }
