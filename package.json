@@ -1,34 +1,23 @@
 {
-  "name": "phamngochai-portfolio",
+  "name": "project-apocalypse-last-human",
   "private": true,
-  "version": "4.0.0",
-  "description": "World-Class Precision Tech Editorial portfolio: Three.js/GLSL 3D SMT PCB Twin, Rust/WASM Web Worker, Pyodide Python Sandbox, AI Engineering Twin, Workstation Terminal & Trilingual VI/EN/ZH CV Studio",
+  "version": "1.0.0",
+  "description": "PROJECT APOCALYPSE: LAST HUMAN — Full 3D Sci-Fi Tactical FPS built with Three.js, WebGL2, GLSL Shaders, Web Audio API & ES Modules.",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && tsc -b && vite build",
-    "build:wasm": "cargo build --manifest-path crates/bom-wasm/Cargo.toml --target wasm32-unknown-unknown --release && mkdir -p public/wasm && cp crates/bom-wasm/target/wasm32-unknown-unknown/release/bom_wasm.wasm public/wasm/bom_solver.wasm",
-    "lint": "oxlint",
-    "validate": "node scripts/validate-data.mjs",
-    "test": "node --experimental-strip-types --test src/utils/*.test.ts",
-    "test:rust": "cargo test --manifest-path crates/bom-wasm/Cargo.toml",
-    "test:e2e": "playwright test",
-    "preview": "vite preview"
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint src e2e",
+    "test": "node --test src/tests/*.test.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.187.0",
-    "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
-    "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }
 }
