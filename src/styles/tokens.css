@@ -1,115 +1,31 @@
-/* ==========================================================================
-   Design System Tokens — Precision Tech Editorial (Light & Dark)
-   Warm Archival Paper × Machined Anodized Graphite × PCB Emerald × Copper
-   ========================================================================== */
-
+/* Military Sci-Fi Tactical Design Tokens — PROJECT APOCALYPSE: LAST HUMAN */
 :root {
-  /* Typography (Vietnamese + Latin + Simplified Chinese) */
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Be Vietnam Pro', 'Noto Sans SC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-void: #070b10;
+  --bg-panel: rgba(11, 18, 27, 0.86);
+  --bg-panel-solid: #0c141f;
+  --bg-card: rgba(16, 26, 39, 0.88);
+  --bg-card-hover: rgba(22, 37, 54, 0.94);
 
-  /* Fluid Type Scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 0.96875rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: clamp(1.625rem, 2.2vw, 2.05rem);
-  --text-hero: clamp(2.55rem, 5.2vw, 4.15rem);
+  --border-subtle: rgba(148, 163, 184, 0.2);
+  --border-accent: rgba(46, 230, 214, 0.55);
+  --border-danger: rgba(255, 90, 54, 0.65);
 
-  /* Layout & Spacing */
-  --container-max: 1120px;
-  --gutter: clamp(1.25rem, 3.6vw, 2.5rem);
-  --section-pad: clamp(3.75rem, 7vw, 5.75rem);
-  --header-height: 68px;
+  --text-primary: #edf4f8;
+  --text-secondary: #9ab0c4;
+  --text-muted: #6e8499;
 
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-pill: 999px;
+  --cyan: #2ee6d6;
+  --sky: #38bdf8;
+  --orange: #ff5a36;
+  --crimson: #ff3b5c;
+  --gold: #f59e0b;
+  --emerald: #34d399;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --dur-fast: 150ms;
-  --dur-base: 240ms;
-  --dur-slow: 420ms;
+  --font-display: 'Chakra Petch', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Light Palette — Warm Architectural Paper */
-  --bg-canvas: #f5f3ee;
-  --bg-surface: #fdfcf9;
-  --bg-subtle: #ebe7de;
-  --bg-elevated: #ffffff;
-  --bg-header: rgba(245, 243, 238, 0.84);
-  --bg-code: #15191c;
-  --ink-code: #e8e6de;
-
-  --ink-primary: #141513;
-  --ink-secondary: #4a4c46;
-  --ink-muted: #70726b;
-  --ink-inverse: #faf9f5;
-
-  --border-hairline: rgba(20, 21, 19, 0.1);
-  --border-medium: rgba(20, 21, 19, 0.16);
-  --border-strong: rgba(20, 21, 19, 0.28);
-
-  /* Accent: Industrial PCB Solder-Mask Emerald-Teal + Warm Copper */
-  --accent: #0b6b61;
-  --accent-hover: #08544c;
-  --accent-soft: rgba(11, 107, 97, 0.085);
-  --accent-ink: #0a5850;
-
-  --copper: #a95721;
-  --copper-soft: rgba(169, 87, 33, 0.1);
-
-  --danger: #b5372b;
-  --danger-soft: rgba(181, 55, 43, 0.1);
-
-  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --shadow-card: 0 1px 2px rgba(20, 21, 19, 0.04), 0 6px 20px -8px rgba(20, 21, 19, 0.07);
-  --shadow-card-hover: 0 2px 4px rgba(20, 21, 19, 0.05), 0 16px 34px -14px rgba(20, 21, 19, 0.12);
-  --shadow-dialog: 0 24px 70px -16px rgba(15, 17, 15, 0.24), 0 4px 16px rgba(15, 17, 15, 0.08);
-  --backdrop: rgba(16, 18, 16, 0.44);
-  --grain-opacity: 0.028;
-}
-
-:root[data-theme='dark'] {
-  /* Dark Palette — Machined Anodized Graphite (Zero Purple) */
-  --bg-canvas: #0d1012;
-  --bg-surface: #14191c;
-  --bg-subtle: #1b2126;
-  --bg-elevated: #1f262c;
-  --bg-header: rgba(13, 16, 18, 0.82);
-  --bg-code: #0a0d0f;
-  --ink-code: #eae8e0;
-
-  --ink-primary: #f2f0e8;
-  --ink-secondary: #a8aeb4;
-  --ink-muted: #737b84;
-  --ink-inverse: #111417;
-
-  --border-hairline: rgba(242, 240, 232, 0.09);
-  --border-medium: rgba(242, 240, 232, 0.15);
-  --border-strong: rgba(242, 240, 232, 0.28);
-
-  --accent: #2ec4b6;
-  --accent-hover: #4ed5c8;
-  --accent-soft: rgba(46, 196, 182, 0.12);
-  --accent-ink: #5ae0d3;
-
-  --copper: #e2964f;
-  --copper-soft: rgba(226, 150, 79, 0.14);
-
-  --danger: #f06e60;
-  --danger-soft: rgba(240, 110, 96, 0.15);
-
-  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 26px -12px rgba(0, 0, 0, 0.48);
-  --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.32), 0 20px 44px -16px rgba(0, 0, 0, 0.62);
-  --shadow-dialog: 0 28px 80px -16px rgba(0, 0, 0, 0.72), 0 4px 20px rgba(0, 0, 0, 0.45);
-  --backdrop: rgba(4, 6, 8, 0.68);
-  --grain-opacity: 0.036;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-glow: 0 0 28px rgba(46, 230, 214, 0.16);
 }
