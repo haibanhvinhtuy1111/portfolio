@@ -1,31 +1,27 @@
-/* Military Sci-Fi Tactical Design Tokens — PROJECT APOCALYPSE: LAST HUMAN */
+/* Saigon Midnight Street Grand Prix — Design Tokens */
 :root {
-  --bg-void: #070b10;
-  --bg-panel: rgba(11, 18, 27, 0.86);
-  --bg-panel-solid: #0c141f;
-  --bg-card: rgba(16, 26, 39, 0.88);
-  --bg-card-hover: rgba(22, 37, 54, 0.94);
+  --bg-void: #080b11;
+  --bg-panel: #101520;
+  --bg-card: #161d2b;
+  --bg-card-hover: #1d2638;
 
-  --border-subtle: rgba(148, 163, 184, 0.2);
-  --border-accent: rgba(46, 230, 214, 0.55);
-  --border-danger: rgba(255, 90, 54, 0.65);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.22);
 
-  --text-primary: #edf4f8;
-  --text-secondary: #9ab0c4;
-  --text-muted: #6e8499;
+  --text-primary: #f8fafc;
+  --text-secondary: #9fb0c6;
+  --text-muted: #6e8098;
 
-  --cyan: #2ee6d6;
-  --sky: #38bdf8;
-  --orange: #ff5a36;
-  --crimson: #ff3b5c;
-  --gold: #f59e0b;
-  --emerald: #34d399;
+  --live-red: #ff2a54;
+  --nitro-cyan: #00f0ff;
+  --trophy-gold: #ffb703;
+  --track-green: #10b981;
 
-  --font-display: 'Chakra Petch', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --shadow-glow: 0 0 28px rgba(46, 230, 214, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
