@@ -1,47 +1,36 @@
-# PROJECT APOCALYPSE: LAST HUMAN
+# MOTO RUSH LIVE — Đua Xe Máy Tặng Quà TikTok Live
 
-> **3D Sci-Fi Tactical Browser FPS** — Chạy trực tiếp trên trình duyệt web bằng **HTML5, CSS3, JavaScript ES Modules, Three.js (WebGL2), GLSL Shaders, Pointer Lock API, Web Audio API & IndexedDB**.
+Web tương tác trực tiếp dành cho **TikTok LIVE / OBS Studio / TikTok LIVE Studio**: mỗi khi người xem tặng quà, họ lập tức sở hữu một chiếc xe máy phân khối lớn mang tên & avatar của mình vào vạch xuất phát và đua kịch tính để **random người chiến thắng**!
 
-## Cốt Truyện — Năm 2147
+## Tính Năng Chính
 
-Tập đoàn bí mật **HELIX** phát triển Dự án **ETERNITY** để điều khiển toàn bộ hệ sinh thái Trái Đất. Sau khi một tín hiệu bí ẩn ngoài không gian xâm nhập lõi trung tâm, AI **NEMESIS** thức tỉnh và quyết định xóa sổ nhân loại. Bạn vào vai **KAI RYDER** (cựu đặc nhiệm **BLACK ZERO**) tỉnh dậy trong Bệnh viện Quân sự đổ nát với thông điệp vô tuyến:
+- **Tặng Quà Vào Đường Đua Tự Động**:
+  - Đang chờ / Đếm ngược: tặng quà là lên xe xếp làn ngay kèm tiếng rồ ga + thông báo trực tiếp.
+  - Đang đua: người đã trên đường đua tặng thêm quà sẽ **bốc đầu kích hoạt Nitro**; người mới tặng đầu chặng (<25%) lao thẳng vào đua, tặng cuối chặng tự động xếp hàng vào ván tiếp theo.
+- **Đua Xe Máy 60 FPS & Random Người Thắng Công Bằng**:
+  - Chế độ **🎲 100% Random Công Bằng** (mặc định): mọi người tặng quà đều có cơ hội thắng ngang nhau, kèm biến cố ngẫu nhiên kịch tính trên đường đua (*🔥 Bốc đầu Nitro, ⚡ Bắt gió đuôi, 🍌 Trượt vũng dầu, ⚠️ Vấp ổ gà, 💨 Nước rút chặng cuối*).
+  - Tùy chọn **🔥 Quà Lớn Thêm Nitro** cho streamer muốn ưu ái nhẹ quà lớn mà vẫn giữ bất ngờ.
+  - **Vòng lặp tự động (Auto-Loop)**: Hết ván hiện bục vinh danh + pháo hoa + lưu **Bảng Vàng Nhà Vô Địch**, tự động mở ván mới để treo máy livestream liên tục.
+- **Sẵn Sàng Cho OBS / TikTok LIVE Studio & Điện Thoại**:
+  - Chuyển nhanh khung **9:16 Dọc (TikTok)** hoặc **16:9 Ngang**.
+  - **Chế độ OBS** (phím `H` hoặc link `/?obs=1&layout=vertical&ws=ws://localhost:21213`) ẩn bảng điều khiển để quay sạch đường đua.
+- **2 Cách Kết Nối Quà TikTok LIVE Thật + Bộ Mô Phỏng Sẵn Trên Web**:
+  1. **Chơi & Test ngay trên web**: Bấm 7 loại quà TikTok mẫu hoặc bật **Auto-Viewer LIVE** để xem phòng live hoạt động tức thì.
+  2. **Kết nối TikFinity (Không cần code)**: Mở *TikFinity* → bật WebSocket Server (`ws://localhost:21213`) → vào tab **Nối TikTok Live** bấm **Kết Nối LIVE**.
+  3. **Kết nối bằng Bridge đi kèm (`bridge/server.js`)**:
+     ```bash
+     cd bridge
+     npm install
+     TIKTOK_USER=ten_kenh_tiktok_cua_ban npm start
+     ```
 
-> *“Đừng tin những gì anh nhìn thấy. Dự án ETERNITY chưa bao giờ thất bại. Nó đã hoàn thành.”*
-
-## Tính Năng Đã Xây Dựng
-
-- **Chiến dịch 10 Chương · 20 Nhiệm Vụ · 14 Khu Vực** (từ Bệnh Viện Quân Sự Bỏ Hoang, New Eden, Ga Tàu Điện Ngầm... tới Trạm Bắc Cực, Căn Cứ Mặt Trăng, Trạm Không Gian ETERNITY và Trung Tâm Điều Khiển NEMESIS), có đoạn mở đầu điện ảnh, hội thoại phân nhánh ảnh hưởng cốt truyện, nhiệm vụ phụ, phòng bí mật, cửa khóa an ninh và tình huống bất ngờ.
-- **12 Đặc Nhiệm Chơi Được**: Kai Ryder, Maya Cross, Dante Wolf, Nova, Elena Voss, Ghost, Titan, Raven, Jin Park, Dr. Morgan, Seraph, Unknown — mỗi người có kỹ năng bị động, kỹ năng chủ động (`Q`), 3 ngoại trang, cây nâng cấp riêng và thoại chiến đấu.
-- **25 Vũ Khí thuộc 7 Nhóm** (Súng trường, Tiểu liên, Bắn tỉa, Shotgun, Súng máy, Năng lượng, Đặc biệt — tới *Experimental ETERNITY Weapon*), mô hình 3D góc nhìn thứ nhất, 5 cấp nâng cấp, độ giật, ADS, đạn vật lý & hiệu ứng riêng.
-- **20 Loài Kẻ Địch & 10 Boss Đa Giai Đoạn**: AI đa trạng thái (*Tuần tra, Phát hiện, Truy đuổi, Tìm chỗ nấp, Bao vây, Bắn áp chế, Cận chiến, Gọi viện binh, Rút lui*), Boss 3 giai đoạn với điểm yếu phát sáng, khiên Fresnel GLSL và hiệu ứng **Slow Motion** khi tiêu diệt Boss.
-- **Hệ Thống Vật Phẩm, Chế Tạo & Cây Kỹ Năng 4 Nhánh**: 12 vật phẩm (6 độ hiếm Common → Mythic), bàn chế tạo, chợ đen mua/bán, cây kỹ năng *ASSAULT / SURVIVAL / TECH / TACTICAL*.
-- **Đồ Họa GLSL & Âm Thanh Web Audio API**: Sky Dome khí quyển GLSL, Fresnel Forcefield Shader, Tactical Visor Post-FX (Bloom, Chromatic Damage, EMP Glitch, Slow-Mo Grade), tổng hợp tiếng súng riêng từng loại & nhạc chiến đấu Boss.
-- **Tối Ưu Hiệu Năng**: `InstancedMesh`, Object Pooling (hạt, đạn, tia, sóng xung kích), giới hạn đèn động, 3 mức đồ họa **LOW / MEDIUM / HIGH** và **Auto-FPS Scaler** tự điều chỉnh chất lượng giữ 60 FPS.
-- **Hỗ Trợ Đầy Đủ PC & Điện Thoại / Máy Tính Bảng**: PC dùng chuột + bàn phím (Pointer Lock API); Mobile/Tablet tự động bật **Joystick ảo 360° (tự chạy nhanh), vuốt nửa phải để ngắm, nút bắn hỗ trợ kéo ngắm, ADS, Nhảy, Ngồi, Nạp, Kỹ năng Q, Lựu đạn, Medkit, Tương tác E, chạm đổi súng & Aim Assist nhẹ**.
-- **Lưu Game Tự Động**: IndexedDB + LocalStorage tự lưu checkpoint và toàn bộ tiến trình.
-
-## Kiến Trúc 14 Module
-
-```text
-src/
-├── data/          # weapons.js (25), characters.js (12), enemies.js (20), bosses.js (10), chapters.js (10/20/14), items.js (12), skills.js, codex.js
-├── shaders/       # atmosphere.{vert,frag}.glsl, shield.{vert,frag}.glsl, postfx.{vert,frag}.glsl
-├── styles/        # tokens.css, base.css, menu.css, hud.css
-└── engine/
-    ├── GameEngine.js         ├── PlayerController.js     ├── WeaponSystem.js
-    ├── EnemyAI.js            ├── BossController.js       ├── MissionManager.js
-    ├── InventorySystem.js    ├── CharacterSystem.js      ├── QuestSystem.js
-    ├── AudioManager.js       ├── SaveManager.js          ├── UIManager.js
-    ├── EffectsManager.js     ├── LevelManager.js         └── ProceduralAssets.js
-```
-
-## Chạy & Kiểm Thử
+## Chạy & Kiểm Thử Local
 
 ```bash
 npm install
-npm run dev        # Khởi chạy local server (http://localhost:5173)
-npm test           # Kiểm thử đơn vị & tính toàn vẹn dữ liệu
-npm run lint       # Kiểm tra chuẩn code với Oxlint
-npm run build      # Đóng gói bản production (dist/)
-npm run test:e2e   # Kiểm thử toàn diện giao diện & gameplay 3D với Playwright
+npm run dev        # Khởi chạy local server
+npm test           # Chạy Unit Test logic đường đua & random
+npm run lint       # Kiểm tra code với Oxlint
+npm run build      # Build bản production (dist/)
+npm run test:e2e   # Kiểm thử E2E giao diện Desktop & Mobile bằng Playwright
 ```

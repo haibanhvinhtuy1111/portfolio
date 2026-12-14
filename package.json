@@ -1,8 +1,8 @@
 {
-  "name": "project-apocalypse-last-human",
+  "name": "tiktok-live-moto-rush",
   "private": true,
   "version": "1.0.0",
-  "description": "PROJECT APOCALYPSE: LAST HUMAN — Full 3D Sci-Fi Tactical FPS built with Three.js, WebGL2, GLSL Shaders, Web Audio API & ES Modules.",
+  "description": "Đua Xe Máy Live TikTok — Web tương tác tặng quà vào đường đua và random người chiến thắng cho TikTok LIVE / OBS Studio.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,9 +11,6 @@
     "lint": "oxlint src e2e",
     "test": "node --test src/tests/*.test.js",
     "test:e2e": "playwright test"
-  },
-  "dependencies": {
-    "three": "^0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

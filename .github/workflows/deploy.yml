@@ -24,7 +24,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit & data integrity tests
+      - name: Run unit tests
         run: npm test
 
       - name: Lint with Oxlint
@@ -36,7 +36,7 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run Playwright E2E gameplay suite
+      - name: Run Playwright E2E suite
         run: npm run test:e2e
 
       - name: Upload Playwright report on failure

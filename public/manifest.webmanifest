@@ -1,12 +1,11 @@
 {
-  "name": "PROJECT APOCALYPSE: LAST HUMAN",
-  "short_name": "LAST HUMAN",
-  "description": "3D Sci-Fi Tactical Browser FPS — Year 2147. Stop NEMESIS, uncover Project ETERNITY.",
+  "name": "MOTO RUSH LIVE — Đua Xe Máy TikTok Live",
+  "short_name": "Moto Rush",
+  "description": "Tặng quà TikTok Live để vào đường đua xe máy phân khối lớn và random người chiến thắng.",
   "start_url": "/",
-  "display": "fullscreen",
-  "orientation": "landscape",
-  "background_color": "#070B10",
-  "theme_color": "#0F1E2A",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#FF2A54",
   "icons": [
     {
       "src": "/favicon.svg",
