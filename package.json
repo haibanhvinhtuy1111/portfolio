@@ -1,20 +1,36 @@
 {
-  "name": "tiktok-live-moto-rush",
+  "name": "tiktok-live-gift-race",
   "private": true,
   "version": "1.0.0",
-  "description": "Đua Xe Máy Live TikTok — Web tương tác tặng quà vào đường đua và random người chiến thắng cho TikTok LIVE / OBS Studio.",
-  "type": "module",
+  "description": "TikTok Live Gift Race — Server-authoritative interactive TikTok Live racing game monorepo (Fastify + PixiJS v8 + Astro SEO + Admin).",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "oxlint src e2e",
-    "test": "node --test src/tests/*.test.js",
-    "test:e2e": "playwright test"
+    "dev": "concurrently -k -n server,overlay,admin,web -c cyan,magenta,yellow,green \"pnpm --filter @race/server dev\" \"pnpm --filter @race/overlay dev\" \"pnpm --filter @race/admin dev\" \"pnpm --filter @race/web dev\"",
+    "sim": "GIFT_SOURCE=simulator SIM_AUTO_START=1 concurrently -k -n server,overlay,admin -c cyan,magenta,yellow \"pnpm --filter @race/server dev\" \"pnpm --filter @race/overlay dev\" \"pnpm --filter @race/admin dev\"",
+    "build": "pnpm --filter @race/shared build && pnpm --filter @race/server build && pnpm --filter @race/overlay build && pnpm --filter @race/admin build && pnpm --filter @race/web build",
+    "build:static": "pnpm build && node scripts/assemble-static.mjs",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:load": "pnpm --filter @race/server test:load",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md,astro}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,css,md}\""
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
-    "oxlint": "^1.94.0",
-    "vite": "^8.4.0"
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.59.1",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vitest": "^4.1.0"
   }
 }
