@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META } from '../../lib/raceData';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'TikTok Live Gift Race Overlay',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Windows, macOS, Linux (OBS Studio / TikTok LIVE Studio)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+  },
+];
+---
+
+<BaseLayout
+  title="Hướng Dẫn Tham Gia & Cài Đặt OBS / TikTok LIVE Studio — TikTok Live Gift Race"
+  description="Hướng dẫn người xem vào đường đua bằng quà tặng TikTok và hướng dẫn streamer thêm Overlay 9:16 vào OBS Studio hoặc TikTok LIVE Studio với nền trong suốt hoặc phông xanh."
+  canonicalPath="/huong-dan/"
+  ogImagePath="/og/home.png"
+  altViPath="/huong-dan/"
+  altEnPath="/en/"
+  breadcrumbs={[
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Hướng dẫn', path: '/huong-dan/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-top:20px">
+    <span class="kicker">Dành cho Người Xem &amp; Streamer</span>
+    <h1>Hướng Dẫn Chơi &amp; Phát Trực Tiếp</h1>
+    <p class="lead">
+      Chỉ mất 10 giây để người xem vào cuộc đua và 2 phút để streamer cấu hình màn hình overlay
+      60 FPS lên OBS Studio hoặc TikTok LIVE Studio.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="viewer-guide">
+    <h2 id="viewer-guide">Phần 1: Dành Cho Người Xem TikTok Live</h2>
+    <div class="cards-3">
+      <article class="card">
+        <div class="step-num">1</div>
+        <h3>Vào phòng chờ bằng quà tặng</h3>
+        <p class="section-sub">
+          Khi trạng thái trên màn hình là <strong>PHÒNG CHỜ</strong>, chỉ cần gửi quà từ 1 kim cương
+          (như Hoa Hồng) để xuất hiện ngay trên đường đua với tên và avatar của bạn.
+        </p>
+      </article>
+      <article class="card">
+        <div class="step-num">2</div>
+        <h3>Xếp hàng chờ tự động (FIFO)</h3>
+        <p class="section-sub">
+          Nếu phòng đủ 8 người hoặc trận đang chạy, tặng quà sẽ xếp bạn vào hàng chờ trận kế theo đúng
+          thứ tự vào trước ra trước (hiển thị ngay thông báo <em>"Bạn là #n trong hàng chờ"</em>).
+        </p>
+      </article>
+      <article class="card">
+        <div class="step-num">3</div>
+        <h3>Canh thời điểm tung vật phẩm</h3>
+        <p class="section-sub">
+          Gửi chuỗi liên tiếp (streak) để gộp kim cương mở mốc cao hơn (10💎 mở Turbo, 50💎 mở Khiên
+          chặn tên lửa, 100💎 bắn Tên lửa vào xe ngay phía trước).
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="streamer-guide">
+    <h2 id="streamer-guide">Phần 2: Dành Cho Streamer (OBS &amp; TikTok LIVE Studio)</h2>
+    <div class="cards-2">
+      <article class="card">
+        <h3>Thêm vào OBS Studio (Browser Source)</h3>
+        <ol style="padding-left:20px;color:#cbd5e1">
+          <li>Mở <strong>Sources → + → Browser</strong>, đặt tên <code>Gift Race Overlay</code>.</li>
+          <li>URL: <code>http://localhost:3001/overlay/?theme=neon&amp;bg=transparent</code> (thêm <code>&amp;sound=1</code> nếu muốn bật âm thanh).</li>
+          <li>Kích thước mặc định dọc TikTok: <strong>Width 1080 × Height 1920</strong> (hoặc thêm <code>?layout=landscape</code> cho 1920×1080).</li>
+          <li>Bật <em>Refresh browser when scene becomes active</em>. Nhờ kiến trúc server-authoritative, F5 giữa trận vẫn giữ đúng vị trí xe.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <h3>Thêm vào TikTok LIVE Studio (Chụp cửa sổ + Phông xanh)</h3>
+        <ol style="padding-left:20px;color:#cbd5e1">
+          <li>Mở Chrome/Edge ở chế độ cửa sổ riêng với URL: <code>http://localhost:3001/overlay/?bg=green</code>.</li>
+          <li>Trong TikTok LIVE Studio, chọn <strong>Add Source → Window Capture</strong> và chọn cửa sổ trình duyệt vừa mở.</li>
+          <li>Nếu muốn tách nền trong suốt đè lên webcam, bật bộ lọc <strong>Chroma Key (Màu xanh lá #00FF00)</strong>.</li>
+          <li>Mở <code>/admin</code> trên màn hình phụ để điều khiển Start/Stop, đổi theme (Neon / Sa mạc / Tuyết) và sửa mốc quà không cần restart.</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="cta-row" style="margin-top:22px">
+      <a class="btn btn-primary" href={SITE_META.tiktokLiveUrl} target="_blank" rel="noopener noreferrer">
+        Mở TikTok LIVE
+      </a>
+      <a class="btn btn-secondary" href="/overlay/">Mở thử Overlay 9:16</a>
+      <a class="btn btn-ghost" href="/faq/">Đọc Câu Hỏi Thường Gặp</a>
+    </div>
+  </section>
+</BaseLayout>

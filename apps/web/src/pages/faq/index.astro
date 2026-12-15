@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: 'Làm sao để tham gia đường đua trong TikTok Live Gift Race?',
+    a: 'Bạn chỉ cần tặng một món quà có giá trị từ 1 kim cương trở lên (ví dụ Hoa Hồng) trong phiên live đang kết nối. Nếu phòng chờ còn chỗ, xe mang tên và avatar của bạn sẽ vào làn ngay và kích hoạt luôn vật phẩm tương ứng.',
+  },
+  {
+    q: 'Nếu trận đang đua hoặc đủ 8 người rồi mà tôi tặng quà thì sao?',
+    a: 'Hệ thống sẽ tự động đưa bạn vào hàng chờ trận kế theo đúng thứ tự vào trước ra trước (FIFO) và hiện thông báo vị trí của bạn trên màn hình live ("Bạn là #n trong hàng chờ").',
+  },
+  {
+    q: 'Tặng quà liên tiếp (streak như Hoa Hồng x10) có bị tính trùng không?',
+    a: 'Không. Máy chủ theo dõi trạng thái repeatEnd và phần chênh lệch repeatCount của từng chuỗi quà (khử trùng lặp theo userId, giftId và msgId), chỉ tính đúng tổng diamondCount × repeatCount một lần duy nhất.',
+  },
+  {
+    q: 'Người nạp nhiều tiền có chắc chắn 100% thắng không?',
+    a: 'Không chắc chắn. Để giữ trận đua công bằng và kịch tính, tổng hệ số tốc độ cộng dồn bị chặn cứng ở ×2.2, mỗi vật phẩm có thời gian hồi chiêu riêng, hiệu ứng cùng loại chỉ làm mới thời gian chứ không cộng dồn, đồng thời có rubber-banding nhẹ cho các xe phía sau.',
+  },
+  {
+    q: 'Tên lửa hoạt động thế nào nếu tôi đang dẫn đầu?',
+    a: 'Thông thường Tên lửa (100–499 kim cương) sẽ bắn xe chạy ngay phía trước bạn (−50% tốc độ trong 2.5 giây). Nếu bạn đang ở vị trí số 1 và không có xe nào phía trước, Tên lửa sẽ tự động chuyển thành Turbo (+40% tốc độ trong 4 giây).',
+  },
+  {
+    q: 'Làm mới (F5) màn hình Overlay giữa trận có bị mất cuộc đua không?',
+    a: 'Không. Toàn bộ vật lý và trạng thái trận đấu chạy trên máy chủ (server-authoritative 20 tick/s). Khi overlay tải lại hoặc mất mạng kết nối lại, máy chủ gửi ngay snapshot mới nhất để đồng bộ chính xác từng làn xe.',
+  },
+  {
+    q: 'Cách thêm overlay vào TikTok LIVE Studio khi không hỗ trợ nền trong suốt?',
+    a: 'Bạn chỉ cần mở URL overlay kèm tham số ?bg=green để bật phông xanh chroma key (#00FF00), sau đó dùng Window Capture trong TikTok LIVE Studio và bật bộ lọc Chroma Key.',
+  },
+  {
+    q: 'Trang web có lưu thông tin riêng tư của người xem TikTok không?',
+    a: 'Tuyệt đối không. Hệ thống chỉ lưu thông tin công khai gồm uniqueId, nickname, URL avatar công khai và điểm/kim cương thi đấu để lập bảng xếp hạng, đồng thời tự động xóa toàn bộ dữ liệu cũ sau 30 ngày.',
+  },
+  {
+    q: 'Streamer có thể sửa mốc quà hoặc đổi bản đồ mà không cần tắt live không?',
+    a: 'Có. File config/gifts.json hỗ trợ hot-reload tức thì và trang quản trị /admin (bảo vệ bằng token) cho phép sửa mốc quà, bật/tắt bot, chặn tài khoản spam và đổi theme Neon / Sa mạc / Tuyết ngay lập tức.',
+  },
+  {
+    q: 'Kết nối quà TikTok Live sử dụng API chính thức hay không chính thức?',
+    a: 'Hiện tại bộ kết nối mặc định sử dụng thư viện cộng đồng không chính thức (tiktok-live-connector). Do TikTok có thể thay đổi giao thức bất cứ lúc nào, toàn bộ hệ thống đã tách riêng qua giao diện adapter GiftSource để dễ dàng chuyển đổi nguồn khi cần.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Câu Hỏi Thường Gặp (FAQ) — TikTok Live Gift Race"
+  description="Giải đáp chi tiết về luật đua xe TikTok Live, cách tính chuỗi quà streak, cơ chế chống thắng bằng tiền, cài đặt OBS/TikTok LIVE Studio và chính sách dữ liệu 30 ngày."
+  canonicalPath="/faq/"
+  ogImagePath="/og/home.png"
+  altViPath="/faq/"
+  altEnPath="/en/"
+  breadcrumbs={[
+    { name: 'Trang chủ', path: '/' },
+    { name: 'FAQ', path: '/faq/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-top:20px">
+    <span class="kicker">Giải đáp nhanh • FAQPage Schema</span>
+    <h1>Câu Hỏi Thường Gặp (FAQ)</h1>
+    <p class="lead">
+      Mọi thông tin về cách tham gia, xử lý quà streak, quyền riêng tư 30 ngày và vận hành livestream ổn định nhiều giờ.
+    </p>
+  </section>
+
+  <section class="section" aria-label="Danh sách câu hỏi thường gặp">
+    <div class="faq-list">
+      {
+        faqs.map((item, idx) => (
+          <details class="faq-item" open={idx < 3}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
