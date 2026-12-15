@@ -10,8 +10,13 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23070910'/><path d='M14 42L26 18h14l10 24H14z' fill='%2300f0ff'/></svg>"
     />
   </head>
-  <body style="margin:0;overflow:hidden;background:#070910;color:#fff;font-family:system-ui,sans-serif;">
-    <div id="app"></div>
+  <body data-bg="scene">
+    <div id="viewport">
+      <div id="stage" data-layout="portrait">
+        <div id="canvas-mount"></div>
+        <div id="hud-layer"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
