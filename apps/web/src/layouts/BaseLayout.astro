@@ -1,0 +1,185 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import bvpVn400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import bvpVn700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url';
+import bvpLat400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
+import bvpLat700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
+import '../styles/global.css';
+import { SITE_META } from '../lib/raceData';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  lang?: 'vi' | 'en';
+  ogImagePath?: string;
+  altViPath?: string;
+  altEnPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  lang = 'vi',
+  ogImagePath = '/og/home.png',
+  altViPath = '/',
+  altEnPath = '/en/',
+  breadcrumbs = [],
+  jsonLd = [],
+} = Astro.props;
+
+const canonicalUrl = `${SITE_META.siteUrl}${canonicalPath}`;
+const ogImageUrl = `${SITE_META.siteUrl}${ogImagePath}`;
+const viUrl = `${SITE_META.siteUrl}${altViPath}`;
+const enUrl = `${SITE_META.siteUrl}${altEnPath}`;
+
+const structuredData: Array<Record<string, unknown>> = [...jsonLd];
+if (breadcrumbs.length > 0) {
+  structuredData.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_META.siteUrl}${item.path}`,
+    })),
+  });
+}
+
+const isEn = lang === 'en';
+const navItems = isEn
+  ? [
+      { href: '/en/', label: 'Home' },
+      { href: '/bang-xep-hang/', label: 'Leaderboard' },
+      { href: '/moc-qua/', label: 'Gift Tiers' },
+      { href: '/huong-dan/', label: 'Guide' },
+      { href: '/faq/', label: 'FAQ' },
+    ]
+  : [
+      { href: '/', label: 'Trang chủ' },
+      { href: '/bang-xep-hang/', label: 'Bảng xếp hạng' },
+      { href: '/moc-qua/', label: 'Mốc quà' },
+      { href: '/huong-dan/', label: 'Hướng dẫn' },
+      { href: '/faq/', label: 'FAQ' },
+    ];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#060913" />
+    <link rel="preload" href={bvpVn400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpVn700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpLat400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpLat700} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="vi" href={viUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={viUrl} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060913'/><path d='M14 44L26 18h14l10 26H14z' fill='%2322d3ee'/></svg>"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_META.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={isEn ? 'en_US' : 'vi_VN'} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {
+      structuredData.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{isEn ? 'Skip to main content' : 'Chuyển tới nội dung chính'}</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href={isEn ? '/en/' : '/'}>
+          <span class="logo-mark" aria-hidden="true">GR</span>
+          <span>TikTok Live Gift Race</span>
+        </a>
+
+        <nav class="nav-links" aria-label={isEn ? 'Main navigation' : 'Điều hướng chính'}>
+          {
+            navItems.map((item) => (
+              <a href={item.href} aria-current={canonicalPath === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+          <a class="lang-switch" href={isEn ? altViPath : altEnPath} hreflang={isEn ? 'vi' : 'en'}>
+            {isEn ? 'Tiếng Việt' : 'English'}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      {
+        breadcrumbs.length > 0 && (
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            {breadcrumbs.map((b, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">/</span>}
+                {idx === breadcrumbs.length - 1 ? (
+                  <span aria-current="page">{b.name}</span>
+                ) : (
+                  <a href={b.path}>{b.name}</a>
+                )}
+              </>
+            ))}
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>TikTok Live Gift Race</strong> — {
+            isEn
+              ? 'Server-authoritative interactive TikTok Live racing game (PixiJS v8 WebGL2 + Fastify + Astro SSG).'
+              : 'Web đua xe tương tác trực tiếp cùng quà tặng TikTok Live (PixiJS v8 WebGL2 + Fastify + Astro SSG).'
+          }
+        </div>
+        <div>
+          {
+            isEn
+              ? 'Privacy: only public TikTok uniqueId, nickname, avatar URL & race score are stored; auto-purged after 30 days.'
+              : 'Quyền riêng tư: chỉ lưu uniqueId, tên hiển thị, URL avatar công khai & điểm đua; tự động xóa sau 30 ngày.'
+          }
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

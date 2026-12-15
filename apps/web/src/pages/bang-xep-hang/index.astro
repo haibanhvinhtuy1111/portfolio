@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadBuildTimeLeaderboard } from '../../lib/raceData';
+
+const lb = loadBuildTimeLeaderboard();
+---
+
+<BaseLayout
+  title="Bảng Xếp Hạng Đua Xe Hôm Nay & Tuần Này — TikTok Live Gift Race"
+  description="Xem bảng xếp hạng tay đua xuất sắc nhất hôm nay, tuần này và top người tặng quà nhiều nhất trên đường đua TikTok Live Gift Race."
+  canonicalPath="/bang-xep-hang/"
+  ogImagePath="/og/winner-today.png"
+  altViPath="/bang-xep-hang/"
+  altEnPath="/en/"
+  breadcrumbs={[
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Bảng xếp hạng', path: '/bang-xep-hang/' },
+  ]}
+>
+  <section class="hero" style="padding-top:20px">
+    <span class="kicker">Cập nhật lúc {lb.updatedAtDisplay}</span>
+    <h1>Bảng Xếp Hạng Đua Xe Hôm Nay &amp; Tuần Này</h1>
+    <p class="lead">
+      Tổng hợp điểm thưởng theo thứ hạng về đích, số trận thắng và tổng kim cương tặng quà.
+      Chỉ lưu thông tin công khai (uniqueId, tên hiển thị, avatar công khai) và tự xóa sau 30 ngày.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="daily-heading">
+    <div class="section-head">
+      <h2 id="daily-heading">Top Tay Đua Hôm Nay</h2>
+      <a class="btn btn-secondary" href="/og/winner-today.png" download="quan-quan-hom-nay.png">
+        Tải ảnh Quán Quân hôm nay
+      </a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Tay Đua</th>
+            <th>Số Trận Thắng</th>
+            <th>Số Trận Đua</th>
+            <th>Tổng Kim Cương</th>
+            <th>Tổng Điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            lb.daily.map((row, idx) => (
+              <tr>
+                <td class="mono">#{idx + 1}</td>
+                <td>
+                  <strong>{row.nickname}</strong>{' '}
+                  <span class="mono" style="color:#cbd5e1">@{row.uniqueId}</span>
+                </td>
+                <td class="mono">{row.wins}</td>
+                <td class="mono">{row.races}</td>
+                <td class="mono" style="color:#22d3ee">{row.totalDiamonds.toLocaleString('vi-VN')} 💎</td>
+                <td class="mono" style="color:#fbbf24">{row.points.toLocaleString('vi-VN')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="weekly-heading">
+    <h2 id="weekly-heading">Bảng Xếp Hạng Tuần Này</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Tay Đua</th>
+            <th>Số Trận Thắng</th>
+            <th>Số Trận Đua</th>
+            <th>Tổng Kim Cương</th>
+            <th>Tổng Điểm</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            lb.weekly.map((row, idx) => (
+              <tr>
+                <td class="mono">#{idx + 1}</td>
+                <td>
+                  <strong>{row.nickname}</strong>{' '}
+                  <span class="mono" style="color:#cbd5e1">@{row.uniqueId}</span>
+                </td>
+                <td class="mono">{row.wins}</td>
+                <td class="mono">{row.races}</td>
+                <td class="mono" style="color:#22d3ee">{row.totalDiamonds.toLocaleString('vi-VN')} 💎</td>
+                <td class="mono" style="color:#fbbf24">{row.points.toLocaleString('vi-VN')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gifters-heading">
+    <h2 id="gifters-heading">Top Người Tặng Quà Nổi Bật</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th>Người Tặng</th>
+            <th>Tổng Kim Cương Đóng Góp</th>
+            <th>Số Trận Tham Gia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            lb.topGifters.map((row, idx) => (
+              <tr>
+                <td class="mono">#{idx + 1}</td>
+                <td>
+                  <strong>{row.nickname}</strong>{' '}
+                  <span class="mono" style="color:#cbd5e1">@{row.uniqueId}</span>
+                </td>
+                <td class="mono" style="color:#fbbf24">{row.totalDiamonds.toLocaleString('vi-VN')} 💎</td>
+                <td class="mono">{row.races}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

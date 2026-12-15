@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_META, loadGiftConfig } from '../../lib/raceData';
+
+const giftConfig = loadGiftConfig();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_META.brand,
+    url: `${SITE_META.siteUrl}/en/`,
+    inLanguage: 'en',
+    description:
+      'Server-authoritative interactive TikTok Live racing overlay. Viewers send gifts to join 8-lane races and trigger 7 balanced power-up tiers.',
+  },
+];
+---
+
+<BaseLayout
+  title="TikTok Live Gift Race — Interactive 60 FPS TikTok Live Racing Game"
+  description="Viewers send TikTok Live gifts to join 8-lane WebGL2 races, trigger Nitro, Shield, Rocket, Oil Slick, Lightning, and Golden Supercar, and climb the daily leaderboard."
+  canonicalPath="/en/"
+  lang="en"
+  ogImagePath="/og/home.png"
+  altViPath="/"
+  altEnPath="/en/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Interactive TikTok Live Racing • 60 FPS PixiJS v8</span>
+        <h1>Send TikTok Gifts — Race Live &amp; Claim the Podium!</h1>
+        <p class="lead">
+          Every gift during the livestream acts as both your <strong>race entry ticket</strong> and an
+          instant track power-up. Built with a deterministic 20Hz server-authoritative physics engine,
+          anti-pay-to-win ×{giftConfig.raceRules.maxSpeedMultiplier} speed cap, and zero-drift F5 recovery.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={SITE_META.tiktokLiveUrl} target="_blank" rel="noopener noreferrer">
+            Open TikTok LIVE
+          </a>
+          <a class="btn btn-secondary" href="/overlay/?layout=landscape">
+            Preview Live Overlay
+          </a>
+          <a class="btn btn-ghost" href="/moc-qua/">
+            View Gift Tiers
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <picture>
+          <source srcset="/og/home.webp" type="image/webp" />
+          <img
+            src="/og/home.png"
+            alt="TikTok Live Gift Race 60 FPS broadcast overlay preview"
+            width="1200"
+            height="630"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div class="stat-strip">
+          <div class="mini-stat">
+            <strong>{giftConfig.raceRules.maxPlayers} Lanes</strong>
+            <span>Per match</span>
+          </div>
+          <div class="mini-stat">
+            <strong>~{giftConfig.raceRules.raceDurationSec}s</strong>
+            <span>Fast-paced race</span>
+          </div>
+          <div class="mini-stat">
+            <strong>×{giftConfig.raceRules.maxSpeedMultiplier}</strong>
+            <span>Fair speed cap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="en-features">
+    <h2 id="en-features">Built for Multi-Hour Livestreams</h2>
+    <div class="cards-3">
+      <article class="card">
+        <h3>Server-Authoritative 20Hz + 60 FPS Client</h3>
+        <p class="section-sub">
+          Fastify + MessagePack binary snapshots stream smoothly to PixiJS v8 WebGL2 with adaptive
+          quality throttling and object pooling for rock-solid multi-hour uptime.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Streak-Safe Gift Resolution</h3>
+        <p class="section-sub">
+          Streakable gifts settle accurately on repeatEnd (or delta timeout) without double counting,
+          prioritizing regional gift names before diamond tier fallback.
+        </p>
+      </article>
+      <article class="card">
+        <h3>OBS &amp; TikTok LIVE Studio Ready</h3>
+        <p class="section-sub">
+          Supports 9:16 vertical default, <code>?layout=landscape</code>, transparent background,
+          and chroma-key green screen (<code>?bg=green</code>) with hot-reloaded gift configs.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

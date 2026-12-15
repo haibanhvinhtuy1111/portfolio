@@ -1,0 +1,33 @@
+{
+  "name": "@race/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:load": "tsx src/loadTest.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.1.0",
+    "@fastify/static": "^8.3.0",
+    "@fontsource/be-vietnam-pro": "^5.2.6",
+    "@msgpack/msgpack": "^3.1.3",
+    "@race/shared": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.7.4",
+    "satori": "^0.19.1",
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.19.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.19.0",
+    "@types/ws": "^8.18.1"
+  }
+}
