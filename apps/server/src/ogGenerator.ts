@@ -1,11 +1,11 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import type { WinnerCardRecord } from './db/database.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
 
 interface LoadedFont {
   name: string;
@@ -19,46 +19,32 @@ let cachedFonts: LoadedFont[] | null = null;
 function loadFonts(): LoadedFont[] {
   if (cachedFonts) return cachedFonts;
 
-  const candidates400 = [
-    path.resolve(__dirname, '../../../web/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff'),
-    path.resolve(__dirname, '../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff'),
-    '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
-  ];
-  const candidates700 = [
-    path.resolve(__dirname, '../../../web/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff'),
-    path.resolve(__dirname, '../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff'),
-    '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
-  ];
-  const candidatesLatin700 = [
-    path.resolve(__dirname, '../../../web/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff'),
-    path.resolve(__dirname, '../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff'),
-  ];
-  const candidatesLatin400 = [
-    path.resolve(__dirname, '../../../web/node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff'),
-    path.resolve(__dirname, '../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff'),
-  ];
+  const pkgPath = require.resolve('@fontsource/be-vietnam-pro/package.json');
+  const fontDir = path.join(path.dirname(pkgPath), 'files');
 
   const loaded: LoadedFont[] = [];
-  const pushFirst = (list: string[], weight: 400 | 700): void => {
-    for (const p of list) {
-      if (fs.existsSync(p)) {
-        loaded.push({ name: 'Be Vietnam Pro', data: fs.readFileSync(p), weight, style: 'normal' });
-        return;
-      }
-    }
-  };
+  const specs: Array<{ name: string; file: string; weight: 400 | 700 }> = [
+    { name: 'BVPVN', file: 'be-vietnam-pro-vietnamese-400-normal.woff', weight: 400 },
+    { name: 'BVPLatinExt', file: 'be-vietnam-pro-latin-ext-400-normal.woff', weight: 400 },
+    { name: 'BVPLatin', file: 'be-vietnam-pro-latin-400-normal.woff', weight: 400 },
+    { name: 'BVPVN', file: 'be-vietnam-pro-vietnamese-700-normal.woff', weight: 700 },
+    { name: 'BVPLatinExt', file: 'be-vietnam-pro-latin-ext-700-normal.woff', weight: 700 },
+    { name: 'BVPLatin', file: 'be-vietnam-pro-latin-700-normal.woff', weight: 700 },
+  ];
 
-  pushFirst(candidatesLatin400, 400);
-  pushFirst(candidates400, 400);
-  pushFirst(candidatesLatin700, 700);
-  pushFirst(candidates700, 700);
+  for (const spec of specs) {
+    const full = path.join(fontDir, spec.file);
+    if (fs.existsSync(full)) {
+      loaded.push({ name: spec.name, data: fs.readFileSync(full), weight: spec.weight, style: 'normal' });
+    }
+  }
 
   cachedFonts = loaded;
   return loaded;
 }
 
 /**
- * Renders a shareable 1200x630 PNG winner card using Satori + Resvg.
+ * Renders a shareable 1200x630 PNG winner card using Satori + Resvg with full Vietnamese glyphs.
  */
 export async function renderWinnerOgPng(winner: WinnerCardRecord | null): Promise<Buffer> {
   const fonts = loadFonts();
@@ -79,7 +65,7 @@ export async function renderWinnerOgPng(winner: WinnerCardRecord | null): Promis
         padding: '56px 64px',
         background: 'linear-gradient(135deg, #050816 0%, #160c32 52%, #091c2f 100%)',
         color: '#f8fafc',
-        fontFamily: 'Be Vietnam Pro',
+        fontFamily: 'BVPVN, BVPLatinExt, BVPLatin',
         border: '8px solid #ffb703',
       },
       children: [
@@ -91,12 +77,7 @@ export async function renderWinnerOgPng(winner: WinnerCardRecord | null): Promis
               {
                 type: 'div',
                 props: {
-                  style: {
-                    fontSize: '26px',
-                    fontWeight: 700,
-                    color: '#00f0ff',
-                    letterSpacing: '0.12em',
-                  },
+                  style: { fontSize: '26px', fontWeight: 700, color: '#00f0ff', letterSpacing: '0.1em' },
                   children: 'TIKTOK LIVE GIFT RACE',
                 },
               },
@@ -125,7 +106,7 @@ export async function renderWinnerOgPng(winner: WinnerCardRecord | null): Promis
               {
                 type: 'div',
                 props: {
-                  style: { fontSize: '74px', fontWeight: 700, color: '#ffffff', lineHeight: 1.1 },
+                  style: { fontSize: '72px', fontWeight: 700, color: '#ffffff', lineHeight: 1.12 },
                   children: displayName,
                 },
               },

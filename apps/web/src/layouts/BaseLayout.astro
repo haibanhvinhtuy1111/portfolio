@@ -1,9 +1,10 @@
 ---
 import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/jetbrains-mono/500.css';
+import bvpVn400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2?url';
+import bvpVn700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2?url';
+import bvpLat400 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2?url';
+import bvpLat700 from '@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2?url';
 import '../styles/global.css';
 import { SITE_META } from '../lib/raceData';
 
@@ -81,6 +82,10 @@ const navItems = isEn
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#060913" />
+    <link rel="preload" href={bvpVn400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpVn700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpLat400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bvpLat700} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="vi" href={viUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />

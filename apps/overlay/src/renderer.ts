@@ -191,11 +191,11 @@ export class RaceRenderer {
 
     // Track placement inside logical 1080x1920 (portrait) or 1920x1080 (landscape)
     if (this.cfg.layout === 'portrait') {
-      this.trackTopY = 500;
-      this.trackHeight = 960;
+      this.trackTopY = 530;
+      this.trackHeight = 930;
     } else {
-      this.trackTopY = 230;
-      this.trackHeight = 620;
+      this.trackTopY = 260;
+      this.trackHeight = 590;
     }
 
     this.buildThemes();
@@ -673,10 +673,17 @@ export class RaceRenderer {
     slot.root.visible = true;
 
     const laneH = this.trackHeight / Math.max(1, laneCount);
-    slot.root.y = this.trackTopY + car.laneIndex * laneH + laneH * 0.54;
+    slot.root.y = this.trackTopY + car.laneIndex * laneH + laneH * 0.56;
 
-    const scaleBase = Math.min(0.95, (laneH / 112) * 0.88);
+    const scaleBase = Math.min(0.92, (laneH / 112) * 0.84);
     slot.vehicle.scale.set(scaleBase);
+    slot.shield.scale.set(scaleBase * 0.92);
+    const avSize = Math.round(42 * Math.max(0.76, scaleBase));
+    slot.avatar.width = avSize;
+    slot.avatar.height = avSize;
+    slot.avatar.x = -Math.round(84 * scaleBase);
+    slot.label.scale.set(Math.max(0.74, scaleBase * 0.92));
+    slot.label.y = -Math.round(28 * scaleBase);
 
     // Swap vehicle texture for Lv1..Lv5 or Golden Supercar
     if (car.goldenActive) {

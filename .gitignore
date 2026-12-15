@@ -10,6 +10,9 @@ dist-static
 data/*.sqlite
 data/*.sqlite-wal
 data/*.sqlite-shm
+data/*.db
+data/*.db-wal
+data/*.db-shm
 playwright-report
 test-results
 .lighthouseci

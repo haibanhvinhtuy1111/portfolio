@@ -76,14 +76,17 @@ const jsonLd = [
       </div>
 
       <div class="hero-card">
-        <img
-          src="/og/home.png"
-          alt="Minh họa giao diện TikTok Live Gift Race 60 FPS với 8 làn đua"
-          width="1200"
-          height="630"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="/og/home.webp" type="image/webp" />
+          <img
+            src="/og/home.png"
+            alt="Minh họa giao diện TikTok Live Gift Race 60 FPS với 8 làn đua"
+            width="1200"
+            height="630"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="stat-strip">
           <div class="mini-stat">
             <strong>{giftConfig.raceRules.maxPlayers} Làn</strong>
@@ -146,7 +149,7 @@ const jsonLd = [
       <div>
         <h2 id="tiers-heading">Bảng Quy Đổi Mốc Quà → Vật Phẩm</h2>
         <p class="section-sub">
-          Giá trị một lần tặng đã gộp streak (`diamondCount × repeatCount`), đồng bộ trực tiếp từ cấu hình trận đấu.
+          Giá trị một lần tặng đã gộp streak (<code>diamondCount × repeatCount</code>), đồng bộ trực tiếp từ cấu hình trận đấu.
         </p>
       </div>
       <a href="/moc-qua/">Chi tiết 7 vật phẩm &amp; 5 cấp xe →</a>
@@ -193,8 +196,7 @@ const jsonLd = [
       <div>
         <h2 id="lb-heading">Bảng Xếp Hạng Đua Xe Hôm Nay</h2>
         <p class="section-sub">
-          Cập nhật lần cuối: <span class="mono">{lb.updatedAtDisplay}</span>.
-          {lb.isSampleData && ' (Dữ liệu mẫu khởi tạo — tự động cập nhật từ SQLite mỗi lần build lại).'}
+          Cập nhật lần cuối: <span class="mono">{lb.updatedAtDisplay}</span>.{lb.isSampleData && ' (Dữ liệu mẫu khởi tạo — tự động cập nhật từ SQLite mỗi lần build lại).'}
         </p>
       </div>
       <a href="/bang-xep-hang/">Xem BXH Tuần &amp; Top Tặng Quà →</a>
@@ -233,15 +235,18 @@ const jsonLd = [
         <p class="section-sub" style="margin-bottom:14px">
           Ảnh Open Graph 1200×630 PNG tự sinh bằng Satori + Resvg để quán quân dễ lưu và đăng lại khoe chiến thắng.
         </p>
-        <img
-          src="/og/winner-today.png"
-          alt="Thẻ vinh danh Quán quân đường đua hôm nay"
-          width="1200"
-          height="630"
-          loading="lazy"
-          decoding="async"
-          style="width:100%;height:auto;border-radius:12px;margin-bottom:14px"
-        />
+        <picture>
+          <source srcset="/og/winner-today.webp" type="image/webp" />
+          <img
+            src="/og/winner-today.png"
+            alt="Thẻ vinh danh Quán quân đường đua hôm nay"
+            width="1200"
+            height="630"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:auto;border-radius:12px;margin-bottom:14px"
+          />
+        </picture>
         <div class="cta-row">
           <a class="btn btn-secondary" href="/og/winner-today.png" download="quan-quan-hom-nay.png">
             Tải ảnh Quán Quân (PNG)

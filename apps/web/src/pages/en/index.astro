@@ -51,14 +51,17 @@ const jsonLd = [
       </div>
 
       <div class="hero-card">
-        <img
-          src="/og/home.png"
-          alt="TikTok Live Gift Race 60 FPS broadcast overlay preview"
-          width="1200"
-          height="630"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <picture>
+          <source srcset="/og/home.webp" type="image/webp" />
+          <img
+            src="/og/home.png"
+            alt="TikTok Live Gift Race 60 FPS broadcast overlay preview"
+            width="1200"
+            height="630"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="stat-strip">
           <div class="mini-stat">
             <strong>{giftConfig.raceRules.maxPlayers} Lanes</strong>

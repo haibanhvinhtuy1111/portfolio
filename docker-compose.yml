@@ -1,0 +1,27 @@
+services:
+  race-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tiktok-live-gift-race
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=3001
+      - HOST=0.0.0.0
+      - GIFT_SOURCE=${GIFT_SOURCE:-simulator}
+      - TIKTOK_USERNAME=${TIKTOK_USERNAME:-}
+      - TIKTOK_SIGN_API_KEY=${TIKTOK_SIGN_API_KEY:-}
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-change-me-admin-token}
+      - SQLITE_PATH=/app/data/race.db
+      - GIFTS_CONFIG_PATH=/app/config/gifts.json
+    volumes:
+      - race_data:/app/data
+      - ./config:/app/config
+
+volumes:
+  race_data:

@@ -1,3 +1,12 @@
+@font-face {
+  font-family: 'BVP Fallback';
+  src: local('Arial'), local('DejaVu Sans'), local('Liberation Sans');
+  size-adjust: 104%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg: #060913;
   --surface: #0e1526;
@@ -9,9 +18,9 @@
   --pink: #fb375d;
   --gold: #fbbf24;
   --emerald: #34d399;
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  --font-display: 'Barlow Condensed', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Be Vietnam Pro', 'BVP Fallback', system-ui, -apple-system, sans-serif;
+  --font-display: 'Be Vietnam Pro', 'BVP Fallback', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 *,
@@ -78,8 +87,7 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(6, 9, 19, 0.88);
-  backdrop-filter: blur(12px);
+  background: rgba(6, 9, 19, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
@@ -347,7 +355,7 @@ section.section {
 table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 560px;
+  min-width: 440px;
 }
 
 th,

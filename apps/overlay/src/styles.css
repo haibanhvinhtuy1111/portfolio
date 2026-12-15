@@ -34,6 +34,10 @@ body[data-bg='green'] {
   background: #00ff00;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 #viewport {
   width: 100vw;
   height: 100vh;
@@ -45,6 +49,7 @@ body[data-bg='green'] {
 
 #stage {
   position: relative;
+  flex: 0 0 auto;
   transform-origin: center center;
   overflow: hidden;
 }
@@ -61,13 +66,17 @@ body[data-bg='green'] {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 26px 28px;
+  padding: 22px 26px;
+}
+
+#stage[data-layout='landscape'] #hud-layer {
+  padding: 14px 24px;
 }
 
 .hud-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .hud-row {
@@ -77,24 +86,30 @@ body[data-bg='green'] {
   gap: 12px;
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
-  border-radius: 18px;
-  padding: 14px 20px;
+  border-radius: 16px;
+  padding: 12px 18px;
+}
+
+#stage[data-layout='landscape'] .hud-row {
+  padding: 8px 16px;
 }
 
 .hud-pill-group {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 10px;
 }
 
 .conn-badge,
 .match-label,
 .phase-badge {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: 999px;
+  white-space: nowrap;
 }
 
 .conn-badge {
@@ -136,10 +151,11 @@ body[data-bg='green'] {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  white-space: nowrap;
 }
 
 .clock-value {
-  font-size: 38px;
+  font-size: 36px;
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -147,7 +163,7 @@ body[data-bg='green'] {
 }
 
 .viewer-count {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: #cbd5e1;
 }
@@ -155,12 +171,12 @@ body[data-bg='green'] {
 .goal-wrap {
   background: var(--bg-panel);
   border: 1px solid var(--border-panel);
-  border-radius: 16px;
-  padding: 12px 18px;
+  border-radius: 14px;
+  padding: 10px 16px;
 }
 
 .goal-track {
-  height: 14px;
+  height: 12px;
   background: rgba(15, 23, 42, 0.9);
   border-radius: 999px;
   overflow: hidden;
@@ -174,10 +190,10 @@ body[data-bg='green'] {
 }
 
 .goal-meta {
-  margin-top: 8px;
+  margin-top: 6px;
   display: flex;
   justify-content: space-between;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: #e2e8f0;
 }
@@ -188,46 +204,75 @@ body[data-bg='green'] {
 
 .cinematic-banner {
   position: absolute;
-  top: 230px;
-  left: 28px;
-  right: 28px;
-  padding: 16px 24px;
-  border-radius: 16px;
-  font-size: 28px;
+  top: 210px;
+  left: 26px;
+  right: 26px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-size: 24px;
   font-weight: 900;
   text-align: center;
   letter-spacing: 0.03em;
   background: linear-gradient(90deg, #b45309, #f59e0b, #fef08a, #f59e0b, #b45309);
   color: #1c1917;
-  box-shadow: 0 12px 40px rgba(255, 183, 3, 0.45);
+  box-shadow: 0 10px 30px rgba(255, 183, 3, 0.45);
+  z-index: 8;
+}
+
+#stage[data-layout='landscape'] .cinematic-banner {
+  top: 152px;
+  font-size: 22px;
+  padding: 10px 18px;
 }
 
 .cinematic-banner[data-kind='lightning'] {
   background: linear-gradient(90deg, #1d4ed8, #38bdf8, #fef08a, #38bdf8, #1d4ed8);
   color: #020617;
-  box-shadow: 0 12px 40px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.45);
 }
 
+/* Placed strictly inside the sky band above trackTopY so popups NEVER cover Lane 1! */
 .popup-stack {
   position: absolute;
-  top: 298px;
-  right: 28px;
-  width: 520px;
+  top: 218px;
+  right: 26px;
+  width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  z-index: 6;
+}
+
+#stage[data-layout='landscape'] .popup-stack {
+  top: 156px;
+  left: 24px;
+  right: 24px;
+  width: auto;
+  flex-direction: row;
+  gap: 10px;
 }
 
 .popup-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   background: rgba(6, 10, 24, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 6px solid var(--cyan);
-  border-radius: 14px;
-  padding: 10px 16px;
+  border-left: 5px solid var(--cyan);
+  border-radius: 12px;
+  padding: 7px 14px;
+  min-width: 0;
+}
+
+#stage[data-layout='landscape'] .popup-card {
+  flex: 1 1 0;
+  padding: 8px 12px;
+}
+
+.popup-text {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .popup-card[data-highlight='golden'] {
@@ -241,22 +286,28 @@ body[data-bg='green'] {
 }
 
 .popup-title {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 800;
   color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .popup-sub {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--cyan);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .popup-badge {
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 900;
-  padding: 4px 10px;
-  border-radius: 10px;
+  padding: 3px 9px;
+  border-radius: 8px;
   background: rgba(255, 255, 255, 0.12);
   color: var(--gold);
   white-space: nowrap;
@@ -435,19 +486,19 @@ body[data-bg='green'] {
   background: rgba(15, 23, 42, 0.9);
   border: 1.5px solid var(--cyan);
   border-radius: 12px;
-  padding: 8px 10px;
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .tier-range {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 900;
 }
 
 .tier-name {
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #f8fafc;
   white-space: nowrap;

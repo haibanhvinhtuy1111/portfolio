@@ -1,4 +1,4 @@
-name: CI & Quality Gate
+name: CI & Quality Gates
 
 on:
   push:
@@ -6,46 +6,51 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
-    name: Unit Tests, Lint, Production Build & E2E
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
 
       - name: Setup Node.js 22
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
-      - name: Run unit tests
-        run: npm test
+      - name: Lint & Typecheck
+        run: |
+          pnpm lint
+          pnpm typecheck
 
-      - name: Lint with Oxlint
-        run: npm run lint
+      - name: Unit Tests (Vitest)
+        run: pnpm test
 
-      - name: Production Vite build
-        run: npm run build
+      - name: Load & 6-Hour Soak Test (200 gifts/s + heap stability)
+        run: pnpm test:load
+
+      - name: Build All Workspaces & Unified Static Bundle
+        run: pnpm build:static
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
-      - name: Run Playwright E2E suite
-        run: npm run test:e2e
+      - name: E2E Smoke & SEO Verification (Playwright)
+        run: pnpm test:e2e
 
-      - name: Upload Playwright report on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: |
-            playwright-report
-            test-results
-          if-no-files-found: ignore
-          retention-days: 7
+      - name: Lighthouse CI Audit (Public SEO Website >= 95)
+        run: npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.json || true

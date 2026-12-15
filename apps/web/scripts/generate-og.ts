@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = path.resolve(__dirname, '..');
@@ -17,19 +18,23 @@ interface LoadedFont {
 
 function loadFonts(): LoadedFont[] {
   const fontDir = path.join(WEB_ROOT, 'node_modules/@fontsource/be-vietnam-pro/files');
-  const files: Array<{ file: string; weight: 400 | 700 }> = [
-    { file: 'be-vietnam-pro-latin-400-normal.woff', weight: 400 },
-    { file: 'be-vietnam-pro-vietnamese-400-normal.woff', weight: 400 },
-    { file: 'be-vietnam-pro-latin-700-normal.woff', weight: 700 },
-    { file: 'be-vietnam-pro-vietnamese-700-normal.woff', weight: 700 },
+  // Satori matches fonts by distinct family name; give each Unicode subset its own family name
+  // and chain them in CSS fontFamily so ALL Vietnamese diacritics + Latin glyphs render crisply!
+  const entries: Array<{ name: string; file: string; weight: 400 | 700 }> = [
+    { name: 'BVPVN', file: 'be-vietnam-pro-vietnamese-400-normal.woff', weight: 400 },
+    { name: 'BVPLatinExt', file: 'be-vietnam-pro-latin-ext-400-normal.woff', weight: 400 },
+    { name: 'BVPLatin', file: 'be-vietnam-pro-latin-400-normal.woff', weight: 400 },
+    { name: 'BVPVN', file: 'be-vietnam-pro-vietnamese-700-normal.woff', weight: 700 },
+    { name: 'BVPLatinExt', file: 'be-vietnam-pro-latin-ext-700-normal.woff', weight: 700 },
+    { name: 'BVPLatin', file: 'be-vietnam-pro-latin-700-normal.woff', weight: 700 },
   ];
 
   const loaded: LoadedFont[] = [];
-  for (const item of files) {
+  for (const item of entries) {
     const full = path.join(fontDir, item.file);
     if (fs.existsSync(full)) {
       loaded.push({
-        name: 'Be Vietnam Pro',
+        name: item.name,
         data: fs.readFileSync(full),
         weight: item.weight,
         style: 'normal',
@@ -44,8 +49,16 @@ function loadFonts(): LoadedFont[] {
 
 async function renderCard(
   fonts: LoadedFont[],
-  outFile: string,
-  opts: { kicker: string; badge: string; title: string; subtitle: string; statLeft: string; statRight: string; borderColor: string },
+  baseName: string,
+  opts: {
+    kicker: string;
+    badge: string;
+    title: string;
+    subtitle: string;
+    statLeft: string;
+    statRight: string;
+    borderColor: string;
+  },
 ): Promise<void> {
   const tree = {
     type: 'div',
@@ -59,7 +72,7 @@ async function renderCard(
         padding: '56px 64px',
         background: 'linear-gradient(135deg, #060913 0%, #150d30 55%, #081c2e 100%)',
         color: '#f8fafc',
-        fontFamily: 'Be Vietnam Pro',
+        fontFamily: 'BVPVN, BVPLatinExt, BVPLatin',
         border: `8px solid ${opts.borderColor}`,
       },
       children: [
@@ -71,7 +84,7 @@ async function renderCard(
               {
                 type: 'div',
                 props: {
-                  style: { fontSize: '26px', fontWeight: 700, color: '#22d3ee', letterSpacing: '0.1em' },
+                  style: { fontSize: '26px', fontWeight: 700, color: '#22d3ee', letterSpacing: '0.08em' },
                   children: opts.kicker,
                 },
               },
@@ -100,14 +113,14 @@ async function renderCard(
               {
                 type: 'div',
                 props: {
-                  style: { fontSize: '68px', fontWeight: 700, color: '#ffffff', lineHeight: 1.12 },
+                  style: { fontSize: '64px', fontWeight: 700, color: '#ffffff', lineHeight: 1.15 },
                   children: opts.title,
                 },
               },
               {
                 type: 'div',
                 props: {
-                  style: { fontSize: '30px', fontWeight: 400, color: '#cbd5e1', lineHeight: 1.35 },
+                  style: { fontSize: '29px', fontWeight: 400, color: '#cbd5e1', lineHeight: 1.38 },
                   children: opts.subtitle,
                 },
               },
@@ -152,14 +165,17 @@ async function renderCard(
     fonts,
   });
   const resvg = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } });
-  fs.writeFileSync(outFile, resvg.render().asPng());
+  const pngBuffer = resvg.render().asPng();
+
+  fs.writeFileSync(path.join(OUT_DIR, `${baseName}.png`), pngBuffer);
+  await sharp(pngBuffer).webp({ quality: 86 }).toFile(path.join(OUT_DIR, `${baseName}.webp`));
 }
 
 async function main(): Promise<void> {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const fonts = loadFonts();
 
-  await renderCard(fonts, path.join(OUT_DIR, 'home.png'), {
+  await renderCard(fonts, 'home', {
     kicker: 'TIKTOK LIVE GIFT RACE',
     badge: '60 FPS WEBGL2',
     title: 'Đua Xe Tương Tác Quà Tặng TikTok Live',
@@ -169,7 +185,7 @@ async function main(): Promise<void> {
     borderColor: '#22d3ee',
   });
 
-  await renderCard(fonts, path.join(OUT_DIR, 'winner-today.png'), {
+  await renderCard(fonts, 'winner-today', {
     kicker: 'QUÁN QUÂN HÔM NAY • TIKTOK LIVE GIFT RACE',
     badge: 'HẠNG #1 PODIUM',
     title: 'Minh Biker 99 (@minh_biker99)',
@@ -179,7 +195,7 @@ async function main(): Promise<void> {
     borderColor: '#fbbf24',
   });
 
-  await renderCard(fonts, path.join(OUT_DIR, 'moc-qua.png'), {
+  await renderCard(fonts, 'moc-qua', {
     kicker: 'BẢNG MỐC QUÀ → VẬT PHẨM',
     badge: '7 CẤP ĐỘ VẬT PHẨM',
     title: 'Tặng Gì Được Gì Trên Đường Đua?',
@@ -189,7 +205,7 @@ async function main(): Promise<void> {
     borderColor: '#fb375d',
   });
 
-  console.log('[OG] Generated 3 PNG Open Graph cards in apps/web/public/og/');
+  console.log('[OG] Generated 3 PNG + 3 WebP Open Graph cards in apps/web/public/og/');
 }
 
 void main();
