@@ -2,18 +2,6 @@
   "version": 1,
   "matchGoalDiamonds": 2500,
   "byGiftName": {
-    "Rose": {
-      "itemId": "nitro_mini",
-      "label": "Nitro Mini (Hoa Hồng)"
-    },
-    "Hoa Hồng": {
-      "itemId": "nitro_mini",
-      "label": "Nitro Mini (Hoa Hồng)"
-    },
-    "Finger Heart": {
-      "itemId": "turbo",
-      "label": "Turbo (Tim Tay)"
-    },
     "Doughnut": {
       "itemId": "shield",
       "label": "Khiên + Nitro (Bánh Donut)"

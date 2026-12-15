@@ -104,14 +104,12 @@ export const DEFAULT_GIFT_CONFIG: GiftConfig = {
   version: 1,
   matchGoalDiamonds: 2500,
   byGiftName: {
-    Rose: { itemId: 'nitro_mini', label: 'Nitro Mini (Hoa Hồng)' },
-    'Hoa Hồng': { itemId: 'nitro_mini', label: 'Nitro Mini (Hoa Hồng)' },
-    'Finger Heart': { itemId: 'turbo', label: 'Turbo (Tim Tay)' },
-    Doughnut: { itemId: 'shield', label: 'Khiên + Nitro (Donut)' },
+    Doughnut: { itemId: 'shield', label: 'Khiên + Nitro (Bánh Donut)' },
     Corgi: { itemId: 'rocket', label: 'Tên Lửa (Corgi)' },
     Galaxy: { itemId: 'oil_mega_nitro', label: 'Vệt Dầu + Mega Nitro (Galaxy)' },
-    'Whale Diving': { itemId: 'lightning', label: 'Sét Đánh Toàn Sân' },
+    'Whale Diving': { itemId: 'lightning', label: 'Sét Đánh Toàn Sân (Cá Voi)' },
     Lion: { itemId: 'golden_supercar', label: 'Siêu Xe Vàng (Sư Tử)' },
+    'TikTok Universe': { itemId: 'golden_supercar', label: 'Siêu Xe Vàng (Universe)' },
   },
   byDiamondTier: [
     { minDiamonds: 1, maxDiamonds: 9, itemId: 'nitro_mini', name: 'Nitro Mini', description: '+25% tốc độ, 3s' },
